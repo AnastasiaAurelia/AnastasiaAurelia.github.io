@@ -109,7 +109,7 @@ export const BUSINESS_RESEARCH_ARTICLE_SUMMARY: SanityArticleSummary = {
   title: 'Business Research from First Principles',
   slug: BUSINESS_RESEARCH_SLUG,
   excerpt:
-    'A synthesis of forty-five books on problem framing, statistics and causal inference, market and competitive research, product feasibility, pricing and valuation, and decision science under uncertainty -- resolved into one reusable research-to-decision method, five worked cases, and original verified figures.',
+    'A synthesis of forty-five books on problem framing, statistics and causal inference, market and competitive research, product feasibility, pricing and valuation, and decision science under uncertainty, resolved into one reusable research-to-decision method, six worked cases, and eight original figures.',
   publishedAt: '2026-12-14',
   tags: ['Business Research', 'Decision Science', 'Statistics'],
   category: 'Research',
