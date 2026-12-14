@@ -126,7 +126,16 @@ export function LongFormArticle({ summary, subtitle, kicker, markdown, renderVis
   const wordCount = useMemo(() => countWords(sections), [sections])
   // A deliberately conservative reading pace for dense, argument-heavy prose.
   const readingMinutes = Math.round(wordCount / 230 / 5) * 5
-  const chapterCount = sections.filter((section) => section.eyebrow?.startsWith('Chapter ')).length
+  // Chapter-structured articles (eyebrow "Chapter N") keep their exact
+  // original count and "chapters" label, unchanged. Part-structured articles
+  // (eyebrow "Part I", no "Chapter " sections at all) have no chapters to
+  // count, so the old filter always showed "0 chapters" here even though
+  // their table of contents and navigation worked correctly — those use the
+  // total section count with a generic "sections" label instead.
+  const namedChapterCount = sections.filter((section) => section.eyebrow?.startsWith('Chapter ')).length
+  const hasChapters = namedChapterCount > 0
+  const chapterCount = hasChapters ? namedChapterCount : toc.length
+  const tocCountLabel = hasChapters ? 'chapters' : 'sections'
 
   const path = `/articles/${summary.slug}`
 
@@ -181,7 +190,9 @@ export function LongFormArticle({ summary, subtitle, kicker, markdown, renderVis
           open={mobileTocOpen}
           onToggle={(event) => setMobileTocOpen((event.target as HTMLDetailsElement).open)}
         >
-          <summary className="label-mono cursor-pointer px-4 py-3 text-ink">Contents · {chapterCount} chapters</summary>
+          <summary className="label-mono cursor-pointer px-4 py-3 text-ink">
+            Contents · {chapterCount} {tocCountLabel}
+          </summary>
           <nav aria-label="Article contents" className="border-t border-line px-3 py-4">
             <TocLinks entries={toc} active={active} onNavigate={() => setMobileTocOpen(false)} />
           </nav>

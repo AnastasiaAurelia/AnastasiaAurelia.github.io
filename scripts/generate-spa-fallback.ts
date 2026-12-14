@@ -134,6 +134,12 @@ const ENTRY_POINTS: EntryPoint[] = [
   'articles/from-capability-to-value',
   'articles/the-binding-link',
   'articles/the-control-plane-problem',
+  {
+    route: 'articles/business-research-from-first-principles',
+    title: 'Business Research from First Principles · Anastasia Aurelia',
+    description:
+      'A synthesis of forty-five books on problem framing, statistics and causal inference, market and competitive research, product feasibility, pricing and valuation, and decision science under uncertainty -- resolved into one reusable research-to-decision method, five worked cases, and original verified figures.',
+  },
 ].map((entry) => (typeof entry === 'string' ? { route: entry } : entry))
 
 function withStaticSocialMetadata(html: string, entry: EntryPoint) {

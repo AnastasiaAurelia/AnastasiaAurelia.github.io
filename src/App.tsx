@@ -18,6 +18,9 @@ const FromCapabilityToValuePage = lazy(() => import('@/pages/from-capability-to-
 const TheBindingLinkPage = lazy(() => import('@/pages/the-binding-link-page'))
 const TheControlPlaneProblemPage = lazy(() => import('@/pages/the-control-plane-problem-page'))
 const ProximaBundlerGuidePage = lazy(() => import('@/pages/proxima-bundler-guide-page'))
+const BusinessResearchFromFirstPrinciplesPage = lazy(
+  () => import('@/pages/business-research-from-first-principles-page'),
+)
 
 function App() {
   return (
@@ -33,6 +36,14 @@ function App() {
           element={
             <Suspense fallback={<LoadingState label="Loading article" />}>
               <HiddenStructureOfWorkPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/business-research-from-first-principles"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <BusinessResearchFromFirstPrinciplesPage />
             </Suspense>
           }
         />

@@ -99,8 +99,26 @@ export const PROXIMA_BUNDLER_ARTICLE_SUMMARY: SanityArticleSummary = {
   featured: false,
 }
 
+export const BUSINESS_RESEARCH_SLUG = 'business-research-from-first-principles'
+
+export const BUSINESS_RESEARCH_SUBTITLE =
+  'How to ask better questions, evaluate evidence, understand markets, measure uncertainty, and make better decisions'
+
+export const BUSINESS_RESEARCH_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.business-research-from-first-principles',
+  title: 'Business Research from First Principles',
+  slug: BUSINESS_RESEARCH_SLUG,
+  excerpt:
+    'A synthesis of forty-five books on problem framing, statistics and causal inference, market and competitive research, product feasibility, pricing and valuation, and decision science under uncertainty -- resolved into one reusable research-to-decision method, five worked cases, and original verified figures.',
+  publishedAt: '2026-12-14',
+  tags: ['Business Research', 'Decision Science', 'Statistics'],
+  category: 'Research',
+  featured: false,
+}
+
 /** Code-backed editorial pages that live outside Sanity, newest first. */
 export const STATIC_ARTICLE_SUMMARIES: SanityArticleSummary[] = [
+  BUSINESS_RESEARCH_ARTICLE_SUMMARY,
   PROXIMA_BUNDLER_ARTICLE_SUMMARY,
   CONTROL_PLANE_ARTICLE_SUMMARY,
   BINDING_LINK_ARTICLE_SUMMARY,
