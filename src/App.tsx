@@ -18,6 +18,8 @@ const FromCapabilityToValuePage = lazy(() => import('@/pages/from-capability-to-
 const TheBindingLinkPage = lazy(() => import('@/pages/the-binding-link-page'))
 const TheControlPlaneProblemPage = lazy(() => import('@/pages/the-control-plane-problem-page'))
 const ProximaBundlerGuidePage = lazy(() => import('@/pages/proxima-bundler-guide-page'))
+const YouWillEarnMillionsPage = lazy(() => import('@/pages/you-will-earn-millions-page'))
+const YourPayIsAPricePage = lazy(() => import('@/pages/your-pay-is-a-price-page'))
 const BusinessResearchFromFirstPrinciplesPage = lazy(
   () => import('@/pages/business-research-from-first-principles-page'),
 )
@@ -36,6 +38,22 @@ function App() {
           element={
             <Suspense fallback={<LoadingState label="Loading article" />}>
               <HiddenStructureOfWorkPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/you-will-earn-millions"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <YouWillEarnMillionsPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/your-pay-is-a-price"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <YourPayIsAPricePage />
             </Suspense>
           }
         />

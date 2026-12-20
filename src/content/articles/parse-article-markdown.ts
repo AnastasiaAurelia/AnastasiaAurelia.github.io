@@ -45,10 +45,11 @@ const LABEL_PATTERN = new RegExp(`^\\[(${EVIDENCE_LABELS.join('|')})\\]`)
 /**
  * Source citations, rendered as quiet reference marks. The first group is the
  * recording keys of "From Capability to Value"; the second is the book keys of
- * "The Binding Link", whose locators are pages, chapters, or named sections.
+ * "The Binding Link", whose locators are pages, chapters, or named sections. The third
+ * group is the book and data keys of the salary-to-wealth article.
  */
 const CITE_PATTERN =
-  /^\[(?:TH|LM|LT-full|LT|SA|slides|repo|docs|YC video|x\.ai|Leads|Offers|Money|Bezos|Traction|RFA|Predictable|SalesFormula|WoL|Motive|Courage|Influence|PreSuasion|Yes|Expert|OneMany|Friends|FP|FA)\b[^\]]*\]/
+  /^\[(?:TH|LM|LT-full|LT|SA|slides|repo|docs|YC video|x\.ai|Leads|Offers|Money|Bezos|Traction|RFA|Predictable|SalesFormula|WoL|Motive|Courage|Influence|PreSuasion|Yes|Expert|OneMany|Friends|FP|FA|Bogle|Bernstein|Quinn|Hallam|Murray|Tobias|Chilton|Farrell|Edelman|MND|MMind|MWND|Damodaran|SCF|BLS|IRS|DMS|Morningstar|Babcock|Pinkley|Dolan|Enns|Mohammed|Liozu|Porter|Caldwell|Anderson|Baker|ECEC|SSA)\b[^\]]*\]/
 
 export function slugify(text: string): string {
   return text

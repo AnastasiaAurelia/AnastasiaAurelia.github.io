@@ -17,6 +17,8 @@ interface SeoProps {
   modifiedTime?: string
   /** A Sanity image with required alt — becomes og:image/twitter:image when present. */
   image?: SanityImageWithAlt
+  /** A static, absolute image URL (code-backed articles) — used only when `image` is absent. */
+  staticImage?: { url: string; alt: string }
 }
 
 export function Seo({
@@ -28,10 +30,12 @@ export function Seo({
   publishedTime,
   modifiedTime,
   image,
+  staticImage,
 }: SeoProps) {
   const fullTitle = path === '/' ? title : `${title} · ${SITE.name}`
   const url = `${SITE.url}${path}`
-  const imageUrl = image ? urlForImage(image).auto('format').fit('max').width(1200).url() : null
+  const imageUrl = image ? urlForImage(image).auto('format').fit('max').width(1200).url() : (staticImage?.url ?? null)
+  const imageAlt = image ? image.alt : staticImage?.alt
 
   return (
     <Helmet>
@@ -45,7 +49,7 @@ export function Seo({
       <meta property="og:url" content={url} />
       <meta property="og:site_name" content={SITE.name} />
       {imageUrl ? <meta property="og:image" content={imageUrl} /> : null}
-      {imageUrl && image ? <meta property="og:image:alt" content={image.alt} /> : null}
+      {imageUrl && imageAlt ? <meta property="og:image:alt" content={imageAlt} /> : null}
       {ogType === 'article' && publishedTime ? (
         <meta property="article:published_time" content={publishedTime} />
       ) : null}

@@ -565,4 +565,50 @@
   .long-form-references .article-paragraph {
     font-size: 0.95rem;
   }
+
+  /* Calculator controls (finance series): token colours, comfortable touch target. */
+  .calc-range {
+    accent-color: var(--color-accent);
+    width: 100%;
+    min-width: 0;
+    height: 1.75rem;
+    cursor: pointer;
+  }
+  .calc-range:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  /* Number field + unit as one bordered group (SliderField). */
+  .calc-field {
+    /* One shared width so slider tracks end on the same line in every
+       calculator; grows only if a value genuinely needs more room. */
+    min-width: 9.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 2px;
+    background: var(--color-paper);
+    padding: 0.25rem 0.5rem;
+    white-space: nowrap;
+  }
+  .calc-field:focus-within {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+  .calc-field-input {
+    flex: 1 1 auto;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    outline: none;
+  }
+  .calc-field-unit {
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+  }
 }

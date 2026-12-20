@@ -1,0 +1,454 @@
+{
+ "ceiling": [
+  {
+   "args": [
+    74000,
+    9000
+   ],
+   "expected": 83000
+  },
+  {
+   "args": [
+    50000,
+    -3000
+   ],
+   "expected": 47000
+  }
+ ],
+ "bargain": [
+  {
+   "args": [
+    70000,
+    83000,
+    0.5
+   ],
+   "expected": {
+    "deal": true,
+    "surplus": 13000,
+    "price": 76500.0,
+    "leftOnTable": 6500.0
+   }
+  },
+  {
+   "args": [
+    70000,
+    83000,
+    0.0
+   ],
+   "expected": {
+    "deal": true,
+    "surplus": 13000,
+    "price": 70000.0,
+    "leftOnTable": 13000.0
+   }
+  },
+  {
+   "args": [
+    70000,
+    83000,
+    1.0
+   ],
+   "expected": {
+    "deal": true,
+    "surplus": 13000,
+    "price": 83000.0,
+    "leftOnTable": 0.0
+   }
+  },
+  {
+   "args": [
+    90000,
+    83000,
+    0.5
+   ],
+   "expected": {
+    "deal": false,
+    "surplus": -7000,
+    "price": null,
+    "leftOnTable": null
+   }
+  }
+ ],
+ "pAcceptUniform": [
+  {
+   "args": [
+    60000,
+    68000,
+    92000
+   ],
+   "expected": 1.0
+  },
+  {
+   "args": [
+    81000,
+    68000,
+    92000
+   ],
+   "expected": 0.4583333333333333
+  },
+  {
+   "args": [
+    95000,
+    68000,
+    92000
+   ],
+   "expected": 0.0
+  }
+ ],
+ "expectedGain": [
+  {
+   "args": [
+    81000,
+    70000,
+    68000,
+    92000
+   ],
+   "expected": 5041.666666666666
+  },
+  {
+   "args": [
+    75000,
+    70000,
+    68000,
+    92000
+   ],
+   "expected": 3541.666666666667
+  },
+  {
+   "args": [
+    65000,
+    70000,
+    68000,
+    92000
+   ],
+   "expected": 0.0
+  }
+ ],
+ "optimalAskUniform": [
+  {
+   "args": [
+    70000,
+    68000,
+    92000
+   ],
+   "expected": 81000.0
+  },
+  {
+   "args": [
+    50000,
+    50000,
+    80000
+   ],
+   "expected": 65000.0
+  },
+  {
+   "args": [
+    90000,
+    68000,
+    92000
+   ],
+   "expected": 91000.0
+  },
+  {
+   "args": [
+    20000,
+    68000,
+    92000
+   ],
+   "expected": 68000
+  }
+ ],
+ "askOutcome": [
+  {
+   "args": [
+    70000,
+    68000,
+    92000
+   ],
+   "expected": {
+    "ask": 81000.0,
+    "feasible": true,
+    "corner": false,
+    "pAccept": 0.4583333333333333,
+    "expectedGain": 5041.666666666666
+   }
+  },
+  {
+   "args": [
+    95000,
+    68000,
+    92000
+   ],
+   "expected": {
+    "ask": 95000,
+    "feasible": false,
+    "corner": false,
+    "pAccept": 0.0,
+    "expectedGain": 0.0
+   }
+  },
+  {
+   "args": [
+    92000,
+    68000,
+    92000
+   ],
+   "expected": {
+    "ask": 92000,
+    "feasible": false,
+    "corner": false,
+    "pAccept": 0.0,
+    "expectedGain": 0.0
+   }
+  },
+  {
+   "args": [
+    40000,
+    60000,
+    60000
+   ],
+   "expected": {
+    "ask": 60000,
+    "feasible": true,
+    "corner": true,
+    "pAccept": 1.0,
+    "expectedGain": 20000.0
+   }
+  }
+ ],
+ "lifetimeGap": [
+  {
+   "args": [
+    5000,
+    0.03,
+    0.03,
+    44,
+    0
+   ],
+   "expected": 784193.6894743112
+  },
+  {
+   "args": [
+    15000,
+    0.03,
+    0.03,
+    36,
+    0
+   ],
+   "expected": 1519485.7253606245
+  },
+  {
+   "args": [
+    7000,
+    0.03,
+    0.05,
+    26,
+    0
+   ],
+   "expected": 489678.49714017997
+  },
+  {
+   "args": [
+    5000,
+    0.03,
+    0.03,
+    44,
+    0.083
+   ],
+   "expected": 209985.94052416438
+  }
+ ],
+ "cumulativePayGap": [
+  {
+   "args": [
+    5000,
+    0.03,
+    44,
+    0
+   ],
+   "expected": 445242.0455746513
+  },
+  {
+   "args": [
+    5000,
+    0.03,
+    44,
+    0.083
+   ],
+   "expected": 82797.56150966407
+  }
+ ],
+ "realValueToday": [
+  {
+   "args": [
+    784194,
+    0.03,
+    44
+   ],
+   "expected": 213592.3175881442
+  },
+  {
+   "args": [
+    1519486,
+    0.03,
+    36
+   ],
+   "expected": 524271.93941968394
+  },
+  {
+   "args": [
+    381068,
+    0.05,
+    26
+   ],
+   "expected": 107171.84438602164
+  }
+ ],
+ "profit": [
+  {
+   "args": [
+    100,
+    60,
+    1000000.0,
+    30000000.0
+   ],
+   "expected": 10000000.0
+  },
+  {
+   "args": [
+    110,
+    60,
+    800000.0,
+    30000000.0
+   ],
+   "expected": 10000000.0
+  }
+ ],
+ "breakevenVolumeChange": [
+  {
+   "args": [
+    -0.1,
+    0.4
+   ],
+   "expected": 0.3333333333333333
+  },
+  {
+   "args": [
+    0.1,
+    0.4
+   ],
+   "expected": -0.2
+  },
+  {
+   "args": [
+    -0.1,
+    0.2
+   ],
+   "expected": 1.0
+  },
+  {
+   "args": [
+    0.05,
+    0.6
+   ],
+   "expected": -0.07692307692307693
+  },
+  {
+   "args": [
+    -0.4,
+    0.4
+   ],
+   "expected": null
+  },
+  {
+   "args": [
+    -0.5,
+    0.4
+   ],
+   "expected": null
+  }
+ ],
+ "optimalPriceConstElasticity": [
+  {
+   "args": [
+    60,
+    1.76
+   ],
+   "expected": 138.94736842105263
+  },
+  {
+   "args": [
+    60,
+    2.5
+   ],
+   "expected": 100.0
+  },
+  {
+   "args": [
+    60,
+    4
+   ],
+   "expected": 80.0
+  }
+ ],
+ "profitConstElasticity": [
+  {
+   "args": [
+    90,
+    60,
+    2.5,
+    1000000.0
+   ],
+   "expected": 390.40464940350364
+  },
+  {
+   "args": [
+    100,
+    60,
+    2.5,
+    1000000.0
+   ],
+   "expected": 400.0
+  }
+ ],
+ "freelanceRate": [
+  {
+   "args": [
+    64064,
+    0.4287006331022008,
+    8000,
+    46,
+    40,
+    0.6
+   ],
+   "expected": 90.15242514407554
+  },
+  {
+   "args": [
+    64064,
+    0.3,
+    0,
+    48,
+    40,
+    1.0
+   ],
+   "expected": 43.376666666666665
+  }
+ ],
+ "effectiveHourly": [
+  {
+   "args": [
+    15000,
+    40
+   ],
+   "expected": 375.0
+  },
+  {
+   "args": [
+    15000,
+    120
+   ],
+   "expected": 125.0
+  }
+ ]
+}

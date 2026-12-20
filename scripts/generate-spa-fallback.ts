@@ -140,6 +140,18 @@ const ENTRY_POINTS: EntryPoint[] = [
     description:
       'A synthesis of forty-five books on problem framing, statistics and causal inference, market and competitive research, product feasibility, pricing and valuation, and decision science under uncertainty -- resolved into one reusable research-to-decision method, five worked cases, and original verified figures.',
   },
+  {
+    route: 'articles/you-will-earn-millions',
+    title: 'You Will Earn Millions. Will You Keep One? · Anastasia Aurelia',
+    description:
+      'A median salary passes nearly $5 million through your hands over a career. The mathematics of savings rate, time, real returns, costs and behaviour -- with interactive calculators and a century of market data.',
+  },
+  {
+    route: 'articles/your-pay-is-a-price',
+    title: 'Your Pay Is a Price. Who Set It? · Anastasia Aurelia',
+    description:
+      'Pay is a price set by value, alternatives and share. The mathematics of bargaining zones, first offers, price leverage, elasticity and freelance rates, with interactive calculators and 2026 data.',
+  },
 ].map((entry) => (typeof entry === 'string' ? { route: entry } : entry))
 
 function withStaticSocialMetadata(html: string, entry: EntryPoint) {

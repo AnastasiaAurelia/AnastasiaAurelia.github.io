@@ -116,8 +116,44 @@ export const BUSINESS_RESEARCH_ARTICLE_SUMMARY: SanityArticleSummary = {
   featured: false,
 }
 
+export const SALARY_MILLIONAIRE_SLUG = 'you-will-earn-millions'
+
+export const SALARY_MILLIONAIRE_SUBTITLE =
+  'The mathematics of turning an ordinary salary into lasting wealth, and what twelve books and a century of market data say about the parts the mathematics cannot promise'
+
+export const SALARY_MILLIONAIRE_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.you-will-earn-millions',
+  title: 'You Will Earn Millions. Will You Keep One?',
+  slug: SALARY_MILLIONAIRE_SLUG,
+  excerpt:
+    'A median full-time salary passes nearly $5 million through your hands over a career. One derived equation, 59 replayed US careers, a Monte Carlo, an audit of famous compounding examples, and a close reading of the millionaire surveys show how much of it can stay, and in what currency.',
+  publishedAt: '2026-12-20',
+  tags: ['Personal Finance', 'Compounding', 'Investing'],
+  category: 'Research',
+  featured: false,
+}
+
 /** Code-backed editorial pages that live outside Sanity, newest first. */
+export const PAY_PRICE_SLUG = 'your-pay-is-a-price'
+
+export const PAY_PRICE_SUBTITLE =
+  'The economics of personal value, pricing power and negotiation, and the mathematics of the money left on the table'
+
+export const PAY_PRICE_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.your-pay-is-a-price',
+  title: 'Your Pay Is a Price. Who Set It?',
+  slug: PAY_PRICE_SLUG,
+  excerpt:
+    'A salary or a fee is not a measurement of worth but a price, set by three different forces: the buyer’s value, both sides’ alternatives, and the share each captures. Equations, ten books and 2026 data show how to tell which one is holding you back.',
+  publishedAt: '2026-12-20',
+  tags: ['Negotiation', 'Pricing', 'Labour Economics'],
+  category: 'Research',
+  featured: false,
+}
+
 export const STATIC_ARTICLE_SUMMARIES: SanityArticleSummary[] = [
+  PAY_PRICE_ARTICLE_SUMMARY,
+  SALARY_MILLIONAIRE_ARTICLE_SUMMARY,
   BUSINESS_RESEARCH_ARTICLE_SUMMARY,
   PROXIMA_BUNDLER_ARTICLE_SUMMARY,
   CONTROL_PLANE_ARTICLE_SUMMARY,

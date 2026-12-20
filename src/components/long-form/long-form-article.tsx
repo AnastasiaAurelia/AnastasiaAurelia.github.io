@@ -112,9 +112,22 @@ export interface LongFormArticleProps {
    * tokens (equations, identifiers) opt into aggressive wrapping here.
    */
   bodyClassName?: string
+  /** Optional original cover illustration, rendered under the header. */
+  cover?: ReactNode
+  /** Optional static social-sharing image (site-relative path + alt text). */
+  socialImage?: { path: string; alt: string }
 }
 
-export function LongFormArticle({ summary, subtitle, kicker, markdown, renderVisual, bodyClassName }: LongFormArticleProps) {
+export function LongFormArticle({
+  summary,
+  subtitle,
+  kicker,
+  markdown,
+  renderVisual,
+  bodyClassName,
+  cover,
+  socialImage,
+}: LongFormArticleProps) {
   const articleRef = useRef<HTMLElement>(null)
   const [mobileTocOpen, setMobileTocOpen] = useState(false)
 
@@ -147,6 +160,7 @@ export function LongFormArticle({ summary, subtitle, kicker, markdown, renderVis
         path={path}
         ogType="article"
         publishedTime={summary.publishedAt}
+        staticImage={socialImage ? { url: `${SITE.url}${socialImage.path}`, alt: socialImage.alt } : undefined}
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -184,6 +198,7 @@ export function LongFormArticle({ summary, subtitle, kicker, markdown, renderVis
             <p className="label-mono text-ink-faint">{summary.tags.join(' · ')}</p>
           </div>
         </header>
+        {cover ? <div className="max-w-4xl">{cover}</div> : null}
 
         <details
           className="mt-10 rounded-sm border border-line lg:hidden"
