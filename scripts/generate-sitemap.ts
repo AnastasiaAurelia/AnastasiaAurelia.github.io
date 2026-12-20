@@ -8,7 +8,7 @@ import { SITE } from '../src/content/site.ts'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'l3uxv1lk'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
-const localArticleSlugs = ['semiconductor-systems-guide', 'hidden-structure-of-work', 'from-capability-to-value', 'the-binding-link', 'the-control-plane-problem', 'business-research-from-first-principles', 'you-will-earn-millions', 'your-pay-is-a-price']
+const localArticleSlugs = ['semiconductor-systems-guide', 'hidden-structure-of-work', 'from-capability-to-value', 'the-binding-link', 'the-control-plane-problem', 'business-research-from-first-principles', 'you-will-earn-millions', 'your-pay-is-a-price', 'the-invisible-forces-that-run-the-world']
 
 const client = createClient({
   projectId,

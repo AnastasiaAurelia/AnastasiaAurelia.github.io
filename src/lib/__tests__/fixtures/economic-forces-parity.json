@@ -1,0 +1,352 @@
+{
+ "arbitrageRound": [
+  {
+   "args": [
+    10.0,
+    0.3
+   ],
+   "expected": {
+    "gapBefore": 10.0,
+    "profitCaptured": 3.0,
+    "gapAfter": 7.0
+   }
+  },
+  {
+   "args": [
+    10.0,
+    0.0
+   ],
+   "expected": {
+    "gapBefore": 10.0,
+    "profitCaptured": 0.0,
+    "gapAfter": 10.0
+   }
+  },
+  {
+   "args": [
+    10.0,
+    0.99
+   ],
+   "expected": {
+    "gapBefore": 10.0,
+    "profitCaptured": 9.9,
+    "gapAfter": 0.09999999999999964
+   }
+  },
+  {
+   "args": [
+    0.0,
+    0.5
+   ],
+   "expected": {
+    "gapBefore": 0.0,
+    "profitCaptured": 0.0,
+    "gapAfter": 0.0
+   }
+  }
+ ],
+ "velocity": [
+  {
+   "args": [
+    0.0
+   ],
+   "expected": 2.0
+  },
+  {
+   "args": [
+    1.0
+   ],
+   "expected": 8.0
+  },
+  {
+   "args": [
+    0.5
+   ],
+   "expected": 5.0
+  },
+  {
+   "args": [
+    0.25,
+    1.0,
+    5.0
+   ],
+   "expected": 2.0
+  }
+ ],
+ "priceLevel": [
+  {
+   "args": [
+    1000.0,
+    0.1,
+    500.0
+   ],
+   "expected": 5.2
+  },
+  {
+   "args": [
+    1000.0,
+    0.9,
+    500.0
+   ],
+   "expected": 14.8
+  },
+  {
+   "args": [
+    1000.0,
+    0.5,
+    500.0
+   ],
+   "expected": 10.0
+  }
+ ],
+ "panicContractionComparison": [
+  {
+   "args": [
+    1000.0,
+    500.0,
+    0.9,
+    0.2,
+    0.3
+   ],
+   "expected": {
+    "priceBeforePanic": 14.8,
+    "priceAfterPanicHoldSteady": 6.4,
+    "priceAfterPanicAndContraction": 4.48,
+    "contractionMakesItWorse": true
+   }
+  },
+  {
+   "args": [
+    1000.0,
+    500.0,
+    0.5,
+    0.5,
+    0.0
+   ],
+   "expected": {
+    "priceBeforePanic": 10.0,
+    "priceAfterPanicHoldSteady": 10.0,
+    "priceAfterPanicAndContraction": 10.0,
+    "contractionMakesItWorse": false
+   }
+  }
+ ],
+ "commonsEquilibrium": [
+  {
+   "args": [
+    0.0,
+    1.0
+   ],
+   "expected": {
+    "payoffCooperateCooperate": 10.0,
+    "payoffDefectDefect": -2.0,
+    "payoffDefectVsCooperator": 9.0,
+    "payoffCooperatorVsDefector": -1.0,
+    "equilibriumRegime": "cooperation_dominant",
+    "defectionDominant": false,
+    "accuracyMargin": 1.0,
+    "accuracyThresholdNeeded": 0.5,
+    "sanctionsFlipEquilibrium": true
+   }
+  },
+  {
+   "args": [
+    0.3,
+    0.7
+   ],
+   "expected": {
+    "payoffCooperateCooperate": 9.4,
+    "payoffDefectDefect": -1.4,
+    "payoffDefectVsCooperator": 9.6,
+    "payoffCooperatorVsDefector": -1.6,
+    "equilibriumRegime": "defection_dominant",
+    "defectionDominant": true,
+    "accuracyMargin": 0.39999999999999997,
+    "accuracyThresholdNeeded": 0.5,
+    "sanctionsFlipEquilibrium": false
+   }
+  },
+  {
+   "args": [
+    0.0,
+    0.0
+   ],
+   "expected": {
+    "payoffCooperateCooperate": 10.0,
+    "payoffDefectDefect": 0.0,
+    "payoffDefectVsCooperator": 11.0,
+    "payoffCooperatorVsDefector": -1.0,
+    "equilibriumRegime": "defection_dominant",
+    "defectionDominant": true,
+    "accuracyMargin": 0.0,
+    "accuracyThresholdNeeded": 0.5,
+    "sanctionsFlipEquilibrium": false
+   }
+  },
+  {
+   "args": [
+    0.1,
+    0.9
+   ],
+   "expected": {
+    "payoffCooperateCooperate": 9.8,
+    "payoffDefectDefect": -1.8,
+    "payoffDefectVsCooperator": 9.2,
+    "payoffCooperatorVsDefector": -1.2,
+    "equilibriumRegime": "cooperation_dominant",
+    "defectionDominant": false,
+    "accuracyMargin": 0.8,
+    "accuracyThresholdNeeded": 0.5,
+    "sanctionsFlipEquilibrium": true
+   }
+  }
+ ],
+ "cobbDouglasMrs": [
+  {
+   "args": [
+    2.0,
+    4.0,
+    0.5
+   ],
+   "expected": 2.0
+  },
+  {
+   "args": [
+    1.0,
+    1.0,
+    0.2
+   ],
+   "expected": 0.25
+  },
+  {
+   "args": [
+    5.0,
+    5.0,
+    0.8
+   ],
+   "expected": 4.000000000000001
+  }
+ ],
+ "contractCurvePoint": [
+  {
+   "args": [
+    5.0,
+    10.0,
+    20.0,
+    0.5,
+    0.5
+   ],
+   "expected": 10.0
+  },
+  {
+   "args": [
+    4.0,
+    10.0,
+    20.0,
+    0.7,
+    0.3
+   ],
+   "expected": 2.181818181818182
+  },
+  {
+   "args": [
+    1.0,
+    10.0,
+    20.0,
+    0.5,
+    0.5
+   ],
+   "expected": 2.0
+  },
+  {
+   "args": [
+    9.0,
+    10.0,
+    20.0,
+    0.5,
+    0.5
+   ],
+   "expected": 18.0
+  }
+ ],
+ "ricardoGains": [
+  {
+   "args": [
+    80,
+    90,
+    120,
+    100
+   ],
+   "expected": {
+    "totalHoursBeforeSpecialization": 390,
+    "totalHoursAfterSpecialization": 360,
+    "hoursSaved": 30,
+    "aSpecializesIn": "wine"
+   }
+  },
+  {
+   "args": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "expected": {
+    "totalHoursBeforeSpecialization": 600,
+    "totalHoursAfterSpecialization": 600,
+    "hoursSaved": 0,
+    "aSpecializesIn": "cloth"
+   }
+  }
+ ],
+ "unequalExchangeTerms": [
+  {
+   "args": [
+    80,
+    100,
+    10,
+    10,
+    0.2
+   ],
+   "expected": {
+    "priceA": 960.0,
+    "priceB": 1200.0,
+    "marketExchangeRatioBPerA": 0.8,
+    "equalWageExchangeRatioBPerA": 0.8,
+    "wageDrivenDistortion": 1.0
+   }
+  },
+  {
+   "args": [
+    80,
+    100,
+    20,
+    5,
+    0.2
+   ],
+   "expected": {
+    "priceA": 1920.0,
+    "priceB": 600.0,
+    "marketExchangeRatioBPerA": 3.2,
+    "equalWageExchangeRatioBPerA": 0.8,
+    "wageDrivenDistortion": 4.0
+   }
+  },
+  {
+   "args": [
+    80,
+    100,
+    10,
+    10,
+    0.0
+   ],
+   "expected": {
+    "priceA": 800.0,
+    "priceB": 1000.0,
+    "marketExchangeRatioBPerA": 0.8,
+    "equalWageExchangeRatioBPerA": 0.8,
+    "wageDrivenDistortion": 1.0
+   }
+  }
+ ]
+}

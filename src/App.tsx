@@ -23,6 +23,9 @@ const YourPayIsAPricePage = lazy(() => import('@/pages/your-pay-is-a-price-page'
 const BusinessResearchFromFirstPrinciplesPage = lazy(
   () => import('@/pages/business-research-from-first-principles-page'),
 )
+const TheInvisibleForcesThatRunTheWorldPage = lazy(
+  () => import('@/pages/the-invisible-forces-that-run-the-world-page'),
+)
 
 function App() {
   return (
@@ -54,6 +57,14 @@ function App() {
           element={
             <Suspense fallback={<LoadingState label="Loading article" />}>
               <YourPayIsAPricePage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/the-invisible-forces-that-run-the-world"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <TheInvisibleForcesThatRunTheWorldPage />
             </Suspense>
           }
         />

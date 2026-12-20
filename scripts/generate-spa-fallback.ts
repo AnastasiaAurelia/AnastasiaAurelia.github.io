@@ -152,6 +152,13 @@ const ENTRY_POINTS: EntryPoint[] = [
     description:
       'Pay is a price set by value, alternatives and share. The mathematics of bargaining zones, first offers, price leverage, elasticity and freelance rates, with interactive calculators and 2026 data.',
   },
+  {
+    route: 'articles/the-invisible-forces-that-run-the-world',
+    title: 'The Invisible Forces That Run the World · Anastasia Aurelia',
+    description:
+      'Adam Smith\u2019s invisible hand is actually at least three separate mechanisms \u2014 expectations, institutions, and power \u2014 each with its own documented failure mode. Fifteen economists, five original interactive models, and two centuries of evidence.',
+    image: '/images/articles/the-invisible-forces-that-run-the-world/social-card.png',
+  },
 ].map((entry) => (typeof entry === 'string' ? { route: entry } : entry))
 
 function withStaticSocialMetadata(html: string, entry: EntryPoint) {

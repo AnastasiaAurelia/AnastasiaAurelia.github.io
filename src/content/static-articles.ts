@@ -151,7 +151,26 @@ export const PAY_PRICE_ARTICLE_SUMMARY: SanityArticleSummary = {
   featured: false,
 }
 
+/** Code-backed editorial pages that live outside Sanity, newest first. */
+export const INVISIBLE_FORCES_SLUG = 'the-invisible-forces-that-run-the-world'
+
+export const INVISIBLE_FORCES_SUBTITLE =
+  'Why "the invisible hand" is the wrong number of hands: expectations, institutions, and power, named and modeled'
+
+export const INVISIBLE_FORCES_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.the-invisible-forces-that-run-the-world',
+  title: 'The Invisible Forces That Run the World',
+  slug: INVISIBLE_FORCES_SLUG,
+  excerpt:
+    'Adam Smith\u2019s invisible hand is actually at least three separate mechanisms \u2014 expectations, institutions, and power \u2014 each with its own documented failure mode. Fifteen economists, five original interactive models, and two centuries of evidence.',
+  publishedAt: '2026-12-20',
+  tags: ['Economic Theory', 'Institutions', 'Game Theory'],
+  category: 'Research',
+  featured: false,
+}
+
 export const STATIC_ARTICLE_SUMMARIES: SanityArticleSummary[] = [
+  INVISIBLE_FORCES_ARTICLE_SUMMARY,
   PAY_PRICE_ARTICLE_SUMMARY,
   SALARY_MILLIONAIRE_ARTICLE_SUMMARY,
   BUSINESS_RESEARCH_ARTICLE_SUMMARY,
