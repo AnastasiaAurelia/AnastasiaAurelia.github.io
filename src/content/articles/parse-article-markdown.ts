@@ -2,7 +2,7 @@
  * A deliberately small Markdown parser for code-backed long-form
  * articles. It supports only the subset those articles use (headings,
  * paragraphs, lists, pipe tables, blockquote callouts, bold, italic,
- * inline code, and bracketed evidence labels) so the article text can
+ * inline code, inline and display math, and bracketed evidence labels) so the article text can
  * live in one Markdown file that stays diff-able against its research
  * source, without adding a Markdown dependency to the bundle.
  *
@@ -22,6 +22,7 @@ export type Inline =
   | { type: 'label'; label: EvidenceLabel }
   | { type: 'cite'; value: string }
   | { type: 'link'; href: string; children: Inline[] }
+  | { type: 'math'; latex: string }
 
 export type Block =
   | { type: 'heading'; level: 3 | 4; id: string; text: string }
@@ -59,7 +60,39 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-/** Inline tokens: **strong**, *em*, `code`, and [EVIDENCE LABEL]. */
+/**
+ * Inline math: `$…$`, using Pandoc's tex_math_dollars rules so prose about money is never
+ * mistaken for math:
+ *   - the opening `$` is not part of `$$` and is followed by a non-space character;
+ *   - the closing `$` is the next unescaped `$`, is preceded by a non-space character and is
+ *     NOT followed by a digit (so "$100–$200", "$5/$10" and "$120 and $76" stay text);
+ *   - an escaped `\$` is never a delimiter (in prose it renders as a literal "$");
+ *   - no line break inside, and at most MAX_INLINE_MATH characters.
+ * If the first unescaped `$` after the opener does not qualify, there is no math span and the
+ * opener is ordinary text. Returns the index of the closing `$`, or -1.
+ */
+const MAX_INLINE_MATH = 300
+
+export function matchInlineMath(source: string, i: number): number {
+  if (source[i] !== '$' || source[i + 1] === '$' || source[i - 1] === '$' || source[i - 1] === '\\') return -1
+  const first = source[i + 1]
+  if (first === undefined || /\s/.test(first)) return -1
+  for (let j = i + 1; j < source.length && j - i <= MAX_INLINE_MATH + 1; j++) {
+    const c = source[j]
+    if (c === '\\') {
+      j++
+      continue
+    }
+    if (c === '\n') return -1
+    if (c === '$') {
+      if (/\s/.test(source[j - 1]) || /\d/.test(source[j + 1] ?? '') || source[j + 1] === '$') return -1
+      return j
+    }
+  }
+  return -1
+}
+
+/** Inline tokens: **strong**, *em*, `code`, $math$, and [EVIDENCE LABEL]. */
 export function parseInline(source: string): Inline[] {
   const out: Inline[] = []
   let buffer = ''
@@ -101,6 +134,23 @@ export function parseInline(source: string): Inline[] {
       continue
     }
 
+    // An escaped dollar is a literal "$" and never opens or closes math.
+    if (rest.startsWith('\\$')) {
+      buffer += '$'
+      i += 2
+      continue
+    }
+
+    if (source[i] === '$') {
+      const close = matchInlineMath(source, i)
+      if (close > 0) {
+        flush()
+        out.push({ type: 'math', latex: source.slice(i + 1, close) })
+        i = close + 1
+        continue
+      }
+    }
+
     if (rest.startsWith('**')) {
       const close = source.indexOf('**', i + 2)
       if (close > i + 2) {
@@ -125,8 +175,16 @@ export function parseInline(source: string): Inline[] {
 
     if (rest.startsWith('*') && !rest.startsWith('**')) {
       // Italic closes on the next single asterisk not part of a "**" pair.
+      // An asterisk inside an inline-math span (e.g. $t^*$) never closes the italic.
       let close = i + 1
       while (close < source.length) {
+        if (source[close] === '$') {
+          const mathEnd = matchInlineMath(source, close)
+          if (mathEnd > 0) {
+            close = mathEnd + 1
+            continue
+          }
+        }
         if (source[close] === '*' && source[close + 1] !== '*' && source[close - 1] !== '*') break
         close++
       }
@@ -153,6 +211,9 @@ export function inlineText(nodes: Inline[]): string {
         case 'text':
         case 'code':
           return node.value
+        case 'math':
+          // Keep the source form so ids, word counts and parity texts are unchanged.
+          return `$${node.latex}$`
         case 'cite':
           return `[${node.value}]`
         case 'label':
