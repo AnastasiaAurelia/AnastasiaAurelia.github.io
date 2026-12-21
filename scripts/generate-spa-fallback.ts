@@ -159,6 +159,13 @@ const ENTRY_POINTS: EntryPoint[] = [
       'Adam Smith\u2019s invisible hand is actually at least three separate mechanisms \u2014 expectations, institutions, and power \u2014 each with its own documented failure mode. Fifteen economists, five original interactive models, and two centuries of evidence.',
     image: '/images/articles/the-invisible-forces-that-run-the-world/social-card.png',
   },
+  {
+    route: 'articles/why-people-buy',
+    title: 'Why People Buy: The Economics of the Second Sale · Anastasia Aurelia',
+    description:
+      'A purchase is a forecast the buyer makes under uncertainty. Fifteen sales books from 1906\u20131935, rebuilt as models of trust, funnels, acquisition cost and customer value \u2014 and, inside a simple model, the exact condition under which honest selling beats high pressure.',
+    image: '/images/articles/why-people-buy/social-card.png',
+  },
 ].map((entry) => (typeof entry === 'string' ? { route: entry } : entry))
 
 function withStaticSocialMetadata(html: string, entry: EntryPoint) {

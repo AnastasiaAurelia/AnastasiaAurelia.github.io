@@ -26,6 +26,7 @@ const BusinessResearchFromFirstPrinciplesPage = lazy(
 const TheInvisibleForcesThatRunTheWorldPage = lazy(
   () => import('@/pages/the-invisible-forces-that-run-the-world-page'),
 )
+const WhyPeopleBuyPage = lazy(() => import('@/pages/why-people-buy-page'))
 
 function App() {
   return (
@@ -57,6 +58,14 @@ function App() {
           element={
             <Suspense fallback={<LoadingState label="Loading article" />}>
               <YourPayIsAPricePage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/why-people-buy"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <WhyPeopleBuyPage />
             </Suspense>
           }
         />

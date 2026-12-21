@@ -169,7 +169,25 @@ export const INVISIBLE_FORCES_ARTICLE_SUMMARY: SanityArticleSummary = {
   featured: false,
 }
 
+export const WHY_PEOPLE_BUY_SLUG = 'why-people-buy'
+
+export const WHY_PEOPLE_BUY_SUBTITLE =
+  "A 1925 psychologist's model of buying, rebuilt as a model of uncertainty, trust and repeat purchase, and the precise conditions under which honest selling pays"
+
+export const WHY_PEOPLE_BUY_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.why-people-buy',
+  title: 'Why People Buy: The Economics of the Second Sale',
+  slug: WHY_PEOPLE_BUY_SLUG,
+  excerpt:
+    'A purchase is a forecast the buyer makes under uncertainty. Fifteen sales books from 1906\u20131935, rebuilt as models of trust, funnels, acquisition cost and customer value \u2014 and, inside a simple model, the exact condition under which honest selling beats high pressure.',
+  publishedAt: '2026-12-21',
+  tags: ['Sales', 'Behavioral Economics', 'Customer Value'],
+  category: 'Research',
+  featured: false,
+}
+
 export const STATIC_ARTICLE_SUMMARIES: SanityArticleSummary[] = [
+  WHY_PEOPLE_BUY_ARTICLE_SUMMARY,
   INVISIBLE_FORCES_ARTICLE_SUMMARY,
   PAY_PRICE_ARTICLE_SUMMARY,
   SALARY_MILLIONAIRE_ARTICLE_SUMMARY,

@@ -1,0 +1,1386 @@
+{
+ "tolerance_rel": 1e-12,
+ "tolerance_abs": 1e-09,
+ "cases": [
+  {
+   "fn": "expected_surplus",
+   "ts": "expectedSurplus",
+   "args": [
+    0.6,
+    120,
+    10,
+    90
+   ],
+   "expected": -14.0
+  },
+  {
+   "fn": "expected_surplus",
+   "ts": "expectedSurplus",
+   "args": [
+    0.6,
+    120,
+    10,
+    90,
+    1,
+    15
+   ],
+   "expected": 16.0
+  },
+  {
+   "fn": "expected_surplus",
+   "ts": "expectedSurplus",
+   "args": [
+    0.5,
+    10,
+    0,
+    0,
+    0,
+    999
+   ],
+   "expected": 5.0
+  },
+  {
+   "fn": "expected_surplus",
+   "ts": "expectedSurplus",
+   "args": [
+    1.1,
+    1,
+    1,
+    1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "expected_surplus",
+   "ts": "expectedSurplus",
+   "args": [
+    0.5,
+    -1,
+    1,
+    1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "purchase_decision",
+   "ts": "purchaseDecision",
+   "args": [
+    0.6,
+    120,
+    10,
+    76
+   ],
+   "expected": "INDIFFERENT"
+  },
+  {
+   "fn": "purchase_decision",
+   "ts": "purchaseDecision",
+   "args": [
+    0.6,
+    120,
+    10,
+    75
+   ],
+   "expected": "BUY"
+  },
+  {
+   "fn": "purchase_decision",
+   "ts": "purchaseDecision",
+   "args": [
+    0.6,
+    120,
+    10,
+    77
+   ],
+   "expected": "DECLINE"
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    0.9,
+    120,
+    10
+   ],
+   "expected": 109.0
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    0.6,
+    120,
+    10
+   ],
+   "expected": 76.0
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    0.6,
+    120,
+    10,
+    1,
+    15
+   ],
+   "expected": 116.66666666666667
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    0,
+    100,
+    0,
+    1,
+    0
+   ],
+   "expected": null
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    0,
+    0,
+    0,
+    0.5,
+    50
+   ],
+   "expected": null
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    1,
+    100,
+    0
+   ],
+   "expected": 100.0
+  },
+  {
+   "fn": "trust_premium",
+   "ts": "trustPremium",
+   "args": [
+    0.9,
+    0.6,
+    120,
+    10
+   ],
+   "expected": 33.0
+  },
+  {
+   "fn": "trust_premium",
+   "ts": "trustPremium",
+   "args": [
+    0,
+    0.6,
+    120,
+    10,
+    1,
+    0,
+    0
+   ],
+   "expected": null
+  },
+  {
+   "fn": "funnel_counts",
+   "ts": "funnelCounts",
+   "args": [
+    11983,
+    [
+     0.4620712676291413,
+     0.7135633014267654,
+     0.13186535054416604,
+     0.4894433781190019,
+     0.3411764705882353
+    ]
+   ],
+   "expected": [
+    11983.0,
+    5537.0,
+    3951.0,
+    521.0,
+    255.0,
+    87.0
+   ]
+  },
+  {
+   "fn": "funnel_rate",
+   "ts": "funnelRate",
+   "args": [
+    []
+   ],
+   "expected": 1.0
+  },
+  {
+   "fn": "funnel_rate",
+   "ts": "funnelRate",
+   "args": [
+    [
+     0.4620712676291413,
+     0.7135633014267654,
+     0.13186535054416604,
+     0.4894433781190019,
+     0.3411764705882353
+    ]
+   ],
+   "expected": 0.00726028540432279
+  },
+  {
+   "fn": "funnel_rate",
+   "ts": "funnelRate",
+   "args": [
+    [
+     0.5,
+     1.2
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "stage_rates_from_counts",
+   "ts": "stageRatesFromCounts",
+   "args": [
+    [
+     11983,
+     5537,
+     3951,
+     521,
+     255,
+     87
+    ]
+   ],
+   "expected": [
+    0.4620712676291413,
+    0.7135633014267654,
+    0.13186535054416604,
+    0.4894433781190019,
+    0.3411764705882353
+   ]
+  },
+  {
+   "fn": "stage_rates_from_counts",
+   "ts": "stageRatesFromCounts",
+   "args": [
+    [
+     10,
+     11
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "stage_rates_from_counts",
+   "ts": "stageRatesFromCounts",
+   "args": [
+    [
+     10
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "stage_leverage",
+   "ts": "stageLeverage",
+   "args": [
+    [
+     0.4620712676291413,
+     0.7135633014267654,
+     0.13186535054416604,
+     0.4894433781190019,
+     0.3411764705882353
+    ],
+    0.01
+   ],
+   "expected": [
+    {
+     "stage": 0,
+     "relative_gain": 0.021641683221961472,
+     "dR_dr": 0.01571247968213834
+    },
+    {
+     "stage": 1,
+     "relative_gain": 0.014014173626929916,
+     "dR_dr": 0.010174690023724446
+    },
+    {
+     "stage": 2,
+     "relative_gain": 0.07583493282149711,
+     "dR_dr": 0.05505832559017148
+    },
+    {
+     "stage": 3,
+     "relative_gain": 0.020431372549019722,
+     "dR_dr": 0.014833759590792837
+    },
+    {
+     "stage": 4,
+     "relative_gain": 0.02931034482758621,
+     "dR_dr": 0.02128014687473921
+    }
+   ]
+  },
+  {
+   "fn": "stage_leverage",
+   "ts": "stageLeverage",
+   "args": [
+    [
+     0.5,
+     0.0
+    ],
+    0.01
+   ],
+   "expected": [
+    {
+     "stage": 0,
+     "relative_gain": 0.020000000000000018,
+     "dR_dr": 0.0
+    },
+    {
+     "stage": 1,
+     "relative_gain": null,
+     "dR_dr": null
+    }
+   ]
+  },
+  {
+   "fn": "stage_leverage",
+   "ts": "stageLeverage",
+   "args": [
+    [
+     0.995
+    ],
+    0.01
+   ],
+   "expected": [
+    {
+     "stage": 0,
+     "relative_gain": 0.005025125628140614,
+     "dR_dr": 1.0
+    }
+   ]
+  },
+  {
+   "fn": "cac",
+   "ts": "cac",
+   "args": [
+    5,
+    0.02
+   ],
+   "expected": 250.0
+  },
+  {
+   "fn": "cac",
+   "ts": "cac",
+   "args": [
+    5,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "campaign_profit",
+   "ts": "campaignProfit",
+   "args": [
+    50000,
+    0.001,
+    20,
+    2000
+   ],
+   "expected": -1000.0
+  },
+  {
+   "fn": "campaign_profit",
+   "ts": "campaignProfit",
+   "args": [
+    250000,
+    0.001,
+    20,
+    2000,
+    0.001
+   ],
+   "expected": 2750.0
+  },
+  {
+   "fn": "breakeven_reach",
+   "ts": "breakevenReach",
+   "args": [
+    0.001,
+    20,
+    2000
+   ],
+   "expected": 100000.0
+  },
+  {
+   "fn": "breakeven_reach",
+   "ts": "breakevenReach",
+   "args": [
+    0.01,
+    10,
+    100,
+    0.1
+   ],
+   "expected": null
+  },
+  {
+   "fn": "breakeven_reach",
+   "ts": "breakevenReach",
+   "args": [
+    0.01,
+    10,
+    0,
+    0.1
+   ],
+   "expected": 0.0
+  },
+  {
+   "fn": "breakeven_reach",
+   "ts": "breakevenReach",
+   "args": [
+    0.0,
+    10,
+    100
+   ],
+   "expected": null
+  },
+  {
+   "fn": "first_purchase_payback",
+   "ts": "firstPurchasePayback",
+   "args": [
+    250,
+    100
+   ],
+   "expected": 2.5
+  },
+  {
+   "fn": "first_purchase_payback",
+   "ts": "firstPurchasePayback",
+   "args": [
+    250,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "ltv",
+   "ts": "ltv",
+   "args": [
+    100,
+    0.7,
+    0.08
+   ],
+   "expected": 284.21052631578937
+  },
+  {
+   "fn": "ltv",
+   "ts": "ltv",
+   "args": [
+    100,
+    0,
+    0.08
+   ],
+   "expected": 100.0
+  },
+  {
+   "fn": "ltv",
+   "ts": "ltv",
+   "args": [
+    100,
+    1,
+    0.08
+   ],
+   "expected": 1349.9999999999989
+  },
+  {
+   "fn": "ltv",
+   "ts": "ltv",
+   "args": [
+    100,
+    1,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "ltv",
+   "ts": "ltv",
+   "args": [
+    100,
+    0.95,
+    0
+   ],
+   "expected": 1999.9999999999982
+  },
+  {
+   "fn": "ltv_truncated",
+   "ts": "ltvTruncated",
+   "args": [
+    100,
+    0.7,
+    0.08,
+    5
+   ],
+   "expected": 251.7009296422368
+  },
+  {
+   "fn": "ltv_truncated",
+   "ts": "ltvTruncated",
+   "args": [
+    100,
+    1,
+    0,
+    7
+   ],
+   "expected": 700
+  },
+  {
+   "fn": "ltv_truncated",
+   "ts": "ltvTruncated",
+   "args": [
+    100,
+    0.5,
+    0,
+    0
+   ],
+   "expected": 0.0
+  },
+  {
+   "fn": "ltv_truncated",
+   "ts": "ltvTruncated",
+   "args": [
+    100,
+    0.5,
+    0,
+    2.5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "expected_purchases",
+   "ts": "expectedPurchases",
+   "args": [
+    0.7
+   ],
+   "expected": 3.333333333333333
+  },
+  {
+   "fn": "expected_purchases",
+   "ts": "expectedPurchases",
+   "args": [
+    1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "repeat_share",
+   "ts": "repeatShare",
+   "args": [
+    0.7,
+    0.08
+   ],
+   "expected": 0.648148148148148
+  },
+  {
+   "fn": "repeat_share",
+   "ts": "repeatShare",
+   "args": [
+    1,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "value_per_prospect",
+   "ts": "valuePerProspect",
+   "args": [
+    0.2,
+    0.02,
+    100,
+    0.7,
+    0.08
+   ],
+   "expected": 55.70526315789472
+  },
+  {
+   "fn": "pressure_advantage",
+   "ts": "pressureAdvantage",
+   "args": [
+    0.2,
+    0.02,
+    0.3,
+    0.2
+   ],
+   "expected": 1.2244897959183672
+  },
+  {
+   "fn": "pressure_advantage",
+   "ts": "pressureAdvantage",
+   "args": [
+    0,
+    0,
+    0.3,
+    0
+   ],
+   "expected": null
+  },
+  {
+   "fn": "pressure_advantage",
+   "ts": "pressureAdvantage",
+   "args": [
+    0.3,
+    1,
+    0.3,
+    0
+   ],
+   "expected": null
+  },
+  {
+   "fn": "compare_styles",
+   "ts": "compareStyles",
+   "args": [
+    0.2,
+    0.02,
+    0.7,
+    0.3,
+    0.2,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "W_H": 55.70526315789472,
+    "W_P": 33.230769230769226,
+    "regime": "HONEST"
+   }
+  },
+  {
+   "fn": "compare_styles",
+   "ts": "compareStyles",
+   "args": [
+    0.2,
+    0.02,
+    0,
+    0.3,
+    0.2,
+    0,
+    100,
+    0.08
+   ],
+   "expected": {
+    "W_H": 19.6,
+    "W_P": 24.0,
+    "regime": "PRESSURE"
+   }
+  },
+  {
+   "fn": "compare_styles",
+   "ts": "compareStyles",
+   "args": [
+    0.2,
+    0,
+    0.5,
+    0.2,
+    0,
+    0.5,
+    100,
+    0.1
+   ],
+   "expected": {
+    "W_H": 36.66666666666667,
+    "W_P": 36.66666666666667,
+    "regime": "TIE"
+   }
+  },
+  {
+   "fn": "compare_styles",
+   "ts": "compareStyles",
+   "args": [
+    0.2,
+    0.02,
+    0.95,
+    0.3,
+    0.2,
+    0.8,
+    10,
+    0.0064
+   ],
+   "expected": {
+    "W_H": 34.97418439716312,
+    "W_P": 11.702325581395353,
+    "regime": "HONEST"
+   }
+  },
+  {
+   "fn": "breakeven_honest_retention",
+   "ts": "breakevenHonestRetention",
+   "args": [
+    1.2244897959183672,
+    0.3,
+    0.08
+   ],
+   "expected": {
+    "value": 0.44299999999999995,
+    "status": "INTERIOR"
+   }
+  },
+  {
+   "fn": "breakeven_honest_retention",
+   "ts": "breakevenHonestRetention",
+   "args": [
+    12,
+    0.3,
+    0.08
+   ],
+   "expected": {
+    "value": 1.0150000000000001,
+    "status": "NEVER_HONEST"
+   }
+  },
+  {
+   "fn": "breakeven_honest_retention",
+   "ts": "breakevenHonestRetention",
+   "args": [
+    0.7,
+    0.3,
+    0.08
+   ],
+   "expected": {
+    "value": -0.03428571428571425,
+    "status": "ALWAYS_HONEST"
+   }
+  },
+  {
+   "fn": "breakeven_honest_retention",
+   "ts": "breakevenHonestRetention",
+   "args": [
+    1.0,
+    0.3,
+    0.0
+   ],
+   "expected": {
+    "value": 0.30000000000000004,
+    "status": "INTERIOR"
+   }
+  },
+  {
+   "fn": "breakeven_honest_retention",
+   "ts": "breakevenHonestRetention",
+   "args": [
+    1000000.0,
+    0.3,
+    0.0
+   ],
+   "expected": {
+    "value": 0.9999993,
+    "status": "INTERIOR"
+   }
+  },
+  {
+   "fn": "breakeven_honest_retention",
+   "ts": "breakevenHonestRetention",
+   "args": [
+    0,
+    0.3,
+    0.08
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "breakeven_honest_retention",
+   "ts": "breakevenHonestRetention",
+   "args": [
+    1.2,
+    1.0,
+    0.0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "cohort_cumulative",
+   "ts": "cohortCumulative",
+   "args": [
+    1000,
+    0.2,
+    0.02,
+    10,
+    0.95,
+    0.0064,
+    3
+   ],
+   "expected": 5556.632584843329
+  },
+  {
+   "fn": "cohort_cumulative",
+   "ts": "cohortCumulative",
+   "args": [
+    1000,
+    0.3,
+    0.2,
+    10,
+    0.8,
+    0.0064,
+    3
+   ],
+   "expected": 5824.316488938204
+  },
+  {
+   "fn": "crossover_period",
+   "ts": "crossoverPeriod",
+   "args": [
+    0.2,
+    0.02,
+    0.7,
+    0.3,
+    0.2,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": 2
+  },
+  {
+   "fn": "crossover_period",
+   "ts": "crossoverPeriod",
+   "args": [
+    0.2,
+    0.02,
+    0.95,
+    0.3,
+    0.2,
+    0.8,
+    10,
+    0.0064
+   ],
+   "expected": 4
+  },
+  {
+   "fn": "crossover_period",
+   "ts": "crossoverPeriod",
+   "args": [
+    0.1,
+    0,
+    0.3,
+    0.5,
+    0,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": null
+  },
+  {
+   "fn": "crossover_period",
+   "ts": "crossoverPeriod",
+   "args": [
+    0.5,
+    0,
+    0.3,
+    0.1,
+    0,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": 1
+  },
+  {
+   "fn": "effective_hassle",
+   "ts": "effectiveHassle",
+   "args": [
+    0,
+    40
+   ],
+   "expected": 0.0
+  },
+  {
+   "fn": "effective_hassle",
+   "ts": "effectiveHassle",
+   "args": [
+    0.3,
+    40
+   ],
+   "expected": 40
+  },
+  {
+   "fn": "effective_hassle",
+   "ts": "effectiveHassle",
+   "args": [
+    1.2,
+    40
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0.6,
+    120,
+    10
+   ],
+   "expected": {
+    "status": "FINITE",
+    "value": 76.0,
+    "N": 76.0,
+    "D": 1.0
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0.6,
+    120,
+    10,
+    1,
+    15
+   ],
+   "expected": {
+    "status": "FINITE",
+    "value": 116.66666666666667,
+    "N": 70.0,
+    "D": 0.6
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0.6,
+    120,
+    10,
+    0,
+    999
+   ],
+   "expected": {
+    "status": "FINITE",
+    "value": 76.0,
+    "N": 76.0,
+    "D": 1.0
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0,
+    0,
+    0,
+    0.5,
+    50
+   ],
+   "expected": {
+    "status": "NO_ACCEPTABLE_PRICE",
+    "value": null,
+    "N": -50,
+    "D": 0.5
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0.5,
+    0,
+    0
+   ],
+   "expected": {
+    "status": "ZERO",
+    "value": 0.0,
+    "N": 0.0,
+    "D": 1.0
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0.5,
+    10,
+    0,
+    1,
+    10
+   ],
+   "expected": {
+    "status": "ZERO",
+    "value": 0.0,
+    "N": 0.0,
+    "D": 0.5
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0,
+    100,
+    20,
+    1,
+    10
+   ],
+   "expected": {
+    "status": "PRICE_INDEPENDENT_BUY",
+    "value": null,
+    "N": 10,
+    "D": 0
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0,
+    100,
+    5,
+    1,
+    10
+   ],
+   "expected": {
+    "status": "PRICE_INDEPENDENT_DECLINE",
+    "value": null,
+    "N": -5,
+    "D": 0
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    0,
+    100,
+    10,
+    1,
+    10
+   ],
+   "expected": {
+    "status": "PRICE_INDEPENDENT_INDIFFERENT",
+    "value": null,
+    "N": 0,
+    "D": 0
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    5e-10,
+    100,
+    10,
+    1,
+    0
+   ],
+   "expected": {
+    "status": "FINITE",
+    "value": 20000000090.0,
+    "N": 10.000000045,
+    "D": 5e-10
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    1e-12,
+    100,
+    10,
+    1,
+    0
+   ],
+   "expected": {
+    "status": "FINITE",
+    "value": 10000000000090.002,
+    "N": 10.000000000090001,
+    "D": 1e-12
+   }
+  },
+  {
+   "fn": "reservation_price_info",
+   "ts": "reservationPriceInfo",
+   "args": [
+    -0.1,
+    1,
+    1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    5e-10,
+    100,
+    10,
+    1,
+    0
+   ],
+   "expected": 20000000090.0
+  },
+  {
+   "fn": "reservation_price",
+   "ts": "reservationPrice",
+   "args": [
+    0.5,
+    0,
+    0
+   ],
+   "expected": 0.0
+  },
+  {
+   "fn": "trust_premium",
+   "ts": "trustPremium",
+   "args": [
+    0.9,
+    0.0,
+    0,
+    0,
+    0.5,
+    0.5,
+    50
+   ],
+   "expected": null
+  },
+  {
+   "fn": "purchase_decision",
+   "ts": "purchaseDecision",
+   "args": [
+    0,
+    100,
+    20,
+    1000000.0,
+    1,
+    10
+   ],
+   "expected": "BUY"
+  },
+  {
+   "fn": "purchase_decision",
+   "ts": "purchaseDecision",
+   "args": [
+    0,
+    100,
+    10,
+    50,
+    1,
+    10
+   ],
+   "expected": "INDIFFERENT"
+  },
+  {
+   "fn": "purchase_decision",
+   "ts": "purchaseDecision",
+   "args": [
+    0.5,
+    0,
+    0,
+    0
+   ],
+   "expected": "INDIFFERENT"
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.2,
+    0.02,
+    0.3,
+    0.2,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "value": 0.44299999999999995,
+    "status": "INTERIOR"
+   }
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.2,
+    0.02,
+    0.3,
+    0.2,
+    0.3,
+    0,
+    0.08
+   ],
+   "expected": {
+    "value": null,
+    "status": "DEGENERATE_ZERO_MARGIN"
+   }
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.2,
+    1,
+    0.3,
+    1,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "value": null,
+    "status": "DEGENERATE_NO_KEPT_SALES"
+   }
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.2,
+    0.02,
+    0.3,
+    1,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "value": null,
+    "status": "PRESSURE_KEEPS_NO_SALES"
+   }
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.2,
+    1,
+    0.3,
+    0.2,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "value": null,
+    "status": "HONEST_KEEPS_NO_SALES"
+   }
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.05,
+    0,
+    0.6,
+    0,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "value": 1.0150000000000001,
+    "status": "NEVER_HONEST"
+   }
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.3,
+    0,
+    0.2,
+    0,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "value": -0.08999999999999986,
+    "status": "ALWAYS_HONEST"
+   }
+  },
+  {
+   "fn": "honest_threshold",
+   "ts": "honestThreshold",
+   "args": [
+    0.2,
+    0.02,
+    0.3,
+    0.2,
+    1.0,
+    100,
+    0.0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "compare_styles",
+   "ts": "compareStyles",
+   "args": [
+    0.2,
+    0.02,
+    0.5,
+    0.3,
+    0.2,
+    0.3,
+    0,
+    0.08
+   ],
+   "expected": {
+    "W_H": 0.0,
+    "W_P": 0.0,
+    "regime": "TIE"
+   }
+  },
+  {
+   "fn": "compare_styles",
+   "ts": "compareStyles",
+   "args": [
+    0.2,
+    1,
+    0.5,
+    0.3,
+    1,
+    0.3,
+    100,
+    0.08
+   ],
+   "expected": {
+    "W_H": 0.0,
+    "W_P": 0.0,
+    "regime": "TIE"
+   }
+  }
+ ]
+}
