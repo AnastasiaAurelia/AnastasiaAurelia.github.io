@@ -166,6 +166,48 @@ const ENTRY_POINTS: EntryPoint[] = [
       'A purchase is a forecast the buyer makes under uncertainty. Fifteen sales books from 1906\u20131935, rebuilt as models of trust, funnels, acquisition cost and customer value \u2014 and, inside a simple model, the exact condition under which honest selling beats high pressure.',
     image: '/images/articles/why-people-buy/social-card.png',
   },
+  {
+    route: 'articles/borrowed-belief',
+    title: 'Borrowed Belief: The Mathematics of Bubbles, and Why the Debt Outlives the Price · Anastasia Aurelia',
+    description:
+      'Why a boom built on credit ends in years of repayment: interactive models of valuation, margin, crash risk, collateral loops and balance-sheet recessions.',
+    image: '/images/articles/borrowed-belief/social-card.png',
+  },
+  {
+    route: 'articles/companies-that-own-companies',
+    title: 'Control Multiplied, Ownership Divided: Why the Wealthy Own Companies That Own Companies · Anastasia Aurelia',
+    description:
+      'How holding companies separate control from ownership, cash from owners and risk between companies, with models of chains, deferral and tunnelling.',
+    image: '/images/articles/companies-that-own-companies/social-card.png',
+  },
+  {
+    route: 'articles/your-own-bank',
+    title: 'What If You Were Your Own Bank? The Arithmetic of Borrowing From Yourself · Anastasia Aurelia',
+    description:
+      'An interactive look at \'infinite banking\': what a policy loan costs, how cash value is built, what banks can do that people cannot, and liquidity.',
+    image: '/images/articles/your-own-bank/social-card.png',
+  },
+  {
+    route: 'articles/mathematics-of-getting-ahead',
+    title: 'The Mathematics of Getting Ahead: Hours, Leverage and the Equations Behind an Income · Anastasia Aurelia',
+    description:
+      'The equations behind getting ahead: the cap of hours, units and margins, free entry, the Freedom Number, presale tests, skills and long-term games.',
+    image: '/images/articles/mathematics-of-getting-ahead/social-card.png',
+  },
+  {
+    route: 'articles/when-money-works-without-you',
+    title: 'When Money Works Without You: The Economics of Assets That Earn While You Sleep · Anastasia Aurelia',
+    description:
+      'The economics of income that arrives without your hours: churn, lifetime value, first-copy costs, royalties, decaying content and the odds of failure.',
+    image: '/images/articles/when-money-works-without-you/social-card.png',
+  },
+  {
+    route: 'articles/knowing-more-than-one-thing',
+    title: 'The Unfair Advantage of Knowing More Than One Thing: Specialists, Integrators and the Arithmetic of Combination · Anastasia Aurelia',
+    description:
+      'Why combining skills pays only when they interact: Babbage\'s pin factory, complementarity, depth versus breadth, weakest links and the integrator.',
+    image: '/images/articles/knowing-more-than-one-thing/social-card.png',
+  },
 ].map((entry) => (typeof entry === 'string' ? { route: entry } : entry))
 
 function withStaticSocialMetadata(html: string, entry: EntryPoint) {

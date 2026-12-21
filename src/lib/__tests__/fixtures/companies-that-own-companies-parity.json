@@ -1,0 +1,1520 @@
+{
+ "article": "06",
+ "generated_by": "verification/make_parity_fixture.py",
+ "tolerance": 1e-09,
+ "cases": [
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     0.4,
+     0.487,
+     1.0
+    ]
+   ],
+   "expected": {
+    "cash_flow": 0.1948,
+    "control": 0.4,
+    "wedge": 2.053388090349076,
+    "leverage": 5.13347022587269,
+    "per_layer": [
+     0.4,
+     0.1948,
+     0.1948
+    ],
+    "minority_links": [
+     0,
+     1
+    ],
+    "state": "MINORITY_LINK"
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     0.51,
+     0.51,
+     0.51
+    ]
+   ],
+   "expected": {
+    "cash_flow": 0.132651,
+    "control": 0.51,
+    "wedge": 3.8446751249519417,
+    "leverage": 7.538578676376357,
+    "per_layer": [
+     0.51,
+     0.2601,
+     0.132651
+    ],
+    "minority_links": [],
+    "state": "MAJORITY_CHAIN"
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     0.5,
+     0.6
+    ]
+   ],
+   "expected": {
+    "cash_flow": 0.3,
+    "control": 0.5,
+    "wedge": 1.6666666666666667,
+    "leverage": 3.3333333333333335,
+    "per_layer": [
+     0.5,
+     0.3
+    ],
+    "minority_links": [
+     0
+    ],
+    "state": "MINORITY_LINK"
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     0.224
+    ]
+   ],
+   "expected": {
+    "cash_flow": 0.224,
+    "control": 0.224,
+    "wedge": 1.0,
+    "leverage": 4.464285714285714,
+    "per_layer": [
+     0.224
+    ],
+    "minority_links": [
+     0
+    ],
+    "state": "MINORITY_LINK"
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     1.0
+    ]
+   ],
+   "expected": {
+    "cash_flow": 1.0,
+    "control": 1.0,
+    "wedge": 1.0,
+    "leverage": 1.0,
+    "per_layer": [
+     1.0
+    ],
+    "minority_links": [],
+    "state": "MAJORITY_CHAIN"
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     0.3,
+     0.3
+    ],
+    0.25
+   ],
+   "expected": {
+    "cash_flow": 0.09,
+    "control": 0.3,
+    "wedge": 3.3333333333333335,
+    "leverage": 11.11111111111111,
+    "per_layer": [
+     0.3,
+     0.09
+    ],
+    "minority_links": [],
+    "state": "MAJORITY_CHAIN"
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    []
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     0,
+     0.5
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "chain_rights",
+   "ts": "chainRights",
+   "args": [
+    [
+     0.5
+    ],
+    1.0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "hadley_doubling",
+   "ts": "hadleyDoubling",
+   "args": [
+    1
+   ],
+   "expected": {
+    "cash_flow": 0.51,
+    "multiple": 1.9607843137254901
+   }
+  },
+  {
+   "fn": "hadley_doubling",
+   "ts": "hadleyDoubling",
+   "args": [
+    3
+   ],
+   "expected": {
+    "cash_flow": 0.13265100000000002,
+    "multiple": 7.538578676376356
+   }
+  },
+  {
+   "fn": "hadley_doubling",
+   "ts": "hadleyDoubling",
+   "args": [
+    5,
+    0.6
+   ],
+   "expected": {
+    "cash_flow": 0.07775999999999998,
+    "multiple": 12.86008230452675
+   }
+  },
+  {
+   "fn": "hadley_doubling",
+   "ts": "hadleyDoubling",
+   "args": [
+    3,
+    0.5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "hadley_doubling",
+   "ts": "hadleyDoubling",
+   "args": [
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "dual_class_capital",
+   "ts": "dualClassCapital",
+   "args": [
+    0.3333333333333333,
+    0.5
+   ],
+   "expected": {
+    "capital_share": 0.16666666666666666,
+    "leverage": 3.0
+   }
+  },
+  {
+   "fn": "dual_class_capital",
+   "ts": "dualClassCapital",
+   "args": [
+    1,
+    0.5
+   ],
+   "expected": {
+    "capital_share": 0.5,
+    "leverage": 1.0
+   }
+  },
+  {
+   "fn": "dual_class_capital",
+   "ts": "dualClassCapital",
+   "args": [
+    0,
+    0.5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    100,
+    [
+     0.4,
+     0.487,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0,
+     0
+    ],
+    0.2
+   ],
+   "expected": {
+    "owner_cash": 3.896,
+    "owner_share_of_profit": 0.03896,
+    "retained_by_layer": [
+     50.0,
+     25.0,
+     0.0
+    ],
+    "minority_leak": [
+     0.0,
+     12.825000000000001,
+     7.304999999999999
+    ],
+    "tax_by_layer": [
+     0.0,
+     0.0,
+     0.9740000000000001
+    ],
+    "direct_equivalent": 7.792000000000001,
+    "cash_gap_vs_direct": 3.896000000000001,
+    "group_retained": 75.0,
+    "cash_flow_right": 0.1948,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    100,
+    [
+     0.4,
+     0.487,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    0.2
+   ],
+   "expected": {
+    "owner_cash": 3.15576,
+    "owner_share_of_profit": 0.0315576,
+    "retained_by_layer": [
+     50.0,
+     22.5,
+     0.0
+    ],
+    "minority_leak": [
+     0.0,
+     11.5425,
+     5.917049999999999
+    ],
+    "tax_by_layer": [
+     5.0,
+     1.09575,
+     0.78894
+    ],
+    "direct_equivalent": 7.792000000000001,
+    "cash_gap_vs_direct": 4.636240000000001,
+    "group_retained": 72.5,
+    "cash_flow_right": 0.1948,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    100,
+    [
+     0.4,
+     0.487,
+     1.0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    0.2
+   ],
+   "expected": {
+    "owner_cash": 15.584,
+    "owner_share_of_profit": 0.15584,
+    "retained_by_layer": [
+     0,
+     0.0,
+     0.0
+    ],
+    "minority_leak": [
+     0.0,
+     51.300000000000004,
+     29.219999999999995
+    ],
+    "tax_by_layer": [
+     0.0,
+     0.0,
+     3.8960000000000004
+    ],
+    "direct_equivalent": 15.584000000000001,
+    "cash_gap_vs_direct": 1.7763568394002505e-15,
+    "group_retained": 0.0,
+    "cash_flow_right": 0.1948,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    0,
+    [
+     0.4,
+     0.487,
+     1.0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "expected": {
+    "owner_cash": 0.0,
+    "owner_share_of_profit": null,
+    "retained_by_layer": [
+     0,
+     0.0,
+     0.0
+    ],
+    "minority_leak": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tax_by_layer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "direct_equivalent": 0.0,
+    "cash_gap_vs_direct": 0.0,
+    "group_retained": 0.0,
+    "cash_flow_right": 0.1948,
+    "state": "NO_PROFIT"
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    100,
+    [
+     0.6
+    ],
+    [
+     0.4
+    ],
+    [],
+    0.3
+   ],
+   "expected": {
+    "owner_cash": 16.8,
+    "owner_share_of_profit": 0.168,
+    "retained_by_layer": [
+     60.0
+    ],
+    "minority_leak": [
+     16.0
+    ],
+    "tax_by_layer": [
+     7.199999999999999
+    ],
+    "direct_equivalent": 16.799999999999997,
+    "cash_gap_vs_direct": -3.552713678800501e-15,
+    "group_retained": 60.0,
+    "cash_flow_right": 0.6,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    100,
+    [
+     0.4,
+     0.487,
+     1.0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    100,
+    [
+     0.4,
+     0.487,
+     1.0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "dividend_flow",
+   "ts": "dividendFlow",
+   "args": [
+    -5,
+    [
+     0.4,
+     0.487,
+     1.0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "cross_holdings",
+   "ts": "crossHoldings",
+   "args": [
+    [
+     100,
+     100
+    ],
+    [
+     [
+      0,
+      0.25
+     ],
+     [
+      0.25,
+      0
+     ]
+    ]
+   ],
+   "expected": {
+    "values": [
+     133.33333333333334,
+     133.33333333333334
+    ],
+    "sum_market_values": 266.6666666666667,
+    "real_assets": 200,
+    "outside_shares": [
+     0.75,
+     0.75
+    ],
+    "overstatement": 0.3333333333333335,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "cross_holdings",
+   "ts": "crossHoldings",
+   "args": [
+    [
+     100,
+     100,
+     100
+    ],
+    [
+     [
+      0,
+      0.2,
+      0.2
+     ],
+     [
+      0.2,
+      0,
+      0.2
+     ],
+     [
+      0.2,
+      0.2,
+      0
+     ]
+    ]
+   ],
+   "expected": {
+    "values": [
+     166.66666666666669,
+     166.66666666666669,
+     166.66666666666669
+    ],
+    "sum_market_values": 500.00000000000006,
+    "real_assets": 300,
+    "outside_shares": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "overstatement": 0.666666666666667,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "cross_holdings",
+   "ts": "crossHoldings",
+   "args": [
+    [
+     100,
+     60,
+     20
+    ],
+    [
+     [
+      0,
+      0.1,
+      0.3
+     ],
+     [
+      0.2,
+      0,
+      0.1
+     ],
+     [
+      0.05,
+      0.4,
+      0
+     ]
+    ]
+   ],
+   "expected": {
+    "values": [
+     128.15102720710718,
+     91.94891726818435,
+     63.187118267629096
+    ],
+    "sum_market_values": 283.2870627429206,
+    "real_assets": 180,
+    "outside_shares": [
+     0.75,
+     0.5,
+     0.6
+    ],
+    "overstatement": 0.5738170152384479,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "cross_holdings",
+   "ts": "crossHoldings",
+   "args": [
+    [
+     100,
+     100
+    ],
+    [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   ],
+   "expected": {
+    "values": null,
+    "sum_market_values": null,
+    "real_assets": 200,
+    "outside_shares": [
+     0.8,
+     0.0
+    ],
+    "overstatement": null,
+    "state": "NO_OUTSIDE_OWNERS"
+   }
+  },
+  {
+   "fn": "cross_holdings",
+   "ts": "crossHoldings",
+   "args": [
+    [
+     1,
+     1
+    ],
+    [
+     [
+      0.1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "mutual_pair",
+   "ts": "mutualPair",
+   "args": [
+    100,
+    100,
+    0.25
+   ],
+   "expected": {
+    "v_A": 133.33333333333334,
+    "v_B": 133.33333333333334,
+    "sum_market_values": 266.6666666666667,
+    "real_assets": 200,
+    "overstatement": 0.3333333333333333,
+    "outside_value": 200.0
+   }
+  },
+  {
+   "fn": "mutual_pair",
+   "ts": "mutualPair",
+   "args": [
+    100,
+    60,
+    0.4
+   ],
+   "expected": {
+    "v_A": 147.61904761904762,
+    "v_B": 119.04761904761905,
+    "sum_market_values": 266.6666666666667,
+    "real_assets": 160,
+    "overstatement": 0.6666666666666667,
+    "outside_value": 160.0
+   }
+  },
+  {
+   "fn": "mutual_pair",
+   "ts": "mutualPair",
+   "args": [
+    100,
+    100,
+    0
+   ],
+   "expected": {
+    "v_A": 100.0,
+    "v_B": 100.0,
+    "sum_market_values": 200.0,
+    "real_assets": 200,
+    "overstatement": 0.0,
+    "outside_value": 200.0
+   }
+  },
+  {
+   "fn": "mutual_pair",
+   "ts": "mutualPair",
+   "args": [
+    1,
+    1,
+    1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "tunneling",
+   "ts": "tunneling",
+   "args": [
+    100,
+    0.1948,
+    0.4,
+    0.2
+   ],
+   "expected": {
+    "controller_gain": 12.520000000000007,
+    "minority_loss_low": 80.52,
+    "minority_gain_high": 48.0,
+    "value_destroyed": 20.0,
+    "breakeven_destroyed": 0.513,
+    "state": "PROFITABLE"
+   }
+  },
+  {
+   "fn": "tunneling",
+   "ts": "tunneling",
+   "args": [
+    100,
+    0.1948,
+    0.4,
+    0
+   ],
+   "expected": {
+    "controller_gain": 20.520000000000003,
+    "minority_loss_low": 80.52,
+    "minority_gain_high": 60.0,
+    "value_destroyed": 0,
+    "breakeven_destroyed": 0.513,
+    "state": "PROFITABLE"
+   }
+  },
+  {
+   "fn": "tunneling",
+   "ts": "tunneling",
+   "args": [
+    100,
+    0.1948,
+    0.4,
+    0.513
+   ],
+   "expected": {
+    "controller_gain": 0.0,
+    "minority_loss_low": 80.52,
+    "minority_gain_high": 29.219999999999995,
+    "value_destroyed": 51.300000000000004,
+    "breakeven_destroyed": 0.513,
+    "state": "INDIFFERENT"
+   }
+  },
+  {
+   "fn": "tunneling",
+   "ts": "tunneling",
+   "args": [
+    100,
+    0.5,
+    0.5,
+    0
+   ],
+   "expected": {
+    "controller_gain": 0.0,
+    "minority_loss_low": 50.0,
+    "minority_gain_high": 50.0,
+    "value_destroyed": 0,
+    "breakeven_destroyed": 0.0,
+    "state": "INDIFFERENT"
+   }
+  },
+  {
+   "fn": "tunneling",
+   "ts": "tunneling",
+   "args": [
+    0,
+    0.2,
+    0.6
+   ],
+   "expected": {
+    "controller_gain": 0.0,
+    "minority_loss_low": 0.0,
+    "minority_gain_high": 0.0,
+    "value_destroyed": 0.0,
+    "breakeven_destroyed": 0.6666666666666666,
+    "state": "NO_TRANSFER"
+   }
+  },
+  {
+   "fn": "tunneling",
+   "ts": "tunneling",
+   "args": [
+    100,
+    0.6,
+    0.2,
+    0
+   ],
+   "expected": {
+    "controller_gain": -40.0,
+    "minority_loss_low": 40.0,
+    "minority_gain_high": 80.0,
+    "value_destroyed": 0,
+    "breakeven_destroyed": -1.9999999999999996,
+    "state": "UNPROFITABLE"
+   }
+  },
+  {
+   "fn": "tunneling",
+   "ts": "tunneling",
+   "args": [
+    100,
+    0,
+    0.5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    0.2,
+    20
+   ],
+   "expected": {
+    "payout_wealth": 4.660957143849308,
+    "retain_wealth": 5.5819999594604885,
+    "deferral_advantage": 0.9210428156111803,
+    "deferred_tax_liability": 1.1454999898651221,
+    "breakeven_overhead": 0.010275028118612028,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    0.2,
+    20,
+    0.005
+   ],
+   "expected": {
+    "payout_wealth": 4.660957143849308,
+    "retain_wealth": 5.113289683287167,
+    "deferral_advantage": 0.452332539437859,
+    "deferred_tax_liability": 1.0283224208217918,
+    "breakeven_overhead": 0.010275028118612028,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    0.2,
+    20,
+    0.02
+   ],
+   "expected": {
+    "payout_wealth": 4.660957143849308,
+    "retain_wealth": 3.9287657150794466,
+    "deferral_advantage": -0.7321914287698617,
+    "deferred_tax_liability": 0.7321914287698617,
+    "breakeven_overhead": 0.010275028118612028,
+    "state": "PAYOUT_BETTER"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    0.2,
+    20,
+    0,
+    0.15
+   ],
+   "expected": {
+    "payout_wealth": 9.646293093274952,
+    "retain_wealth": 5.5819999594604885,
+    "deferral_advantage": -4.064293133814464,
+    "deferred_tax_liability": 1.1454999898651221,
+    "breakeven_overhead": null,
+    "state": "PAYOUT_BETTER"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    0.2,
+    0
+   ],
+   "expected": {
+    "payout_wealth": 1.0,
+    "retain_wealth": 1.0,
+    "deferral_advantage": 0.0,
+    "deferred_tax_liability": 0.0,
+    "breakeven_overhead": null,
+    "state": "EQUAL"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    0.0,
+    15
+   ],
+   "expected": {
+    "payout_wealth": 4.177248169415656,
+    "retain_wealth": 4.177248169415656,
+    "deferral_advantage": 0.0,
+    "deferred_tax_liability": 0.0,
+    "breakeven_overhead": null,
+    "state": "EQUAL"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    0.2,
+    1
+   ],
+   "expected": {
+    "payout_wealth": 1.08,
+    "retain_wealth": 1.08,
+    "deferral_advantage": 0.0,
+    "deferred_tax_liability": 0.020000000000000018,
+    "breakeven_overhead": null,
+    "state": "EQUAL"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    -0.05,
+    0.3,
+    10,
+    0.01
+   ],
+   "expected": {
+    "payout_wealth": 0.7002822741531144,
+    "retain_wealth": 0.6770305798664296,
+    "deferral_advantage": -0.023251694286684832,
+    "deferred_tax_liability": -0.1384154657715302,
+    "breakeven_overhead": 0.0043578279594563285,
+    "state": "PAYOUT_BETTER"
+   }
+  },
+  {
+   "fn": "reinvest_vs_payout",
+   "ts": "reinvestVsPayout",
+   "args": [
+    0.1,
+    1.2,
+    10
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "liability_separation",
+   "ts": "liabilitySeparation",
+   "args": [
+    0.05,
+    500,
+    100,
+    0,
+    400
+   ],
+   "expected": {
+    "expected_parent_loss_separate": 5.0,
+    "expected_parent_loss_merged": 25.0,
+    "protection_value": 20.0,
+    "creditor_expected_loss": 20.0,
+    "creditor_required_spread": 0.05,
+    "state": "PROTECTS"
+   }
+  },
+  {
+   "fn": "liability_separation",
+   "ts": "liabilitySeparation",
+   "args": [
+    0.05,
+    500,
+    100,
+    200,
+    400
+   ],
+   "expected": {
+    "expected_parent_loss_separate": 15.0,
+    "expected_parent_loss_merged": 25.0,
+    "protection_value": 10.0,
+    "creditor_expected_loss": 10.0,
+    "creditor_required_spread": 0.025,
+    "state": "PROTECTS"
+   }
+  },
+  {
+   "fn": "liability_separation",
+   "ts": "liabilitySeparation",
+   "args": [
+    0.05,
+    500,
+    100,
+    400,
+    400
+   ],
+   "expected": {
+    "expected_parent_loss_separate": 25.0,
+    "expected_parent_loss_merged": 25.0,
+    "protection_value": 0.0,
+    "creditor_expected_loss": 0.0,
+    "creditor_required_spread": 0.0,
+    "state": "NEUTRALISED"
+   }
+  },
+  {
+   "fn": "liability_separation",
+   "ts": "liabilitySeparation",
+   "args": [
+    0,
+    500,
+    100
+   ],
+   "expected": {
+    "expected_parent_loss_separate": 0.0,
+    "expected_parent_loss_merged": 0,
+    "protection_value": 0.0,
+    "creditor_expected_loss": 0.0,
+    "creditor_required_spread": null,
+    "state": "NO_RISK"
+   }
+  },
+  {
+   "fn": "liability_separation",
+   "ts": "liabilitySeparation",
+   "args": [
+    0.05,
+    500,
+    100
+   ],
+   "expected": {
+    "expected_parent_loss_separate": 5.0,
+    "expected_parent_loss_merged": 25.0,
+    "protection_value": 20.0,
+    "creditor_expected_loss": 20.0,
+    "creditor_required_spread": null,
+    "state": "PROTECTS"
+   }
+  },
+  {
+   "fn": "liability_separation",
+   "ts": "liabilitySeparation",
+   "args": [
+    1.5,
+    500,
+    100
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "liability_separation",
+   "ts": "liabilitySeparation",
+   "args": [
+    0.05,
+    500,
+    100,
+    0,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    5
+   ],
+   "expected": {
+    "w_pay": 1.4693280768000005,
+    "w_retain": 1.4884080000000004,
+    "advantage": 0.01907992319999985,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    30
+   ],
+   "expected": {
+    "w_pay": 10.06265688907345,
+    "w_retain": 14.159521815109159,
+    "advantage": 4.096864926035709,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    5,
+    0,
+    true
+   ],
+   "expected": {
+    "w_pay": 1.1754624614400004,
+    "w_retain": 1.2884080000000004,
+    "advantage": 0.11294553856,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    30,
+    0,
+    true
+   ],
+   "expected": {
+    "w_pay": 8.050125511258761,
+    "w_retain": 13.95952181510916,
+    "advantage": 5.909396303850398,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.238,
+    5,
+    0,
+    false,
+    0.21
+   ],
+   "expected": {
+    "w_pay": 1.4436600500709733,
+    "w_retain": 1.3524541217055859,
+    "advantage": -0.09120592836538743,
+    "state": "PAYOUT_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.238,
+    30,
+    0,
+    false,
+    0.21
+   ],
+   "expected": {
+    "w_pay": 9.052939776948007,
+    "w_retain": 7.695586713164603,
+    "advantage": -1.3573530637834033,
+    "state": "PAYOUT_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.238,
+    5,
+    0,
+    false,
+    0,
+    0.21
+   ],
+   "expected": {
+    "w_pay": 1.4436600500709733,
+    "w_retain": 1.3675148098000005,
+    "advantage": -0.0761452402709728,
+    "state": "PAYOUT_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.238,
+    30,
+    0,
+    false,
+    0,
+    0.21
+   ],
+   "expected": {
+    "w_pay": 9.052939776948007,
+    "w_retain": 10.902211177824265,
+    "advantage": 1.8492714008762583,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    5,
+    0,
+    false,
+    0,
+    0,
+    true
+   ],
+   "expected": {
+    "w_pay": 1.4693280768000005,
+    "w_retain": 1.6105100000000006,
+    "advantage": 0.1411819232,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    30,
+    0,
+    false,
+    0,
+    0,
+    true
+   ],
+   "expected": {
+    "w_pay": 10.06265688907345,
+    "w_retain": 17.44940226888645,
+    "advantage": 7.386745379812998,
+    "state": "RETAIN_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    0
+   ],
+   "expected": {
+    "w_pay": 1.0,
+    "w_retain": 1.0,
+    "advantage": 0.0,
+    "state": "EQUAL"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.0,
+    10
+   ],
+   "expected": {
+    "w_pay": 2.5937424601000023,
+    "w_retain": 2.5937424601000023,
+    "advantage": 0.0,
+    "state": "EQUAL"
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    1.0,
+    5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "deferral_advantage",
+   "ts": "deferralAdvantage",
+   "args": [
+    0.1,
+    0.2,
+    20,
+    0.02
+   ],
+   "expected": {
+    "w_pay": 4.660957143849308,
+    "w_retain": 3.9287657150794466,
+    "advantage": -0.7321914287698617,
+    "state": "PAYOUT_BETTER"
+   }
+  },
+  {
+   "fn": "deferral_break_even_years",
+   "ts": "deferralBreakEvenYears",
+   "args": [
+    0.1,
+    0.238,
+    200,
+    0,
+    false,
+    0.21
+   ],
+   "expected": 105
+  },
+  {
+   "fn": "deferral_break_even_years",
+   "ts": "deferralBreakEvenYears",
+   "args": [
+    0.1,
+    0.238,
+    200,
+    0,
+    false,
+    0,
+    0.21
+   ],
+   "expected": 19
+  },
+  {
+   "fn": "deferral_break_even_years",
+   "ts": "deferralBreakEvenYears",
+   "args": [
+    0.1,
+    0.2
+   ],
+   "expected": 2
+  },
+  {
+   "fn": "deferral_break_even_years",
+   "ts": "deferralBreakEvenYears",
+   "args": [
+    0.1,
+    0.2,
+    200,
+    0.05
+   ],
+   "expected": null
+  },
+  {
+   "fn": "symmetric_ring_overstatement",
+   "ts": "symmetricRingOverstatement",
+   "args": [
+    0.35
+   ],
+   "expected": 0.5384615384615384
+  },
+  {
+   "fn": "symmetric_ring_overstatement",
+   "ts": "symmetricRingOverstatement",
+   "args": [
+    0.27
+   ],
+   "expected": 0.36986301369863017
+  },
+  {
+   "fn": "symmetric_ring_overstatement",
+   "ts": "symmetricRingOverstatement",
+   "args": [
+    0.19
+   ],
+   "expected": 0.2345679012345679
+  },
+  {
+   "fn": "symmetric_ring_overstatement",
+   "ts": "symmetricRingOverstatement",
+   "args": [
+    0.14
+   ],
+   "expected": 0.16279069767441862
+  },
+  {
+   "fn": "symmetric_ring_overstatement",
+   "ts": "symmetricRingOverstatement",
+   "args": [
+    0.0
+   ],
+   "expected": 0.0
+  },
+  {
+   "fn": "symmetric_ring_overstatement",
+   "ts": "symmetricRingOverstatement",
+   "args": [
+    1.0
+   ],
+   "expected": {
+    "error": true
+   }
+  }
+ ]
+}

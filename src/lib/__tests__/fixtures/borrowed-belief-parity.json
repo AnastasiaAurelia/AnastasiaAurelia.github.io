@@ -1,0 +1,1547 @@
+{
+ "article": "05",
+ "generated_by": "verification/make_parity_fixture.py",
+ "tolerance": 1e-09,
+ "cases": [
+  {
+   "fn": "implied_growth",
+   "ts": "impliedGrowth",
+   "args": [
+    85,
+    0.3,
+    0.1
+   ],
+   "expected": {
+    "value": 0.09647058823529413,
+    "state": "OK",
+    "earnings_yield": 0.011764705882352941
+   }
+  },
+  {
+   "fn": "implied_growth",
+   "ts": "impliedGrowth",
+   "args": [
+    15,
+    0.3,
+    0.1
+   ],
+   "expected": {
+    "value": 0.08,
+    "state": "OK",
+    "earnings_yield": 0.06666666666666667
+   }
+  },
+  {
+   "fn": "implied_growth",
+   "ts": "impliedGrowth",
+   "args": [
+    20,
+    0,
+    0.1
+   ],
+   "expected": {
+    "value": 0.1,
+    "state": "NO_PAYOUT_ANCHOR",
+    "earnings_yield": 0.05
+   }
+  },
+  {
+   "fn": "implied_growth",
+   "ts": "impliedGrowth",
+   "args": [
+    0,
+    0.3,
+    0.1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "implied_growth",
+   "ts": "impliedGrowth",
+   "args": [
+    10,
+    1.5,
+    0.1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "implied_growth",
+   "ts": "impliedGrowth",
+   "args": [
+    10,
+    0.3,
+    1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    85,
+    14.5,
+    0.25,
+    0.1
+   ],
+   "expected": {
+    "value": 13.834436080151708,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    85,
+    14.5,
+    0.4,
+    0.1
+   ],
+   "expected": {
+    "value": 7.333253955478558,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    85,
+    14.5,
+    0.15,
+    0.1
+   ],
+   "expected": {
+    "value": 39.784757786503754,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    85,
+    14.5,
+    0.1,
+    0.1
+   ],
+   "expected": {
+    "value": null,
+    "state": "NEVER"
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    85,
+    14.5,
+    0.05,
+    0.1
+   ],
+   "expected": {
+    "value": null,
+    "state": "NEVER"
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    14.5,
+    14.5,
+    0.3,
+    0.1
+   ],
+   "expected": {
+    "value": 0.0,
+    "state": "ALREADY_JUSTIFIED"
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    10,
+    14.5,
+    0.3,
+    0.1
+   ],
+   "expected": {
+    "value": 0.0,
+    "state": "ALREADY_JUSTIFIED"
+   }
+  },
+  {
+   "fn": "years_of_growth_needed",
+   "ts": "yearsOfGrowthNeeded",
+   "args": [
+    0,
+    14.5,
+    0.3,
+    0.1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "multiple_reversion_return",
+   "ts": "multipleReversionReturn",
+   "args": [
+    31,
+    15,
+    0.05,
+    10
+   ],
+   "expected": {
+    "total": -0.2118251805915603,
+    "annualised": -0.02352246656867607,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "multiple_reversion_return",
+   "ts": "multipleReversionReturn",
+   "args": [
+    31,
+    15,
+    0.0,
+    10
+   ],
+   "expected": {
+    "total": -0.5161290322580645,
+    "annualised": -0.07002139673207253,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "multiple_reversion_return",
+   "ts": "multipleReversionReturn",
+   "args": [
+    19,
+    15,
+    0.05,
+    10
+   ],
+   "expected": {
+    "total": 0.28596944219271747,
+    "annualised": 0.025470248454025457,
+    "state": "OK"
+   }
+  },
+  {
+   "fn": "multiple_reversion_return",
+   "ts": "multipleReversionReturn",
+   "args": [
+    31,
+    15,
+    0.05,
+    0
+   ],
+   "expected": {
+    "total": -0.5161290322580645,
+    "annualised": null,
+    "state": "NO_HORIZON"
+   }
+  },
+  {
+   "fn": "multiple_reversion_return",
+   "ts": "multipleReversionReturn",
+   "args": [
+    31,
+    15,
+    -1,
+    10
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.1,
+    0.05,
+    0.12,
+    0.25,
+    -0.1
+   ],
+   "expected": {
+    "leverage": 10.0,
+    "interest": 0.027,
+    "roe": -1.27,
+    "breakeven_rise": 0.027,
+    "wipeout_drop": 0.1,
+    "call_drop": 0.05263157894736836,
+    "loss_beyond_cash": 0.027,
+    "state": "OK",
+    "position_state": "EQUITY_EXHAUSTED"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.1,
+    0.05,
+    0.12,
+    0.25,
+    0.1
+   ],
+   "expected": {
+    "leverage": 10.0,
+    "interest": 0.027,
+    "roe": 0.7300000000000001,
+    "breakeven_rise": 0.027,
+    "wipeout_drop": 0.1,
+    "call_drop": 0.05263157894736836,
+    "loss_beyond_cash": 0.0,
+    "state": "OK",
+    "position_state": "SAFE"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.1,
+    0.05,
+    0.2,
+    0.25,
+    0.0
+   ],
+   "expected": {
+    "leverage": 10.0,
+    "interest": 0.045000000000000005,
+    "roe": -0.45,
+    "breakeven_rise": 0.045000000000000005,
+    "wipeout_drop": 0.1,
+    "call_drop": 0.05263157894736836,
+    "loss_beyond_cash": 0.0,
+    "state": "OK",
+    "position_state": "SAFE"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.1,
+    0.05,
+    0,
+    0,
+    -0.05263157894736836
+   ],
+   "expected": {
+    "leverage": 10.0,
+    "interest": 0.0,
+    "roe": -0.5263157894736836,
+    "breakeven_rise": 0.0,
+    "wipeout_drop": 0.1,
+    "call_drop": 0.05263157894736836,
+    "loss_beyond_cash": 0.0,
+    "state": "OK",
+    "position_state": "MARGIN_CALL"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.1,
+    0.0,
+    0,
+    0,
+    -0.1
+   ],
+   "expected": {
+    "leverage": 10.0,
+    "interest": 0.0,
+    "roe": -1.0,
+    "breakeven_rise": 0.0,
+    "wipeout_drop": 0.1,
+    "call_drop": 0.09999999999999998,
+    "loss_beyond_cash": 0.0,
+    "state": "OK",
+    "position_state": "MARGIN_CALL"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.1,
+    0.0,
+    0,
+    0,
+    -0.1000001
+   ],
+   "expected": {
+    "leverage": 10.0,
+    "interest": 0.0,
+    "roe": -1.000001,
+    "breakeven_rise": 0.0,
+    "wipeout_drop": 0.1,
+    "call_drop": 0.09999999999999998,
+    "loss_beyond_cash": 1.0000000005838672e-07,
+    "state": "OK",
+    "position_state": "EQUITY_EXHAUSTED"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    1.0,
+    0.25,
+    0.1,
+    1,
+    -0.3
+   ],
+   "expected": {
+    "leverage": 1.0,
+    "interest": 0.0,
+    "roe": -0.3,
+    "breakeven_rise": 0.0,
+    "wipeout_drop": null,
+    "call_drop": null,
+    "loss_beyond_cash": 0.0,
+    "state": "NO_LOAN",
+    "position_state": "SAFE"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.2,
+    0.2,
+    0.1,
+    1,
+    0
+   ],
+   "expected": {
+    "leverage": 5.0,
+    "interest": 0.08000000000000002,
+    "roe": -0.4000000000000001,
+    "breakeven_rise": 0.08000000000000002,
+    "wipeout_drop": 0.2,
+    "call_drop": 0.0,
+    "loss_beyond_cash": 0.0,
+    "state": "CALL_AT_PURCHASE",
+    "position_state": "MARGIN_CALL"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.5,
+    0.25,
+    0.12,
+    0.25,
+    0
+   ],
+   "expected": {
+    "leverage": 2.0,
+    "interest": 0.015,
+    "roe": -0.03,
+    "breakeven_rise": 0.015,
+    "wipeout_drop": 0.5,
+    "call_drop": 0.33333333333333337,
+    "loss_beyond_cash": 0.0,
+    "state": "OK",
+    "position_state": "SAFE"
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0,
+    0.1,
+    0.1,
+    1,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.5,
+    1.0,
+    0.1,
+    1,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "margin_position",
+   "ts": "marginPosition",
+   "args": [
+    0.5,
+    0.1,
+    0.1,
+    1,
+    -1
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "required_bubble_gain",
+   "ts": "requiredBubbleGain",
+   "args": [
+    0.01,
+    0.3
+   ],
+   "expected": {
+    "value": 0.0030303030303030303,
+    "approx": 0.003
+   }
+  },
+  {
+   "fn": "required_bubble_gain",
+   "ts": "requiredBubbleGain",
+   "args": [
+    0.1,
+    0.3
+   ],
+   "expected": {
+    "value": 0.03333333333333333,
+    "approx": 0.03
+   }
+  },
+  {
+   "fn": "required_bubble_gain",
+   "ts": "requiredBubbleGain",
+   "args": [
+    0,
+    0.3,
+    0.004
+   ],
+   "expected": {
+    "value": 0.004,
+    "approx": 0.004
+   }
+  },
+  {
+   "fn": "required_bubble_gain",
+   "ts": "requiredBubbleGain",
+   "args": [
+    0.9,
+    1.0,
+    0.0
+   ],
+   "expected": {
+    "value": 9.000000000000002,
+    "approx": 0.9
+   }
+  },
+  {
+   "fn": "required_bubble_gain",
+   "ts": "requiredBubbleGain",
+   "args": [
+    1.0,
+    0.3
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "required_bubble_gain",
+   "ts": "requiredBubbleGain",
+   "args": [
+    0.1,
+    1.2
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "hazard_schedule",
+   "ts": "hazardSchedule",
+   "args": [
+    0.01,
+    0.15,
+    24
+   ],
+   "expected": {
+    "hazards": [
+     0.01,
+     0.0115,
+     0.013224999999999999,
+     0.015208749999999998,
+     0.017490062499999993,
+     0.020113571874999993,
+     0.023130607656249993,
+     0.02660019880468749,
+     0.030590228625390608,
+     0.0351787629191992,
+     0.04045557735707907,
+     0.04652391396064092,
+     0.05350250105473706,
+     0.06152787621294761,
+     0.07075705764488975,
+     0.08137061629162322,
+     0.09357620873536668,
+     0.10761264004567168,
+     0.12375453605252242,
+     0.14231771646040078,
+     0.1636653739294609,
+     0.18821518001888,
+     0.21644745702171198,
+     0.24891457557496874
+    ],
+    "capped": false
+   }
+  },
+  {
+   "fn": "hazard_schedule",
+   "ts": "hazardSchedule",
+   "args": [
+    0.5,
+    1.0,
+    5
+   ],
+   "expected": {
+    "hazards": [
+     0.5,
+     0.95,
+     0.95,
+     0.95,
+     0.95
+    ],
+    "capped": true
+   }
+  },
+  {
+   "fn": "hazard_schedule",
+   "ts": "hazardSchedule",
+   "args": [
+    0.01,
+    0.0,
+    3
+   ],
+   "expected": {
+    "hazards": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "capped": false
+   }
+  },
+  {
+   "fn": "hazard_schedule",
+   "ts": "hazardSchedule",
+   "args": [
+    0.01,
+    0.1,
+    0
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "bubble_path",
+   "ts": "bubblePath",
+   "args": [
+    100,
+    0.3,
+    [
+     0.01,
+     0.0115,
+     0.013224999999999999,
+     0.015208749999999998,
+     0.017490062499999993,
+     0.020113571874999993,
+     0.023130607656249993,
+     0.02660019880468749,
+     0.030590228625390608,
+     0.0351787629191992,
+     0.04045557735707907,
+     0.04652391396064092,
+     0.05350250105473706,
+     0.06152787621294761,
+     0.07075705764488975,
+     0.08137061629162322,
+     0.09357620873536668,
+     0.10761264004567168,
+     0.12375453605252242,
+     0.14231771646040078,
+     0.1636653739294609,
+     0.18821518001888,
+     0.21644745702171198,
+     0.24891457557496874
+    ]
+   ],
+   "expected": {
+    "no_crash_price": [
+     100,
+     100.3030303030303,
+     100.65310157722904,
+     101.05779482595104,
+     101.52600453142695,
+     102.06819634960281,
+     102.69672510900946,
+     103.42623030428813,
+     104.27413214821755,
+     105.26125946103753,
+     106.41265230424234,
+     107.75859893854474,
+     109.33599092318097,
+     111.19011593974157,
+     113.37706156643854,
+     115.96698512093965,
+     119.048632153831,
+     122.7356888350808,
+     127.1758833389708,
+     132.56430236785175,
+     139.16333647147073,
+     147.33335076630644,
+     157.58127821754042,
+     170.64028769306555,
+     187.60567674436763
+    ],
+    "survival": [
+     1.0,
+     0.99,
+     0.978615,
+     0.9656728166249999,
+     0.9509861401751545,
+     0.9343533331468573,
+     0.9155601502239622,
+     0.8943826876034344,
+     0.8705919303057124,
+     0.8439603241182405,
+     0.8142708439628744,
+     0.7813290468453203,
+     0.744978561494939,
+     0.7051203452227995,
+     0.6617357879067002,
+     0.6149133106160993,
+     0.564877435565345,
+     0.5120183467449836,
+     0.45691870069993573,
+     0.4003729388810938,
+     0.34339277648699695,
+     0.2871912693185768,
+     0.2331375128639302,
+     0.18267549106816583,
+     0.13720489874098432
+    ],
+    "expected_price": [
+     100,
+     100.0,
+     100.0,
+     99.99999999999999,
+     99.99999999999999,
+     99.99999999999999,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     99.99999999999999,
+     99.99999999999997,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     99.99999999999999,
+     99.99999999999997,
+     99.99999999999997,
+     99.99999999999997,
+     99.99999999999997,
+     99.99999999999997
+    ],
+    "gains": [
+     0.0030303030303030303,
+     0.0034901365705614566,
+     0.004020673405791594,
+     0.004633088484488463,
+     0.005340423083506978,
+     0.006157929520511999,
+     0.0071034903450359855,
+     0.008198131571022428,
+     0.009466655751369443,
+     0.01093842928633206,
+     0.012648370331511153,
+     0.014638200572149566,
+     0.016958048314240026,
+     0.01966852546391953,
+     0.022843452800048257,
+     0.026573485804408374,
+     0.03097101255632647,
+     0.036176881769542056,
+     0.04236981798285473,
+     0.04977987275418519,
+     0.05870809440179397,
+     0.06955606044342788,
+     0.08287157981735106,
+     0.09942194355542865
+    ]
+   }
+  },
+  {
+   "fn": "bubble_path",
+   "ts": "bubblePath",
+   "args": [
+    100,
+    0.5,
+    [
+     0.1,
+     0.2,
+     0.3
+    ],
+    0.004
+   ],
+   "expected": {
+    "no_crash_price": [
+     100,
+     106.0,
+     119.77999999999999,
+     146.1316
+    ],
+    "survival": [
+     1.0,
+     0.9,
+     0.7200000000000001,
+     0.504
+    ],
+    "expected_price": [
+     100,
+     100.4,
+     100.80160000000001,
+     101.2048064
+    ],
+    "gains": [
+     0.060000000000000005,
+     0.13,
+     0.22
+    ]
+   }
+  },
+  {
+   "fn": "bubble_path",
+   "ts": "bubblePath",
+   "args": [
+    100,
+    0.3,
+    []
+   ],
+   "expected": {
+    "no_crash_price": [
+     100
+    ],
+    "survival": [
+     1.0
+    ],
+    "expected_price": [
+     100
+    ],
+    "gains": []
+   }
+  },
+  {
+   "fn": "collateral_loop",
+   "ts": "collateralLoop",
+   "args": [
+    100,
+    0.6,
+    0.5,
+    1.5
+   ],
+   "expected": {
+    "rho": 0.44999999999999996,
+    "multiplier": 1.8181818181818181,
+    "total_value_change": 272.7272727272727,
+    "credit_created": 163.6363636363636,
+    "partial_sums": [
+     150.0,
+     217.5,
+     247.875,
+     261.54375,
+     267.6946875,
+     270.462609375,
+     271.70817421875,
+     272.2686783984375,
+     272.52090527929687,
+     272.63440737568357,
+     272.6854833190576,
+     272.7084674935759,
+     272.71881037210915,
+     272.7234646674491,
+     272.7255591003521,
+     272.7265015951584,
+     272.7269257178213,
+     272.7271165730196,
+     272.7272024578588,
+     272.7272411060365,
+     272.72725849771643,
+     272.7272663239724,
+     272.7272698457876,
+     272.72727143060445,
+     272.72727214377204,
+     272.7272724646975,
+     272.7272726091139,
+     272.7272726741013,
+     272.72727270334565,
+     272.7272727165056
+    ],
+    "state": "CONVERGES"
+   }
+  },
+  {
+   "fn": "collateral_loop",
+   "ts": "collateralLoop",
+   "args": [
+    100,
+    0.8,
+    0.75,
+    1.5
+   ],
+   "expected": {
+    "rho": 0.9000000000000001,
+    "multiplier": 10.000000000000014,
+    "total_value_change": 1500.000000000002,
+    "credit_created": 1200.0000000000016,
+    "partial_sums": [
+     150.0,
+     285.0,
+     406.50000000000006,
+     515.8500000000001,
+     614.2650000000002,
+     702.8385000000003,
+     782.5546500000004,
+     854.2991850000004,
+     918.8692665000005,
+     976.9823398500006,
+     1029.2841058650006,
+     1076.3556952785007,
+     1118.7201257506508,
+     1156.848113175586,
+     1191.1633018580276,
+     1222.046971672225,
+     1249.8422745050027,
+     1274.8580470545025,
+     1297.3722423490524,
+     1317.6350181141472,
+     1335.8715163027327,
+     1352.2843646724596,
+     1367.0559282052138,
+     1380.3503353846927,
+     1392.3153018462235,
+     1403.0837716616013,
+     1412.7753944954413,
+     1421.4978550458973,
+     1429.3480695413077,
+     1436.413262587177
+    ],
+    "state": "CONVERGES"
+   }
+  },
+  {
+   "fn": "collateral_loop",
+   "ts": "collateralLoop",
+   "args": [
+    -100,
+    0.6,
+    0.5,
+    1.5
+   ],
+   "expected": {
+    "rho": 0.44999999999999996,
+    "multiplier": 1.8181818181818181,
+    "total_value_change": -272.7272727272727,
+    "credit_created": -163.6363636363636,
+    "partial_sums": [
+     -150.0,
+     -217.5,
+     -247.875,
+     -261.54375,
+     -267.6946875,
+     -270.462609375,
+     -271.70817421875,
+     -272.2686783984375,
+     -272.52090527929687,
+     -272.63440737568357,
+     -272.6854833190576,
+     -272.7084674935759,
+     -272.71881037210915,
+     -272.7234646674491,
+     -272.7255591003521,
+     -272.7265015951584,
+     -272.7269257178213,
+     -272.7271165730196,
+     -272.7272024578588,
+     -272.7272411060365,
+     -272.72725849771643,
+     -272.7272663239724,
+     -272.7272698457876,
+     -272.72727143060445,
+     -272.72727214377204,
+     -272.7272724646975,
+     -272.7272726091139,
+     -272.7272726741013,
+     -272.72727270334565,
+     -272.7272727165056
+    ],
+    "state": "CONVERGES"
+   }
+  },
+  {
+   "fn": "collateral_loop",
+   "ts": "collateralLoop",
+   "args": [
+    100,
+    1,
+    1,
+    1
+   ],
+   "expected": {
+    "rho": 1,
+    "multiplier": null,
+    "total_value_change": null,
+    "credit_created": null,
+    "partial_sums": [
+     100.0,
+     200.0,
+     300.0,
+     400.0,
+     500.0,
+     600.0,
+     700.0,
+     800.0,
+     900.0,
+     1000.0,
+     1100.0,
+     1200.0,
+     1300.0,
+     1400.0,
+     1500.0,
+     1600.0,
+     1700.0,
+     1800.0,
+     1900.0,
+     2000.0,
+     2100.0,
+     2200.0,
+     2300.0,
+     2400.0,
+     2500.0,
+     2600.0,
+     2700.0,
+     2800.0,
+     2900.0,
+     3000.0
+    ],
+    "state": "EXPLOSIVE"
+   }
+  },
+  {
+   "fn": "collateral_loop",
+   "ts": "collateralLoop",
+   "args": [
+    100,
+    1,
+    1,
+    2,
+    10
+   ],
+   "expected": {
+    "rho": 2,
+    "multiplier": null,
+    "total_value_change": null,
+    "credit_created": null,
+    "partial_sums": [
+     200.0,
+     600.0,
+     1400.0,
+     3000.0,
+     6200.0,
+     12600.0,
+     25400.0,
+     51000.0,
+     102200.0,
+     204600.0
+    ],
+    "state": "EXPLOSIVE"
+   }
+  },
+  {
+   "fn": "collateral_loop",
+   "ts": "collateralLoop",
+   "args": [
+    100,
+    0,
+    0.5,
+    1.5
+   ],
+   "expected": {
+    "rho": 0.0,
+    "multiplier": 1.0,
+    "total_value_change": 150.0,
+    "credit_created": 0.0,
+    "partial_sums": [
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0,
+     150.0
+    ],
+    "state": "CONVERGES"
+   }
+  },
+  {
+   "fn": "collateral_loop",
+   "ts": "collateralLoop",
+   "args": [
+    100,
+    1.2,
+    0.5,
+    1.5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "leakage_path",
+   "ts": "leakagePath",
+   "args": [
+    1000,
+    0.1,
+    0.0,
+    10
+   ],
+   "expected": {
+    "path": [
+     1000,
+     900.0,
+     810.0,
+     729.0,
+     656.1,
+     590.49,
+     531.441,
+     478.29690000000005,
+     430.4672100000001,
+     387.4204890000001,
+     348.6784401000001
+    ],
+    "leak_rate": 0.1,
+    "fixed_point": 0.0,
+    "fiscal_need": 100.0,
+    "state": "CONVERGES"
+   }
+  },
+  {
+   "fn": "leakage_path",
+   "ts": "leakagePath",
+   "args": [
+    1000,
+    0.1,
+    0.0,
+    20,
+    50
+   ],
+   "expected": {
+    "path": [
+     1000,
+     950.0,
+     905.0,
+     864.5,
+     828.0500000000001,
+     795.2450000000001,
+     765.7205000000001,
+     739.1484500000001,
+     715.2336050000001,
+     693.7102445000002,
+     674.3392200500001,
+     656.9052980450001,
+     641.2147682405001,
+     627.0932914164501,
+     614.3839622748052,
+     602.9455660473246,
+     592.6510094425922,
+     583.385908498333,
+     575.0473176484998,
+     567.5425858836498,
+     560.788327295285
+    ],
+    "leak_rate": 0.1,
+    "fixed_point": 500.0,
+    "fiscal_need": 100.0,
+    "state": "CONVERGES"
+   }
+  },
+  {
+   "fn": "leakage_path",
+   "ts": "leakagePath",
+   "args": [
+    1000,
+    0.1,
+    0.0,
+    10,
+    120,
+    20
+   ],
+   "expected": {
+    "path": [
+     1000,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0
+    ],
+    "leak_rate": 0.1,
+    "fixed_point": 1000.0,
+    "fiscal_need": 120.0,
+    "state": "CONVERGES"
+   }
+  },
+  {
+   "fn": "leakage_path",
+   "ts": "leakagePath",
+   "args": [
+    1000,
+    0.1,
+    1.0,
+    5
+   ],
+   "expected": {
+    "path": [
+     1000,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0
+    ],
+    "leak_rate": 0.0,
+    "fixed_point": null,
+    "fiscal_need": 0.0,
+    "state": "STABLE"
+   }
+  },
+  {
+   "fn": "leakage_path",
+   "ts": "leakagePath",
+   "args": [
+    1000,
+    0.0,
+    0.0,
+    5,
+    10
+   ],
+   "expected": {
+    "path": [
+     1000,
+     1010.0,
+     1020.0,
+     1030.0,
+     1040.0,
+     1050.0
+    ],
+    "leak_rate": 0.0,
+    "fixed_point": null,
+    "fiscal_need": 0.0,
+    "state": "DRIFTS"
+   }
+  },
+  {
+   "fn": "leakage_path",
+   "ts": "leakagePath",
+   "args": [
+    100,
+    0.1,
+    0,
+    50,
+    0,
+    40
+   ],
+   "expected": {
+    "path": [
+     100,
+     50.0,
+     5.0,
+     0.0
+    ],
+    "leak_rate": 0.1,
+    "fixed_point": -400.0,
+    "fiscal_need": 50.0,
+    "state": "COLLAPSED"
+   }
+  },
+  {
+   "fn": "leakage_path",
+   "ts": "leakagePath",
+   "args": [
+    0,
+    0.1,
+    0,
+    5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    600,
+    0.87,
+    60,
+    0.5,
+    0.02
+   ],
+   "expected": {
+    "new_assets": 130.0,
+    "new_equity": -470.0,
+    "target_debt": 65.0,
+    "years": 10.162223068500728,
+    "solvency": "INSOLVENT",
+    "state": "OK",
+    "equity_loss_share": 2.175
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    600,
+    0.87,
+    60,
+    0.5,
+    0.0
+   ],
+   "expected": {
+    "new_assets": 130.0,
+    "new_equity": -470.0,
+    "target_debt": 65.0,
+    "years": 8.916666666666666,
+    "solvency": "INSOLVENT",
+    "state": "OK",
+    "equity_loss_share": 2.175
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    600,
+    0.87,
+    60,
+    0.5,
+    0.05
+   ],
+   "expected": {
+    "new_assets": 130.0,
+    "new_equity": -470.0,
+    "target_debt": 65.0,
+    "years": 13.065302926337276,
+    "solvency": "INSOLVENT",
+    "state": "OK",
+    "equity_loss_share": 2.175
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    600,
+    0.5,
+    60,
+    0.5,
+    0.02
+   ],
+   "expected": {
+    "new_assets": 500.0,
+    "new_equity": -100.0,
+    "target_debt": 250.0,
+    "years": 6.874450156966907,
+    "solvency": "INSOLVENT",
+    "state": "OK",
+    "equity_loss_share": 1.25
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    600,
+    0.87,
+    12,
+    0.5,
+    0.02
+   ],
+   "expected": {
+    "new_assets": 130.0,
+    "new_equity": -470.0,
+    "target_debt": 65.0,
+    "years": null,
+    "solvency": "INSOLVENT",
+    "state": "NEVER",
+    "equity_loss_share": 2.175
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    600,
+    0.87,
+    0,
+    0.5,
+    0.0
+   ],
+   "expected": {
+    "new_assets": 130.0,
+    "new_equity": -470.0,
+    "target_debt": 65.0,
+    "years": null,
+    "solvency": "INSOLVENT",
+    "state": "NEVER",
+    "equity_loss_share": 2.175
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    500,
+    0.0,
+    10,
+    0.5,
+    0.0
+   ],
+   "expected": {
+    "new_assets": 1000.0,
+    "new_equity": 500.0,
+    "target_debt": 500.0,
+    "years": 0.0,
+    "solvency": "SOLVENT",
+    "state": "WITHIN_TARGET",
+    "equity_loss_share": 0.0
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    1000,
+    400,
+    0.6,
+    10,
+    0.5
+   ],
+   "expected": {
+    "new_assets": 400.0,
+    "new_equity": 0.0,
+    "target_debt": 200.0,
+    "years": 20.0,
+    "solvency": "ZERO_EQUITY",
+    "state": "OK",
+    "equity_loss_share": 1.0
+   }
+  },
+  {
+   "fn": "deleveraging",
+   "ts": "deleveraging",
+   "args": [
+    0,
+    400,
+    0.6,
+    10,
+    0.5
+   ],
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "fn": "debt_balance",
+   "ts": "debtBalance",
+   "args": [
+    600,
+    60,
+    0.02,
+    5
+   ],
+   "expected": 350.20607232000003
+  },
+  {
+   "fn": "debt_balance",
+   "ts": "debtBalance",
+   "args": [
+    600,
+    60,
+    0.0,
+    5
+   ],
+   "expected": 300
+  }
+ ]
+}

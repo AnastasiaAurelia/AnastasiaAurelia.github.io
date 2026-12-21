@@ -186,7 +186,133 @@ export const WHY_PEOPLE_BUY_ARTICLE_SUMMARY: SanityArticleSummary = {
   featured: false,
 }
 
+export const MORE_THAN_ONE_THING_SLUG = 'knowing-more-than-one-thing'
+
+export const MORE_THAN_ONE_THING_SUBTITLE =
+  'Babbage showed why specialists are cheaper. The polymaths who built industries won anyway, by seeing complementarities and designing the division of labour.'
+
+export const MORE_THAN_ONE_THING_SEO_DESCRIPTION =
+  'Why combining skills pays only when they interact: Babbage\'s pin factory, complementarity, depth versus breadth, weakest links and the integrator.'
+
+export const MORE_THAN_ONE_THING_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.knowing-more-than-one-thing',
+  title: 'The Unfair Advantage of Knowing More Than One Thing: Specialists, Integrators and the Arithmetic of Combination',
+  slug: MORE_THAN_ONE_THING_SLUG,
+  excerpt:
+    'Babbage showed why specialists are cheaper. The polymaths who built industries won anyway, by seeing complementarities and designing the division of labour.',
+  publishedAt: '2026-12-21',
+  tags: ["Specialization", "Organizations", "Innovation"],
+  category: 'Research',
+  featured: false,
+}
+
+export const WORKS_WITHOUT_YOU_SLUG = 'when-money-works-without-you'
+
+export const WORKS_WITHOUT_YOU_SUBTITLE =
+  'Passive income is the yield on an asset: what it costs to build, how fast it decays and how much upkeep it needs decide what it is worth.'
+
+export const WORKS_WITHOUT_YOU_SEO_DESCRIPTION =
+  'The economics of income that arrives without your hours: churn, lifetime value, first-copy costs, royalties, decaying content and the odds of failure.'
+
+export const WORKS_WITHOUT_YOU_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.when-money-works-without-you',
+  title: 'When Money Works Without You: The Economics of Assets That Earn While You Sleep',
+  slug: WORKS_WITHOUT_YOU_SLUG,
+  excerpt:
+    'Passive income is the yield on an asset: what it costs to build, how fast it decays and how much upkeep it needs decide what it is worth.',
+  publishedAt: '2026-12-21',
+  tags: ["Passive Income", "Subscriptions", "Royalties"],
+  category: 'Research',
+  featured: false,
+}
+
+export const GETTING_AHEAD_SLUG = 'mathematics-of-getting-ahead'
+
+export const GETTING_AHEAD_SUBTITLE =
+  'Four popular books write down equations for getting ahead. Written out precisely, they show why the shape of an income matters, and what the slogans leave out.'
+
+export const GETTING_AHEAD_SEO_DESCRIPTION =
+  'The equations behind getting ahead: the cap of hours, units and margins, free entry, the Freedom Number, presale tests, skills and long-term games.'
+
+export const GETTING_AHEAD_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.mathematics-of-getting-ahead',
+  title: 'The Mathematics of Getting Ahead: Hours, Leverage and the Equations Behind an Income',
+  slug: GETTING_AHEAD_SLUG,
+  excerpt:
+    'Four popular books write down equations for getting ahead. Written out precisely, they show why the shape of an income matters, and what the slogans leave out.',
+  publishedAt: '2026-12-21',
+  tags: ["Entrepreneurship", "Leverage", "Decision Making"],
+  category: 'Research',
+  featured: false,
+}
+
+export const OWN_BANK_SLUG = 'your-own-bank'
+
+export const OWN_BANK_SUBTITLE =
+  'Taking \'you finance everything you buy\' seriously: what a policy loan costs, how cash value is built, and what banks can do that people cannot.'
+
+export const OWN_BANK_SEO_DESCRIPTION =
+  'An interactive look at \'infinite banking\': what a policy loan costs, how cash value is built, what banks can do that people cannot, and liquidity.'
+
+export const OWN_BANK_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.your-own-bank',
+  title: 'What If You Were Your Own Bank? The Arithmetic of Borrowing From Yourself',
+  slug: OWN_BANK_SLUG,
+  excerpt:
+    'Taking \'you finance everything you buy\' seriously: what a policy loan costs, how cash value is built, and what banks can do that people cannot.',
+  publishedAt: '2026-12-21',
+  tags: ["Personal Finance", "Insurance", "Banking"],
+  category: 'Research',
+  featured: false,
+}
+
+export const OWNERSHIP_CHAIN_SLUG = 'companies-that-own-companies'
+
+export const OWNERSHIP_CHAIN_SUBTITLE =
+  'From Japan\'s zaibatsu to Berkshire Hathaway: the arithmetic of ownership chains, dividends, cross-holdings, tunnelling, tax deferral and limited liability.'
+
+export const OWNERSHIP_CHAIN_SEO_DESCRIPTION =
+  'How holding companies separate control from ownership, cash from owners and risk between companies, with models of chains, deferral and tunnelling.'
+
+export const OWNERSHIP_CHAIN_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.companies-that-own-companies',
+  title: 'Control Multiplied, Ownership Divided: Why the Wealthy Own Companies That Own Companies',
+  slug: OWNERSHIP_CHAIN_SLUG,
+  excerpt:
+    'From Japan\'s zaibatsu to Berkshire Hathaway: the arithmetic of ownership chains, dividends, cross-holdings, tunnelling, tax deferral and limited liability.',
+  publishedAt: '2026-12-21',
+  tags: ["Corporate Finance", "Holding Companies", "Governance"],
+  category: 'Research',
+  featured: false,
+}
+
+export const BORROWED_BELIEF_SLUG = 'borrowed-belief'
+
+export const BORROWED_BELIEF_SUBTITLE =
+  'Why a boom built on credit ends in years of repayment: six models of valuation, margin, crash risk, collateral, insolvency and the savings nobody borrows.'
+
+export const BORROWED_BELIEF_SEO_DESCRIPTION =
+  'Why a boom built on credit ends in years of repayment: interactive models of valuation, margin, crash risk, collateral loops and balance-sheet recessions.'
+
+export const BORROWED_BELIEF_ARTICLE_SUMMARY: SanityArticleSummary = {
+  _id: 'static.borrowed-belief',
+  title: 'Borrowed Belief: The Mathematics of Bubbles, and Why the Debt Outlives the Price',
+  slug: BORROWED_BELIEF_SLUG,
+  excerpt:
+    'Why a boom built on credit ends in years of repayment: six models of valuation, margin, crash risk, collateral, insolvency and the savings nobody borrows.',
+  publishedAt: '2026-12-21',
+  tags: ["Financial History", "Leverage", "Bubbles"],
+  category: 'Research',
+  featured: false,
+}
+
 export const STATIC_ARTICLE_SUMMARIES: SanityArticleSummary[] = [
+  MORE_THAN_ONE_THING_ARTICLE_SUMMARY,
+  WORKS_WITHOUT_YOU_ARTICLE_SUMMARY,
+  GETTING_AHEAD_ARTICLE_SUMMARY,
+  OWN_BANK_ARTICLE_SUMMARY,
+  OWNERSHIP_CHAIN_ARTICLE_SUMMARY,
+  BORROWED_BELIEF_ARTICLE_SUMMARY,
   WHY_PEOPLE_BUY_ARTICLE_SUMMARY,
   INVISIBLE_FORCES_ARTICLE_SUMMARY,
   PAY_PRICE_ARTICLE_SUMMARY,

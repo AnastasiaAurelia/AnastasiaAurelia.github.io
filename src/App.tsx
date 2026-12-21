@@ -27,6 +27,12 @@ const TheInvisibleForcesThatRunTheWorldPage = lazy(
   () => import('@/pages/the-invisible-forces-that-run-the-world-page'),
 )
 const WhyPeopleBuyPage = lazy(() => import('@/pages/why-people-buy-page'))
+const BorrowedBeliefPage = lazy(() => import('@/pages/borrowed-belief-page'))
+const CompaniesThatOwnCompaniesPage = lazy(() => import('@/pages/companies-that-own-companies-page'))
+const YourOwnBankPage = lazy(() => import('@/pages/your-own-bank-page'))
+const MathematicsOfGettingAheadPage = lazy(() => import('@/pages/mathematics-of-getting-ahead-page'))
+const WhenMoneyWorksWithoutYouPage = lazy(() => import('@/pages/when-money-works-without-you-page'))
+const KnowingMoreThanOneThingPage = lazy(() => import('@/pages/knowing-more-than-one-thing-page'))
 
 function App() {
   return (
@@ -58,6 +64,54 @@ function App() {
           element={
             <Suspense fallback={<LoadingState label="Loading article" />}>
               <YourPayIsAPricePage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/borrowed-belief"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <BorrowedBeliefPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/companies-that-own-companies"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <CompaniesThatOwnCompaniesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/your-own-bank"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <YourOwnBankPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/mathematics-of-getting-ahead"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <MathematicsOfGettingAheadPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/when-money-works-without-you"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <WhenMoneyWorksWithoutYouPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="articles/knowing-more-than-one-thing"
+          element={
+            <Suspense fallback={<LoadingState label="Loading article" />}>
+              <KnowingMoreThanOneThingPage />
             </Suspense>
           }
         />
