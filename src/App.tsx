@@ -33,6 +33,11 @@ const YourOwnBankPage = lazy(() => import('@/pages/your-own-bank-page'))
 const MathematicsOfGettingAheadPage = lazy(() => import('@/pages/mathematics-of-getting-ahead-page'))
 const WhenMoneyWorksWithoutYouPage = lazy(() => import('@/pages/when-money-works-without-you-page'))
 const KnowingMoreThanOneThingPage = lazy(() => import('@/pages/knowing-more-than-one-thing-page'))
+// University Library: three route-level chunks; chapter text and each
+// course's figures load lazily inside the chapter page.
+const LibraryIndexPage = lazy(() => import('@/pages/library/library-index-page'))
+const LibraryCoursePage = lazy(() => import('@/pages/library/library-course-page'))
+const LibraryChapterPage = lazy(() => import('@/pages/library/library-chapter-page'))
 
 function App() {
   return (
@@ -42,6 +47,30 @@ function App() {
         <Route path="work" element={<WorkIndexPage />} />
         <Route path="work/:slug" element={<ProjectDetailPage />} />
         <Route path="articles" element={<WritingIndexPage />} />
+        <Route
+          path="library"
+          element={
+            <Suspense fallback={<LoadingState label="Loading library" />}>
+              <LibraryIndexPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="library/:course"
+          element={
+            <Suspense fallback={<LoadingState label="Loading textbook" />}>
+              <LibraryCoursePage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="library/:course/:chapter"
+          element={
+            <Suspense fallback={<LoadingState label="Loading chapter" />}>
+              <LibraryChapterPage />
+            </Suspense>
+          }
+        />
         <Route path="articles/semiconductor-systems-guide" element={<SemiconductorSystemsGuidePage />} />
         <Route
           path="articles/hidden-structure-of-work"

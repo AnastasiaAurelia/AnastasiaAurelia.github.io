@@ -208,7 +208,23 @@ const ENTRY_POINTS: EntryPoint[] = [
       'Why combining skills pays only when they interact: Babbage\'s pin factory, complementarity, depth versus breadth, weakest links and the integrator.',
     image: '/images/articles/knowing-more-than-one-thing/social-card.png',
   },
+  ...libraryEntryPoints(),
 ].map((entry) => (typeof entry === 'string' ? { route: entry } : entry))
+
+// University Library routes come from the generated catalog: the landing page
+// plus every textbook that exists (finished or in local production review).
+function libraryEntryPoints(): string[] {
+  type Entry = { slug: string; status: string; chapters?: { slug: string }[] }
+  const file = 'src/content/library/catalog.json'
+  if (!existsSync(file)) return []
+  const catalog = JSON.parse(readFileSync(file, 'utf8')) as { resources: Entry[] }
+  return [
+    'library',
+    ...catalog.resources
+      .filter((r) => (r.status === 'available' || r.status === 'in_production') && r.chapters?.length)
+      .flatMap((r) => [`library/${r.slug}`, ...r.chapters!.map((c) => `library/${r.slug}/${c.slug}`)]),
+  ]
+}
 
 function withStaticSocialMetadata(html: string, entry: EntryPoint) {
   if (!entry.title || !entry.description) return html

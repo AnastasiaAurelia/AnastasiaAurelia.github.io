@@ -612,3 +612,64 @@
     color: var(--color-ink-muted);
   }
 }
+
+/* University Library figures: four data-series colours chosen to stay
+   distinguishable (and >= 3:1 against the paper) in both themes. Additive;
+   no existing selector is changed. */
+:root {
+  --lib-c1: #b0451f;
+  --lib-c2: #1f5f9e;
+  --lib-c3: #2f7d4a;
+  --lib-c4: #7b3f9e;
+  --lib-ink: var(--raw-ink);
+}
+[data-theme='dark'] {
+  --lib-c1: #e8955f;
+  --lib-c2: #7fb2e8;
+  --lib-c3: #7ccf95;
+  --lib-c4: #c79be6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --lib-c1: #e8955f;
+    --lib-c2: #7fb2e8;
+    --lib-c3: #7ccf95;
+    --lib-c4: #c79be6;
+  }
+}
+
+@layer components {
+  .lib-matrix {
+    display: inline-grid;
+    gap: 0.25rem;
+    border-left: 2px solid var(--color-ink-muted);
+    border-right: 2px solid var(--color-ink-muted);
+    border-radius: 3px;
+    padding: 0.25rem 0.375rem;
+  }
+  .lib-matrix-cell {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 2px;
+    background: var(--color-paper);
+    padding: 0.2rem 0.35rem;
+    text-align: right;
+  }
+  .lib-matrix-cell:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+  .lib-viz text {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Long unbreakable inline data lists (see InlineMath): scroll inside their own box instead of widening the page. */
+.article-math-inline--list {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: bottom;
+}

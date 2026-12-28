@@ -1,0 +1,77 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import UC01Visual from '../uc01'
+
+afterEach(cleanup)
+const clean = (c: HTMLElement) => expect(c.textContent).not.toMatch(/NaN|Infinity|undefined/)
+const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+
+describe('UC01 ch7–9 interactive smoke (state changes render real numbers)', () => {
+  it('i7-1 tabs and toggles', () => {
+    const { container } = render(<UC01Visual id="i7-1" />)
+    clean(container)
+    expect(container.textContent).toContain('(−3.00, 2.00, −3.00, 4.00, −1.00)')
+    expect(container.textContent).toContain('power Σ c e² = fᵀ x = 39.00')
+    click(/Worked example 7.6/)
+    expect(container.textContent).toContain('(2.00, 3.00, −2.00, −3.00, −1.00)')
+    expect(container.textContent).toContain('= 15.00')
+    click(/Loop currents/)
+    clean(container)
+    expect(container.textContent).toContain('(1.00, 0.00, 0.00, 1.00, 1.00)')
+    click(/Trees and Euler/)
+    expect(container.textContent).toContain('connected pieces = 1')
+    for (const k of [1, 2, 3, 4, 5]) click(new RegExp(`Edge ${k}: on`))
+    expect(container.textContent).toContain('No edges: every node is its own piece. 4 − 0 + 0 = 4.')
+    clean(container)
+  })
+  it('i8-1 presets', () => {
+    const { container } = render(<UC01Visual id="i8-1" />)
+    expect(container.textContent).toContain('P = [[0.800, 0.400], [0.400, 0.200]]')
+    click(/b perpendicular/)
+    expect(container.textContent).toContain('b is perpendicular to a')
+    click(/show angle/)
+    click(/stretch a/)
+    clean(container)
+    expect(container.textContent).toContain('x̂ = aᵀb / aᵀa = 0.500')
+  })
+  it('i8-2 toggles and add/remove', () => {
+    const { container } = render(<UC01Visual id="i8-2" />)
+    expect(container.textContent).toContain('best line: b = 0.500 + 1.000 t')
+    click(/show squares/)
+    click(/trial line/)
+    expect(container.textContent).toContain('gap = trial − best = 1.000')
+    click(/through the origin only/)
+    expect(container.textContent).toContain('1.214')
+    click(/through the origin only/)
+    click(/Add point/)
+    click(/Add point/)
+    expect(screen.getByRole('button', { name: /Add point/ })).toHaveProperty('disabled', true)
+    clean(container)
+  })
+  it('i9-1 steps', () => {
+    const { container } = render(<UC01Visual id="i9-1" />)
+    click(/Show all steps/)
+    expect(container.textContent).toContain('R = [[5.000, 2.600], [0.000, 1.800]]')
+    clean(container)
+  })
+  it('i9-2 presets and final', () => {
+    const { container } = render(<UC01Visual id="i9-2" />)
+    click(/Show all/)
+    expect(container.textContent).toContain('max |QᵀQ − I| = 0.0000')
+    expect(container.textContent).toContain('exact')
+    click(/^dependent$/)
+    click(/Show all/)
+    expect(container.textContent).toContain('c is a combination of a and b')
+    clean(container)
+    click(/square roots/)
+    click(/Show all/)
+    clean(container)
+  })
+  it('f8-1 / f9-3 render', () => {
+    for (const id of ['f8-1', 'f9-3', 'f7-2', 'f8-4']) {
+      const { container } = render(<UC01Visual id={id} />)
+      clean(container)
+      cleanup()
+    }
+  })
+})

@@ -1,0 +1,1990 @@
+{
+ "volumes": [
+  {
+   "id": "I",
+   "name": "Mathematical Foundations of Uncertainty"
+  },
+  {
+   "id": "II",
+   "name": "Calculus, Analysis & Numerical Methods"
+  },
+  {
+   "id": "III",
+   "name": "Optimization & Mathematical Decision-Making"
+  },
+  {
+   "id": "IV",
+   "name": "Quantitative Finance & Asset Pricing"
+  },
+  {
+   "id": "V",
+   "name": "Investments, Derivatives & Financial Markets"
+  },
+  {
+   "id": "VI",
+   "name": "Microeconomics, Macroeconomics & Econometrics"
+  },
+  {
+   "id": "VII",
+   "name": "Game Theory, Pricing & Strategic Decisions"
+  },
+  {
+   "id": "VIII",
+   "name": "Machine Learning, Algorithms & Intelligent Systems"
+  },
+  {
+   "id": "IX",
+   "name": "Electrical Physics, Circuits & Analog Electronics"
+  },
+  {
+   "id": "X",
+   "name": "Digital Logic, Computer Architecture & Semiconductor Design"
+  },
+  {
+   "id": "XI",
+   "name": "Embedded Systems & Firmware"
+  },
+  {
+   "id": "XII",
+   "name": "Signals, Acoustics, DSP & Communication"
+  },
+  {
+   "id": "XIII",
+   "name": "Control Theory, Robotics & Mechatronics"
+  },
+  {
+   "id": "XIV",
+   "name": "Power Electronics, Electric Vehicles & Renewable Energy"
+  },
+  {
+   "id": "XV",
+   "name": "Product Engineering & Industrialization"
+  }
+ ],
+ "resources": [
+  {
+   "id": "UC01",
+   "type": "university_course",
+   "volumeId": "I",
+   "courseCode": "MIT 18.06",
+   "institution": "MIT OpenCourseWare",
+   "title": "Linear Algebra from First Principles",
+   "slug": "linear-algebra-from-first-principles",
+   "status": "available",
+   "description": "A complete first course in linear algebra following MIT 18.06 (Gilbert Strang, Spring 2010): systems of equations, elimination and factorization, vector spaces and the four fundamental subspaces, orthogonality and least squares, determinants, eigenvalues, positive definiteness, the SVD and linear transformations — with worked examples, exercises with full solutions, and interactive figures.",
+   "subtitle": "Vectors, matrices, the four subspaces, eigenvalues and the singular value decomposition — from intuition to proof.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "vectors-and-linear-equations",
+     "title": "Vectors, Linear Combinations and the Geometry of Linear Equations",
+     "summary": "From arrows and lists of numbers to the row picture and the column picture of a linear system."
+    },
+    {
+     "n": 2,
+     "slug": "elimination-and-matrix-multiplication",
+     "title": "Elimination, Matrix Multiplication and Inverses",
+     "summary": "How elimination solves a system, why it is a sequence of matrix multiplications, and what it means for a matrix to be invertible."
+    },
+    {
+     "n": 3,
+     "slug": "lu-factorization-transposes-permutations",
+     "title": "Factorization A = LU, Transposes and Permutations",
+     "summary": "Elimination recorded as a factorization, its cost, row exchanges, and the transpose."
+    },
+    {
+     "n": 4,
+     "slug": "vector-spaces-and-subspaces",
+     "title": "Vector Spaces and Subspaces",
+     "summary": "The spaces where vectors live, the subspaces inside them, and the two subspaces every matrix creates."
+    },
+    {
+     "n": 5,
+     "slug": "solving-ax-0-and-ax-b",
+     "title": "Solving Ax = 0 and Ax = b: Rank and the Complete Solution",
+     "summary": "Pivot variables, free variables, special solutions, rank, and the full structure of every solution."
+    },
+    {
+     "n": 6,
+     "slug": "independence-basis-dimension-four-subspaces",
+     "title": "Independence, Basis, Dimension and the Four Fundamental Subspaces",
+     "summary": "When vectors carry no redundancy, how to count a space, and the four subspaces that describe any matrix."
+    },
+    {
+     "n": 7,
+     "slug": "graphs-networks-incidence-matrices",
+     "title": "Graphs, Networks and Incidence Matrices",
+     "summary": "Linear algebra applied to networks: Kirchhoff's laws, loops, trees and Euler's formula through the four subspaces."
+    },
+    {
+     "n": 8,
+     "slug": "orthogonality-projections-least-squares",
+     "title": "Orthogonality, Projections and Least Squares",
+     "summary": "Perpendicular subspaces, the closest point in a subspace, and fitting lines to data that do not fit."
+    },
+    {
+     "n": 9,
+     "slug": "orthonormal-bases-gram-schmidt",
+     "title": "Orthonormal Bases, Orthogonal Matrices and Gram–Schmidt",
+     "summary": "Why perpendicular unit vectors make every computation easy, and how to manufacture them."
+    },
+    {
+     "n": 10,
+     "slug": "determinants",
+     "title": "Determinants",
+     "summary": "A single number that decides invertibility, measures volume and powers Cramer's rule — built from three properties."
+    },
+    {
+     "n": 11,
+     "slug": "eigenvalues-eigenvectors-diagonalization",
+     "title": "Eigenvalues, Eigenvectors and Diagonalization",
+     "summary": "Directions a matrix only stretches, how to find them, and how they turn matrix powers into simple numbers."
+    },
+    {
+     "n": 12,
+     "slug": "differential-equations-markov-fourier",
+     "title": "Differential Equations, Markov Matrices and Fourier Series",
+     "summary": "Eigenvalues in motion: systems that evolve continuously, probability that flows between states, and functions as vectors."
+    },
+    {
+     "n": 13,
+     "slug": "symmetric-matrices-positive-definiteness",
+     "title": "Symmetric Matrices and Positive Definiteness",
+     "summary": "The most important matrices in applications: real eigenvalues, perpendicular eigenvectors, energy, and the shape of a minimum."
+    },
+    {
+     "n": 14,
+     "slug": "complex-matrices-fft",
+     "title": "Complex Vectors, Complex Matrices and the Fast Fourier Transform",
+     "summary": "Length and symmetry with complex numbers, the Fourier matrix, and the algorithm that made digital signal processing practical."
+    },
+    {
+     "n": 15,
+     "slug": "similar-matrices-jordan-form",
+     "title": "Similar Matrices and Jordan Form",
+     "summary": "Which matrices are \"the same\" up to a change of basis, and what happens when there are not enough eigenvectors."
+    },
+    {
+     "n": 16,
+     "slug": "singular-value-decomposition",
+     "title": "The Singular Value Decomposition",
+     "summary": "Every matrix rotates, stretches and rotates: the factorization that sees all four subspaces at once."
+    },
+    {
+     "n": 17,
+     "slug": "linear-transformations-change-of-basis",
+     "title": "Linear Transformations, Change of Basis and Image Compression",
+     "summary": "Matrices as descriptions of transformations, how the description depends on the basis, and why the right basis compresses images."
+    },
+    {
+     "n": 18,
+     "slug": "left-right-inverses-pseudoinverse",
+     "title": "Left and Right Inverses and the Pseudoinverse",
+     "summary": "What replaces A^{-1} when a matrix is rectangular or singular, and the big picture of the whole course."
+    }
+   ],
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare 18.06 Linear Algebra, Spring 2010 (Prof. Gilbert Strang)",
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+     "note": "lecture videos and transcripts, problem sets and solutions, exams and solutions. Licensed CC BY-NC-SA."
+    }
+   ],
+   "updatedAt": "2026-12-23"
+  },
+  {
+   "id": "UC02",
+   "type": "university_course",
+   "volumeId": "I",
+   "courseCode": "MIT 6.041SC",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics of Uncertainty",
+   "slug": "the-mathematics-of-uncertainty",
+   "status": "available",
+   "description": "A self-contained first course in probability and its applications following MIT OpenCourseWare 6.041SC Probabilistic Systems Analysis and Applied Probability (Fall 2013; lectures by John Tsitsiklis): probability models, conditioning and Bayes' rule, counting, discrete and continuous random variables, derived distributions, conditional expectation, Bernoulli and Poisson processes, Markov chains, limit theorems, and Bayesian and classical inference. The source corpus consists of lecture slides, lecture and recitation video transcripts, recitations, tutorials, eleven problem sets and past quizzes/finals with solutions; the course textbook (Bertsekas and Tsitsiklis) and Recitation 16 are not in the sources, and some assignment and exam material dates from earlier offerings (2008-2010).",
+   "subtitle": "Probability, conditioning and Bayes' rule, random variables and distributions, Bernoulli, Poisson and Markov processes, limit theorems and statistical inference.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "probability-models-and-axioms",
+     "title": "Probability Models: Sample Spaces, Events and the Axioms",
+     "summary": "How a random experiment is modelled by a sample space, events and a probability law obeying three axioms, from discrete models to uniform laws on intervals and regions."
+    },
+    {
+     "n": 2,
+     "slug": "conditional-probability-bayes-independence",
+     "title": "Conditional Probability, Total Probability, Bayes' Rule and Independence",
+     "summary": "Updating probabilities on partial information: the multiplication rule, the total probability theorem, Bayes' rule, and independence of events and conditional independence."
+    },
+    {
+     "n": 3,
+     "slug": "counting-and-discrete-uniform-law",
+     "title": "Counting and the Discrete Uniform Law",
+     "summary": "Counting principle, permutations, combinations and partitions, and how they compute probabilities when all outcomes are equally likely."
+    },
+    {
+     "n": 4,
+     "slug": "discrete-random-variables",
+     "title": "Discrete Random Variables: PMFs, Expectation, Variance and Joint Distributions",
+     "summary": "Random variables as functions on the sample space, PMFs, the common discrete families, expectation and variance, conditioning on events and joint PMFs with independence."
+    },
+    {
+     "n": 5,
+     "slug": "continuous-random-variables",
+     "title": "Continuous Random Variables: PDFs, CDFs and Standard Continuous Laws",
+     "summary": "Probability density functions, cumulative distribution functions, uniform, exponential and normal random variables, expectation and variance in the continuous case, and mixed distributions."
+    },
+    {
+     "n": 6,
+     "slug": "joint-pdfs-bayes-derived-distributions",
+     "title": "Joint and Conditional PDFs, Continuous Bayes' Rule and Derived Distributions",
+     "summary": "Joint, marginal and conditional densities, the Bayes variations that mix discrete and continuous variables, and finding the distribution of a function or sum of random variables."
+    },
+    {
+     "n": 7,
+     "slug": "covariance-conditional-expectation-sums",
+     "title": "Covariance, Conditional Expectation and Variance, and Random Sums",
+     "summary": "Covariance and correlation, the law of iterated expectations and total variance, and sums of a random number of random variables."
+    },
+    {
+     "n": 8,
+     "slug": "bernoulli-and-poisson-processes",
+     "title": "Stochastic Processes I: The Bernoulli and Poisson Processes",
+     "summary": "Arrival processes in discrete and continuous time: the Bernoulli process, the Poisson process, interarrival times, merging, splitting and random incidence."
+    },
+    {
+     "n": 9,
+     "slug": "markov-chains",
+     "title": "Stochastic Processes II: Markov Chains",
+     "summary": "Discrete-time finite Markov chains: transition probabilities, n-step behaviour, recurrent and transient classes, periodicity, steady-state probabilities, absorption and first-passage times."
+    },
+    {
+     "n": 10,
+     "slug": "limit-theorems",
+     "title": "Limit Theorems: Markov and Chebyshev Inequalities, the Laws of Large Numbers and the CLT",
+     "summary": "Probability bounds, convergence in probability, the weak law of large numbers and the central limit theorem with its use for approximation."
+    },
+    {
+     "n": 11,
+     "slug": "bayesian-inference",
+     "title": "Bayesian Inference: MAP, LMS and Linear LMS Estimation",
+     "summary": "Inference with a prior: posterior distributions, MAP and least-mean-squares estimators, linear LMS, and Bayesian binary hypothesis testing."
+    },
+    {
+     "n": 12,
+     "slug": "classical-statistics-and-hypothesis-testing",
+     "title": "Classical Statistics: Estimation, Confidence Intervals and Hypothesis Testing",
+     "summary": "Inference without a prior: maximum likelihood, the sample mean and confidence intervals, regression, and likelihood-ratio tests for binary hypotheses with their error probabilities."
+    }
+   ],
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare 6.041SC Probabilistic Systems Analysis and Applied Probability, Fall 2013 (Prof. John Tsitsiklis)",
+     "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+     "note": "lecture slides and video transcripts, recitations, tutorials, problem sets and solutions, past quizzes and finals with solutions. Licensed CC BY-NC-SA 4.0; includes Fall 2011 lecture captions and 2008-2010 exam material."
+    }
+   ],
+   "updatedAt": "2026-12-24"
+  },
+  {
+   "id": "UC03",
+   "type": "university_course",
+   "volumeId": "I",
+   "courseCode": "MIT 18.650",
+   "institution": "MIT OpenCourseWare",
+   "title": "From Data to Statistical Inference",
+   "slug": "from-data-to-statistical-inference",
+   "status": "available",
+   "description": "A textbook following MIT OpenCourseWare 18.650 Statistics for Applications (Fall 2016, Prof. Philippe Rigollet): limit theorems, parametric estimation, maximum likelihood and the method of moments, confidence intervals, hypothesis testing and goodness of fit, linear and nonparametric regression, Bayesian statistics, PCA and generalized linear models. It is built from the course lecture notes, the 11 problem sets (no official solutions exist) and 22 lecture video transcripts; no exams were available, and the transcripts for the regression-extensions sessions (Lasso, nonparametric regression) were not found in the corpus, so that chapter rests on notes and problem sets alone.",
+   "subtitle": "Estimation, maximum likelihood, confidence intervals, hypothesis testing, regression and generalized linear models - from data to theory.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "statistics-as-modeling",
+     "title": "Statistics as Modeling: From Real-World Data to a Statistical Model",
+     "summary": "What statistics is for, how randomness models missing information, and how a poll or a measurement becomes an i.i.d. Bernoulli, Gaussian or exponential model with an estimator and its accuracy question."
+    },
+    {
+     "n": 2,
+     "slug": "limit-theorems-for-inference",
+     "title": "Convergence of Random Variables and the Limit Theorems Behind Inference",
+     "summary": "Almost-sure, in-probability, L^p and in-distribution convergence, the law of large numbers, the central limit theorem, Hoeffding's inequality, the continuous mapping theorem, Slutsky's theorem and the delta method."
+    },
+    {
+     "n": 3,
+     "slug": "models-and-estimators",
+     "title": "Statistical Models, Identifiability and the Quality of an Estimator",
+     "summary": "Parametric statistical models, identifiability, estimators and statistics, consistency, bias, variance and quadratic risk, worked on Bernoulli, Poisson, exponential, uniform and Gaussian samples."
+    },
+    {
+     "n": 4,
+     "slug": "confidence-intervals",
+     "title": "Confidence Intervals",
+     "summary": "Confidence intervals of exact and asymptotic level from the CLT, the three Bernoulli constructions (conservative bound, solving the quadratic inequality, plug-in with Slutsky), and extensions to Poisson and uniform models."
+    },
+    {
+     "n": 5,
+     "slug": "distances-and-maximum-likelihood",
+     "title": "Distances Between Distributions and the Maximum Likelihood Principle",
+     "summary": "Total variation and Kullback-Leibler divergence as ways to compare a model to the truth, the likelihood, the maximum likelihood estimator, its computation by calculus for standard models, and its consistency."
+    },
+    {
+     "n": 6,
+     "slug": "fisher-information-and-asymptotic-mle",
+     "title": "Fisher Information and the Asymptotic Normality of the MLE",
+     "summary": "Fisher information in one and several parameters, the asymptotic normality theorem for the MLE with its regularity conditions, and the use of the delta method to transfer it to functions of parameters."
+    },
+    {
+     "n": 7,
+     "slug": "method-of-moments",
+     "title": "The Method of Moments",
+     "summary": "Estimating parameters by matching population and empirical moments, the existence of moment estimators, their consistency and asymptotic normality via the multivariate delta method, and comparison with the MLE."
+    },
+    {
+     "n": 8,
+     "slug": "hypothesis-testing-framework",
+     "title": "The Framework of Statistical Hypothesis Testing",
+     "summary": "Null and alternative hypotheses, test statistics, rejection regions, type I and type II errors, level and power, asymptotic tests from the CLT, p-values, and the Neyman-Pearson paradigm."
+    },
+    {
+     "n": 9,
+     "slug": "classical-parametric-tests",
+     "title": "Parametric Tests: Student, Wald, Likelihood Ratio and Two-Sample Comparisons",
+     "summary": "Cochran's theorem and the chi-square, Student and Fisher-type distributions, Student's test, two-sample tests, Wald's test, the likelihood ratio test and Wilks-type chi-square limits, and tests on implicit hypotheses via the delta method."
+    },
+    {
+     "n": 10,
+     "slug": "goodness-of-fit",
+     "title": "Testing Goodness of Fit",
+     "summary": "Chi-square tests for discrete distributions, the empirical cdf, Kolmogorov-Smirnov and Kolmogorov-Lilliefors tests with Donsker's theorem, quantile-quantile plots, two-sample and independence tests."
+    },
+    {
+     "n": 11,
+     "slug": "linear-regression",
+     "title": "Linear Regression: Least Squares and Gaussian Inference",
+     "summary": "The theoretical linear regression, least squares in matrix form with its geometric projection interpretation, maximum likelihood under Gaussian noise, the distribution of the estimator, and tests and confidence regions for coefficients."
+    },
+    {
+     "n": 12,
+     "slug": "regression-extensions",
+     "title": "Beyond Full-Rank Least Squares: Rank Deficiency, Variable Selection and Nonparametric Regression",
+     "summary": "Non-full-rank designs and prediction, dimension reduction by subset selection and the Lasso, and nonparametric regression and density estimation by local averages, bandwidth choice and bias-variance tradeoff."
+    },
+    {
+     "n": 13,
+     "slug": "bayesian-statistics",
+     "title": "Bayesian Statistics",
+     "summary": "The Bayesian paradigm with priors and posteriors, Bayes' formula, conjugate and improper priors, Jeffreys prior, Bayes estimators, credible regions, and the link between Bayesian linear regression and ridge."
+    },
+    {
+     "n": 14,
+     "slug": "principal-component-analysis",
+     "title": "Principal Component Analysis",
+     "summary": "Covariance and sample covariance matrices, their positive semi-definiteness, the spectral decomposition, directions of maximal variance, principal components and the choice of the number of components."
+    },
+    {
+     "n": 15,
+     "slug": "exponential-families-and-glm",
+     "title": "Exponential Families and the Generalized Linear Model",
+     "summary": "How a linear model is generalized by letting the response follow an exponential family and by passing the mean through a link function, with the Bernoulli, Poisson and Gamma examples, canonical links and the latent-variable view of logistic and probit regression."
+    },
+    {
+     "n": 16,
+     "slug": "fitting-glms",
+     "title": "Fitting GLMs: Maximum Likelihood, Newton-Raphson and Iteratively Reweighted Least Squares",
+     "summary": "Maximum likelihood in a GLM, Newton-Raphson and Fisher scoring, and the iteratively reweighted least squares algorithm that solves a weighted least squares problem at each step."
+    }
+   ],
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare 18.650 Statistics for Applications, Fall 2016 (Prof. Philippe Rigollet)",
+     "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+     "note": "lecture notes, lecture video transcripts and problem sets. Licensed CC BY-NC-SA."
+    }
+   ],
+   "updatedAt": "2026-12-24"
+  },
+  {
+   "id": "UC04",
+   "type": "university_course",
+   "volumeId": "II",
+   "courseCode": "MIT 18.02SC",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics of Change in Multiple Dimensions",
+   "slug": "mathematics-of-change-in-multiple-dimensions",
+   "status": "available",
+   "description": "A first course in multivariable calculus following MIT OpenCourseWare 18.02SC Multivariable Calculus (Fall 2010, Prof. Denis Auroux, with Arthur Mattuck's notes and recitation videos): vectors and matrices, partial derivatives, gradients and Lagrange multipliers, double and triple integrals, vector fields, line and surface integrals, and the theorems of Green, Stokes and Gauss. It is built from the text extracted from the course's lecture and recitation transcripts, notes, problem sets with solutions, and four exams plus the final; figures, board images and interactive Mathlets are not in the source text, so those parts must be redrawn or rebuilt rather than quoted. The 2010 lecture clips are excerpts, so the full-length Fall 2007 lecture transcripts (lectures 1-35) supply the connected lecture narrative.",
+   "subtitle": "Vectors, partial derivatives, gradients, constrained optimization, multiple integrals and the vector integral theorems of Green, Stokes and Gauss.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "vectors-and-the-dot-product",
+     "title": "Vectors, Lengths and the Dot Product",
+     "summary": "Vectors as arrows and component lists, and how the dot product measures length, angle and the part of one vector lying along another."
+    },
+    {
+     "n": 2,
+     "slug": "determinants-cross-products-and-planes",
+     "title": "Determinants, Cross Products and Equations of Planes",
+     "summary": "Areas and volumes from 2x2 and 3x3 determinants, the cross product as a vector area, and the equation of a plane from a normal vector."
+    },
+    {
+     "n": 3,
+     "slug": "matrices-and-linear-systems",
+     "title": "Matrices, Inverses and Linear Systems in Space",
+     "summary": "Matrix algebra and inverses, and how square linear systems, planes and the determinant fit together geometrically."
+    },
+    {
+     "n": 4,
+     "slug": "parametric-curves-and-motion",
+     "title": "Parametric Lines and Curves, Velocity and Kepler's Second Law",
+     "summary": "Parametrizing lines and curves, differentiating vector-valued functions, and using velocity, speed and arc length to describe motion."
+    },
+    {
+     "n": 5,
+     "slug": "functions-of-several-variables-and-partial-derivatives",
+     "title": "Functions of Two Variables, Level Curves and Partial Derivatives",
+     "summary": "Graphs and contour plots of functions of two variables, partial derivatives, and the tangent plane approximation."
+    },
+    {
+     "n": 6,
+     "slug": "critical-points-and-optimization",
+     "title": "Critical Points, the Second Derivative Test and Least Squares",
+     "summary": "Finding and classifying maxima, minima and saddles, handling boundaries, and fitting data by least squares."
+    },
+    {
+     "n": 7,
+     "slug": "differentials-and-the-chain-rule",
+     "title": "Total Differentials and the Chain Rule",
+     "summary": "How small changes in several variables combine, and the chain rule for functions of several variables built from the tangent approximation."
+    },
+    {
+     "n": 8,
+     "slug": "gradients-and-directional-derivatives",
+     "title": "The Gradient and Directional Derivatives",
+     "summary": "The gradient as the vector that is perpendicular to level sets, gives tangent planes, and points in the direction of steepest ascent."
+    },
+    {
+     "n": 9,
+     "slug": "lagrange-multipliers-and-constrained-differentials",
+     "title": "Lagrange Multipliers and Non-Independent Variables",
+     "summary": "Constrained optimization by Lagrange multipliers with a proof, and partial derivatives when variables are tied together by a constraint."
+    },
+    {
+     "n": 10,
+     "slug": "double-integrals",
+     "title": "Double Integrals: Iterated Integrals, Polar Coordinates and Applications",
+     "summary": "Defining the double integral, choosing limits and order, switching to polar coordinates, and computing mass, average value and moment of inertia."
+    },
+    {
+     "n": 11,
+     "slug": "change-of-variables-and-the-jacobian",
+     "title": "Change of Variables and the Jacobian",
+     "summary": "Substitution in multiple integrals through the Jacobian determinant, with a derivation of the area-scaling formula."
+    },
+    {
+     "n": 12,
+     "slug": "vector-fields-and-line-integrals",
+     "title": "Vector Fields, Work and Line Integrals",
+     "summary": "Vector fields in the plane and the line integral of a field along a curve as work, computed by parametrization or geometry."
+    },
+    {
+     "n": 13,
+     "slug": "conservative-fields-and-potentials",
+     "title": "Conservative Fields, Potential Functions and the Fundamental Theorem for Line Integrals",
+     "summary": "When a line integral depends only on endpoints, how to find a potential, and how the two-dimensional curl tests for it."
+    },
+    {
+     "n": 14,
+     "slug": "greens-theorem",
+     "title": "Green's Theorem",
+     "summary": "The relation between a line integral around a closed curve and a double integral of the curl over the enclosed region, with a proof sketch and applications to area."
+    },
+    {
+     "n": 15,
+     "slug": "flux-in-the-plane-and-simply-connected-regions",
+     "title": "Flux in the Plane, Normal Form of Green's Theorem and Simply Connected Regions",
+     "summary": "Two-dimensional flux and divergence, Green's theorem in normal form, regions with holes, and exactly when zero curl implies a conservative field."
+    },
+    {
+     "n": 16,
+     "slug": "triple-integrals",
+     "title": "Triple Integrals in Rectangular, Cylindrical and Spherical Coordinates",
+     "summary": "Setting up and evaluating triple integrals, with cylindrical and spherical coordinates, and applying them to mass, averages, inertia and gravitation."
+    },
+    {
+     "n": 17,
+     "slug": "flux-and-surface-integrals",
+     "title": "Vector Fields in Space, Flux and Surface Integrals",
+     "summary": "Vector fields in space and the flux through a surface, computed through the oriented area element n dS."
+    },
+    {
+     "n": 18,
+     "slug": "the-divergence-theorem",
+     "title": "The Divergence Theorem",
+     "summary": "Flux out of a closed surface equals the triple integral of the divergence, with its proof, physical meaning and the diffusion equation."
+    },
+    {
+     "n": 19,
+     "slug": "curl-and-stokes-theorem",
+     "title": "Line Integrals in Space, Curl and Stokes' Theorem",
+     "summary": "Work and potentials in space, the curl of a vector field, Stokes' theorem with a proof, and the topology of regions where curl zero is enough."
+    },
+    {
+     "n": 20,
+     "slug": "physical-applications-and-synthesis",
+     "title": "Physics, the Four Integral Theorems Together and Course Review",
+     "summary": "Curl and gravity, Maxwell's equations, a summary of multiple integration, and review of the whole course."
+    }
+   ],
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare 18.02SC Multivariable Calculus, Fall 2010 (Prof. Denis Auroux; Arthur Mattuck notes)",
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+     "note": "Session pages, notes, recitation and lecture-video transcripts, problem sets and solutions, exams and solutions. The extracted pages carry a Creative Commons license notice; OCW material is normally CC BY-NC-SA, confirm on the course page before publishing."
+    }
+   ],
+   "updatedAt": "2026-12-24"
+  },
+  {
+   "id": "UC05",
+   "type": "university_course",
+   "volumeId": "II",
+   "courseCode": "MIT 18.03SC",
+   "institution": "MIT OpenCourseWare",
+   "title": "Understanding Dynamic Systems Through Differential Equations",
+   "slug": "understanding-dynamic-systems-through-differential-equations",
+   "status": "available",
+   "description": "A textbook organised around MIT OpenCourseWare 18.03SC Differential Equations (Fall 2011; Mattuck, Miller, Orloff, Lewis): first-order equations, second-order constant-coefficient equations and resonance, Fourier series and the Laplace transform, and first-order linear and nonlinear systems with stability, worked examples and exercises with solutions. The source set is partial: it contains the session notes, recitation and Mathlet transcripts, problem sets, practice problems and exams as extracted text, plus lecture transcripts of an earlier 18.03 series (2006-labelled) that are missing several lectures; interactive applets, videos and figures are not included.",
+   "subtitle": "First- and second-order ODEs, Fourier series, Laplace transforms, resonance, linear and nonlinear systems, and stability, from models to phase portraits.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "differential-equations-models-separable",
+     "title": "Differential Equations, Mathematical Models and Separable Equations",
+     "summary": "What a differential equation and its solution are, why y' = ky is the model to know, and the first solution method, separation of variables, applied to simple first-order models."
+    },
+    {
+     "n": 2,
+     "slug": "geometric-numerical-methods",
+     "title": "Direction Fields, Existence and Uniqueness, and Euler's Method",
+     "summary": "Seeing solutions without formulas through direction fields and isoclines, what existence and uniqueness guarantee, and approximating solutions numerically with Euler's method and its refinements."
+    },
+    {
+     "n": 3,
+     "slug": "linear-first-order-integrating-factors",
+     "title": "Linear First-Order Equations: Integrating Factors and Superposition",
+     "summary": "Systems, signals and superposition for linear first-order ODEs, solved by integrating factors, with transient and steady-state parts and physical models."
+    },
+    {
+     "n": 4,
+     "slug": "complex-numbers-exponentials-sinusoids",
+     "title": "Complex Numbers, Exponentials and Sinusoids",
+     "summary": "Complex arithmetic, Euler's formula and polar form, complex exponentials, and the amplitude-phase form of sinusoids, the toolkit for all later sinusoidal-input problems."
+    },
+    {
+     "n": 5,
+     "slug": "first-order-constant-coefficient-sinusoidal-input",
+     "title": "First-Order Constant-Coefficient Equations: Exponential and Sinusoidal Input, Gain and Phase Lag",
+     "summary": "Solving x' + kx = q for exponential, sinusoidal and discontinuous inputs, with complex replacement, complex gain, phase lag and Bode-style frequency response."
+    },
+    {
+     "n": 6,
+     "slug": "autonomous-equations-phase-lines-nonlinear",
+     "title": "Autonomous Equations, Phase Lines and Linear versus Nonlinear",
+     "summary": "Qualitative analysis of x' = f(x) by critical points and phase lines, the logistic model, stability, and why linear and nonlinear equations behave differently."
+    },
+    {
+     "n": 7,
+     "slug": "second-order-linear-oscillators-damping",
+     "title": "Second-Order Linear Equations: Oscillators, Characteristic Roots and Damping",
+     "summary": "Spring-mass-dashpot models, the characteristic polynomial and modes, real, complex and repeated roots, and under-, over- and critical damping."
+    },
+    {
+     "n": 8,
+     "slug": "forced-second-order-erf-stability",
+     "title": "Forced Second-Order Systems: Exponential Response Formula, Sinusoidal Input and Stability",
+     "summary": "Superposition for forced equations, the exponential response formula x_p = A e^(rt)/p(r), complex gain for sinusoidal input, p(D) notation, and stability of second-order systems."
+    },
+    {
+     "n": 9,
+     "slug": "operators-time-invariance-undetermined-coefficients",
+     "title": "Linear Operators, Time Invariance and Undetermined Coefficients",
+     "summary": "Polynomial input and the method of undetermined coefficients, the algebra of constant-coefficient operators, linear time-invariance, and the proof of the generalized exponential response formula."
+    },
+    {
+     "n": 10,
+     "slug": "resonance-frequency-response-rlc",
+     "title": "Resonance, Frequency Response and RLC Circuits",
+     "summary": "Pure resonance and the resonant exponential response formula, frequency response and practical resonance, mechanical driving through spring or dashpot, and RLC circuits with impedance."
+    },
+    {
+     "n": 11,
+     "slug": "fourier-series-periodic-input",
+     "title": "Fourier Series and ODEs with Periodic Input",
+     "summary": "Periodic functions and Fourier series (coefficients, orthogonality, symmetries, operations, convergence, Gibbs) and solving driven linear ODEs term by term, including periodic resonance."
+    },
+    {
+     "n": 12,
+     "slug": "step-delta-impulse-response-convolution",
+     "title": "Step and Delta Functions, Unit Responses and Convolution",
+     "summary": "Step and box functions, the delta function and generalized derivatives, unit step and unit impulse responses with rest initial conditions, and convolution with Green's formula."
+    },
+    {
+     "n": 13,
+     "slug": "laplace-transform-basics-inverse",
+     "title": "The Laplace Transform: Definition, Table and Inverse Transforms",
+     "summary": "The Laplace transform with its domain of convergence, the transform table, the transform of the delta function, and inverse transforms by table lookup, partial fractions and cover-up."
+    },
+    {
+     "n": 14,
+     "slug": "laplace-ivps-transfer-function",
+     "title": "Solving Initial Value Problems with Laplace Transforms; Transfer Function and Weight Function",
+     "summary": "Derivative, shift and convolution rules, solving IVPs with Laplace transforms, and the transfer function W(s) = 1/p(s) with block diagrams and modified inputs."
+    },
+    {
+     "n": 15,
+     "slug": "poles-pole-diagrams-stability",
+     "title": "Poles, Pole Diagrams, Amplitude Response and Stability",
+     "summary": "Poles of rational transfer functions, pole diagrams, stability read from the pole diagram, and amplitude response from the poles."
+    },
+    {
+     "n": 16,
+     "slug": "first-order-linear-systems-eigenvalues",
+     "title": "First-Order Linear Systems and the Eigenvalue Method",
+     "summary": "From elimination and companion matrices to the matrix eigenvalue method for 2x2 systems, covering distinct real, complex and repeated eigenvalues."
+    },
+    {
+     "n": 17,
+     "slug": "phase-plane-linear-systems",
+     "title": "The Phase Plane and Qualitative Behaviour of Linear Systems",
+     "summary": "Trajectories in the phase plane, sketching phase portraits of 2x2 linear systems, and the trace-determinant classification of stability."
+    },
+    {
+     "n": 18,
+     "slug": "general-linear-systems-fundamental-matrices",
+     "title": "General Theory of Linear Systems: Fundamental Matrices, Matrix Exponential and Variation of Parameters",
+     "summary": "Existence and uniqueness for linear systems, independent solutions and the Wronskian, fundamental matrices, the matrix exponential, and variation of parameters for inhomogeneous systems."
+    },
+    {
+     "n": 19,
+     "slug": "nonlinear-systems-linearization",
+     "title": "Nonlinear Autonomous Systems: Critical Points, Linearization and Structural Stability",
+     "summary": "Autonomous nonlinear 2x2 systems, critical points, linearization via the Jacobian, sketching nonlinear phase portraits, and structural stability and borderline cases."
+    },
+    {
+     "n": 20,
+     "slug": "limit-cycles-chaos",
+     "title": "Limit Cycles, the Van der Pol Equation and Chaos",
+     "summary": "Closed trajectories and limit cycles, Bendixson non-existence and Poincare-Bendixson existence criteria, the Van der Pol equation, chaos, and cumulative final-exam review."
+    }
+   ],
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare 18.03SC Differential Equations, Fall 2011",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+     "note": "session notes, problem-solving and Mathlet video transcripts, practice problems, problem sets, exams and solutions. Licensed CC BY-NC-SA (see OCW Terms of Use)."
+    },
+    {
+     "label": "Lecture transcripts of an earlier 18.03 series (files labelled 18-03_Lxx / 2006)",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+     "note": "included in the corpus extracted for this course; exact OCW origin page not verified, assumed under the same CC BY-NC-SA OCW terms. Lectures L4, L18, L22, L23 and those after L33 are absent."
+    }
+   ],
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "UC06",
+   "type": "university_course",
+   "volumeId": "II",
+   "courseCode": "MIT 18.100A",
+   "institution": "MIT OpenCourseWare",
+   "title": "Why Mathematics Works: Real Analysis from First Principles",
+   "slug": "why-mathematics-works-real-analysis-from-first-principles",
+   "status": "available",
+   "description": "A first course in real analysis following MIT 18.100A Real Analysis (Fall 2020, Dr. Casey Rodriguez) from sets and induction through the axiomatic characterisation of the real numbers, sequences and series, continuity, differentiation, the Riemann integral and uniform convergence, ending with the Weierstrass approximation theorem. It draws on the course's lecture notes, lecture transcripts, assignments, midterm, final assignment and recitations, with J. Lebl's Basic Analysis as the course's reference text. The sources contain the assignments and exams but no official solution set (only a few worked problems in the recitations), so full solutions in this book are original.",
+   "subtitle": "Sets, the real numbers, limits, continuity, derivatives, integrals and uniform convergence - built from the axioms with complete proofs.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "sets-induction-cardinality",
+     "title": "Sets, Induction and the Idea of Size",
+     "summary": "Sets, functions and proof by induction, then Cantor's definition of size through bijections and the Cantor-Schroeder-Bernstein theorem."
+    },
+    {
+     "n": 2,
+     "slug": "least-upper-bound-and-real-numbers",
+     "title": "Cantor's Theorem, the Least Upper Bound Property and the Real Numbers",
+     "summary": "Why the rationals have gaps, how suprema repair them, and the field and order axioms that characterise the real numbers."
+    },
+    {
+     "n": 3,
+     "slug": "archimedean-density-uncountability",
+     "title": "The Archimedean Property, Density, Absolute Value and the Uncountability of R",
+     "summary": "Consequences of completeness: the rationals and irrationals are dense, absolute value controls distance, open sets appear, and R is strictly larger than N."
+    },
+    {
+     "n": 4,
+     "slug": "sequences-and-limits",
+     "title": "Sequences, Limits and the Epsilon-N Definition of Convergence",
+     "summary": "The definition of convergence, how to prove and disprove it, the squeeze theorem, limit laws, and the sequential description of closed sets and cluster points."
+    },
+    {
+     "n": 5,
+     "slug": "limsup-liminf-completeness-series",
+     "title": "Limsup, Liminf, Bolzano-Weierstrass, Cauchy Sequences and Series",
+     "summary": "Extremal limit points of a sequence, subsequences that converge, completeness via Cauchy sequences, and the first facts about infinite series."
+    },
+    {
+     "n": 6,
+     "slug": "series-tests-and-midterm",
+     "title": "Absolute Convergence, Comparison, Ratio, Root and Alternating Series Tests",
+     "summary": "Tools for deciding whether a series converges, applied to power-type series, with the midterm that closes the first half of the course."
+    },
+    {
+     "n": 7,
+     "slug": "limits-of-functions-and-continuity",
+     "title": "Limits of Functions and Continuity",
+     "summary": "The epsilon-delta limit of a function at a cluster point, its sequential characterisation, continuity, and the continuity of sine and cosine versus the Dirichlet function."
+    },
+    {
+     "n": 8,
+     "slug": "extreme-value-ivt-uniform-continuity",
+     "title": "The Min/Max Theorem, the Intermediate Value Theorem and Uniform Continuity",
+     "summary": "Global consequences of continuity on a closed interval: attained extrema, no skipped values, and a single delta that works everywhere."
+    },
+    {
+     "n": 9,
+     "slug": "differentiation-mvt-taylor",
+     "title": "Differentiation, the Mean Value Theorem and Taylor's Theorem",
+     "summary": "The derivative as a limit, why continuous does not imply differentiable, Rolle and the Mean Value Theorem, and Taylor's theorem with remainder."
+    },
+    {
+     "n": 10,
+     "slug": "riemann-integral-and-ftc",
+     "title": "The Riemann Integral and the Fundamental Theorem of Calculus",
+     "summary": "Tagged partitions and Riemann sums, existence of the integral for continuous functions, its properties, and the Fundamental Theorem, integration by parts and change of variables."
+    },
+    {
+     "n": 11,
+     "slug": "pointwise-and-uniform-convergence",
+     "title": "Sequences of Functions: Pointwise and Uniform Convergence",
+     "summary": "Power series as motivation, the difference between pointwise and uniform convergence, how to prove and disprove each, and the Weierstrass M-test."
+    },
+    {
+     "n": 12,
+     "slug": "interchanging-limits-power-series-approximation",
+     "title": "Interchanging Limits, Power Series and the Weierstrass Approximation Theorem",
+     "summary": "When a limit may be moved past continuity, integration and differentiation, what that proves about power series, and why every continuous function on an interval is a uniform limit of polynomials."
+    },
+    {
+     "n": 13,
+     "slug": "proof-review-and-final-assignment",
+     "title": "Capstone: Negations, Compactness and the Final Assignment",
+     "summary": "A cumulative review of how to read, negate and prove analysis definitions, working through the final assignment and final-exam review."
+    }
+   ],
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare 18.100A Real Analysis, Fall 2020 (Dr. Casey Rodriguez)",
+     "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/",
+     "note": "lecture notes, lecture video transcripts, assignments, midterm, final assignment and recitations. Licensed CC BY-NC-SA 4.0 (MIT OpenCourseWare terms)."
+    },
+    {
+     "label": "Basic Analysis: Introduction to Real Analysis, Volume I (Jiri Lebl), course reference text",
+     "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/",
+     "note": "distributed with the OCW course as mit18_100af20_basic_analysis.pdf; dual licensed CC BY-NC-SA 4.0 and CC BY-SA 4.0 per the book's own copyright page."
+    }
+   ],
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "UC07",
+   "type": "university_course",
+   "volumeId": "III",
+   "courseCode": "MIT 15.053",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics of Optimal Decisions",
+   "slug": "the-mathematics-of-optimal-decisions",
+   "status": "available",
+   "description": "A textbook built from MIT OpenCourseWare 15.053 Optimization Methods in Management Science (Spring 2013, James Orlin and Ebrahim Nasrabadi). It covers LP formulation, geometry, the simplex method and sensitivity analysis, zero-sum games, integer programming, network optimization, decision trees and behavioral economics. The sources are lecture slides, tutorials, recitations, problem sets with solutions and study guides; the two midterm exams, Quizzes 1, 4, 5, 7 and the Excel workbooks are not in the corpus, and there is no formal LP duality lecture, so shadow prices are developed through simplex multipliers.",
+   "subtitle": "Linear programming, integer programming, network optimization and decisions under uncertainty - from model to algorithm.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "formulating-linear-programs",
+     "title": "Modeling with Linear Programs",
+     "summary": "How to turn a management decision into decision variables, a linear objective and linear constraints, in algebraic and spreadsheet form."
+    },
+    {
+     "n": 2,
+     "slug": "geometry-of-linear-programs",
+     "title": "The Geometry of Linear Programs and Standard Form",
+     "summary": "Feasible regions, convexity and extreme points in two dimensions, and the conversion of any LP into standard equality form."
+    },
+    {
+     "n": 3,
+     "slug": "simplex-method",
+     "title": "The Simplex Method: Tableaus, Degeneracy and Phase I",
+     "summary": "The tableau simplex algorithm, its pivoting rules, degeneracy and cycling, alternative optima, and Phase I for finding a starting basic feasible solution."
+    },
+    {
+     "n": 4,
+     "slug": "sensitivity-analysis-and-shadow-prices",
+     "title": "Sensitivity Analysis, Shadow Prices and Reduced Costs",
+     "summary": "Reading and deriving what an optimal LP solution says about changes in right-hand sides, objective coefficients and new activities."
+    },
+    {
+     "n": 5,
+     "slug": "zero-sum-games",
+     "title": "Two-Person Zero-Sum Games",
+     "summary": "Pure and mixed strategies, saddle points and the minimax theorem, with optimal mixed strategies computed by linear programming."
+    },
+    {
+     "n": 6,
+     "slug": "integer-programming-formulations",
+     "title": "Integer Programming Formulations",
+     "summary": "Why integrality changes the problem, and the modeling toolkit of binary variables, logical conditions, big-M and fixed-charge constraints."
+    },
+    {
+     "n": 7,
+     "slug": "branch-and-bound-and-cutting-planes",
+     "title": "Solving Integer Programs: Branch and Bound and Cutting Planes",
+     "summary": "Bounding by LP relaxation, tree search, valid inequalities, Gomory cuts and knapsack cover cuts."
+    },
+    {
+     "n": 8,
+     "slug": "shortest-paths",
+     "title": "Network Optimization I: Shortest Paths",
+     "summary": "Network terminology and representations, and Dijkstra's algorithm for shortest paths from one origin to all nodes."
+    },
+    {
+     "n": 9,
+     "slug": "network-flows",
+     "title": "Network Optimization II: Minimum Cost Flows, Transportation and Assignment",
+     "summary": "The minimum cost flow LP, the integrality theorem, and the transportation, assignment and maximum flow problems it contains."
+    },
+    {
+     "n": 10,
+     "slug": "traveling-salesman-and-heuristics",
+     "title": "Network Optimization III: The Traveling Salesman Problem and Heuristics",
+     "summary": "The TSP and facility location as hard problems, attacked with construction and improvement heuristics."
+    },
+    {
+     "n": 11,
+     "slug": "decision-trees-and-value-of-information",
+     "title": "Decisions under Uncertainty: Decision Trees and the Value of Information",
+     "summary": "Decision trees solved by expected value, sensitivity of the best choice to probabilities, and the value of perfect and imperfect information with Bayes' rule."
+    },
+    {
+     "n": 12,
+     "slug": "behavioral-economics",
+     "title": "Behavioral Economics: How People Misjudge Probability and Risk",
+     "summary": "Common errors in probabilistic reasoning and prospect theory, as the human side of decision making under uncertainty."
+    }
+   ],
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare 15.053 Optimization Methods in Management Science, Spring 2013",
+     "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/",
+     "note": "Creative Commons BY-NC-SA 4.0 (MIT OCW terms: https://ocw.mit.edu/terms/); some embedded third-party images (e.g. Excel dialogs) are excluded from the licence."
+    },
+    {
+     "label": "Bradley, Hax and Magnanti, Applied Mathematical Programming (Addison-Wesley, 1977)",
+     "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/syllabus/",
+     "note": "Optional out-of-print reference cited on the syllabus page (URL is the syllabus); not part of the extracted corpus and not used as a source of text."
+    }
+   ],
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "UC08",
+   "type": "university_course",
+   "volumeId": "III",
+   "courseCode": "Stanford EE364B",
+   "institution": "Stanford University",
+   "title": "Advanced Convex Optimization",
+   "slug": "uc08-advanced-convex-optimization",
+   "status": "queued",
+   "description": "Advanced optimization algorithms, decomposition, large-scale optimization, numerical methods.",
+   "sources": [
+    {
+     "label": "Stanford University Stanford EE364B",
+     "url": "https://web.stanford.edu/class/ee364b/"
+    }
+   ]
+  },
+  {
+   "id": "UC09",
+   "type": "university_course",
+   "volumeId": "III",
+   "courseCode": "MIT 15.060",
+   "institution": "MIT OpenCourseWare",
+   "title": "Making Better Decisions Under Uncertainty",
+   "slug": "uc09-making-better-decisions-under-uncertainty",
+   "status": "queued",
+   "description": "Decision trees, probability models, simulation, risk analysis, decision-making.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 15.060",
+     "url": "https://ocw.mit.edu/courses/15-060-data-models-and-decisions-fall-2014/"
+    }
+   ]
+  },
+  {
+   "id": "UC10",
+   "type": "university_course",
+   "volumeId": "III",
+   "courseCode": "MIT 15.871",
+   "institution": "MIT OpenCourseWare",
+   "title": "Thinking in Systems: Feedback, Growth and Collapse",
+   "slug": "uc10-thinking-in-systems-feedback-growth-and-collapse",
+   "status": "queued",
+   "description": "Feedback loops, stocks and flows, nonlinear dynamics, delays, system behavior.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 15.871",
+     "url": "https://ocw.mit.edu/courses/15-871-introduction-to-system-dynamics-fall-2013/"
+    }
+   ]
+  },
+  {
+   "id": "UC11",
+   "type": "university_course",
+   "volumeId": "IV",
+   "courseCode": "MIT 18.642",
+   "institution": "MIT OpenCourseWare",
+   "title": "Financial Engineering from Mathematical First Principles",
+   "slug": "uc11-financial-engineering-from-mathematical-first-principles",
+   "status": "queued",
+   "description": "Mathematical finance, probability models, portfolio mathematics, financial instruments, risk.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 18.642",
+     "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/"
+    }
+   ]
+  },
+  {
+   "id": "UC12",
+   "type": "university_course",
+   "volumeId": "IV",
+   "courseCode": "Yale ECON 251",
+   "institution": "Yale Open Courses",
+   "title": "The Mathematics of Asset Pricing and Financial Equilibrium",
+   "slug": "uc12-the-mathematics-of-asset-pricing-and-financial-equilibrium",
+   "status": "queued",
+   "description": "Financial equilibrium, intertemporal choice, asset pricing, arbitrage, risk allocation.",
+   "sources": [
+    {
+     "label": "Yale Open Courses Yale ECON 251",
+     "url": "https://oyc.yale.edu/economics/econ-251"
+    }
+   ]
+  },
+  {
+   "id": "UC13",
+   "type": "university_course",
+   "volumeId": "V",
+   "courseCode": "MIT 15.402",
+   "institution": "MIT OpenCourseWare",
+   "title": "Corporate Finance and the Architecture of Capital",
+   "slug": "uc13-corporate-finance-and-the-architecture-of-capital",
+   "status": "queued",
+   "description": "Capital structure, corporate valuation, financing decisions, investment decisions.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 15.402",
+     "url": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/"
+    }
+   ]
+  },
+  {
+   "id": "UC14",
+   "type": "university_course",
+   "volumeId": "V",
+   "courseCode": "MIT 15.437",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics of Options, Futures and Financial Derivatives",
+   "slug": "uc14-the-mathematics-of-options-futures-and-financial-derivatives",
+   "status": "source_blocked",
+   "description": "Derivatives pricing, options, futures, hedging, financial risk.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 15.437",
+     "url": "https://ocw.mit.edu/courses/15-437-options-and-futures-markets-spring-2003/"
+    }
+   ]
+  },
+  {
+   "id": "UC15",
+   "type": "university_course",
+   "volumeId": "V",
+   "courseCode": "MIT 15.438",
+   "institution": "MIT OpenCourseWare",
+   "title": "Bonds, Interest Rates and the Mathematics of Fixed Income",
+   "slug": "uc15-bonds-interest-rates-and-the-mathematics-of-fixed-income",
+   "status": "source_blocked",
+   "description": "Bond valuation, yield curves, duration, convexity, interest rate risk.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 15.438",
+     "url": "https://ocw.mit.edu/courses/15-438-fixed-income-securities-spring-2003/"
+    }
+   ]
+  },
+  {
+   "id": "UC16",
+   "type": "university_course",
+   "volumeId": "V",
+   "courseCode": "Yale ECON 252",
+   "institution": "Yale Open Courses",
+   "title": "How Financial Markets Really Work",
+   "slug": "uc16-how-financial-markets-really-work",
+   "status": "source_insufficient",
+   "statusNote": "The official course pages could not be retrieved; no textbook is written without them.",
+   "description": "Financial institutions, insurance, behavioral finance, securities markets, risk management.",
+   "sources": [
+    {
+     "label": "Yale Open Courses Yale ECON 252",
+     "url": "https://oyc.yale.edu/economics/econ-252-11"
+    }
+   ]
+  },
+  {
+   "id": "UC17",
+   "type": "university_course",
+   "volumeId": "VI",
+   "courseCode": "MIT 14.01SC",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Economics of Individual Decisions",
+   "slug": "uc17-the-economics-of-individual-decisions",
+   "status": "queued",
+   "description": "Supply and demand, elasticity, consumer choice, production, market structures, welfare.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 14.01SC",
+     "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/"
+    }
+   ]
+  },
+  {
+   "id": "UC18",
+   "type": "university_course",
+   "volumeId": "VI",
+   "courseCode": "MIT 14.02",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics Behind the Global Economy",
+   "slug": "uc18-the-mathematics-behind-the-global-economy",
+   "status": "queued",
+   "description": "GDP, inflation, unemployment, monetary policy, fiscal policy, economic growth.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 14.02",
+     "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2014/"
+    }
+   ]
+  },
+  {
+   "id": "UC19",
+   "type": "university_course",
+   "volumeId": "VI",
+   "courseCode": "MIT 14.32",
+   "institution": "MIT OpenCourseWare",
+   "title": "Econometrics: Measuring Cause and Effect in the Real World",
+   "slug": "uc19-econometrics-measuring-cause-and-effect-in-the-real-world",
+   "status": "queued",
+   "description": "Regression, statistical identification, endogeneity, instrumental variables, empirical economics.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 14.32",
+     "url": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "UC20",
+   "type": "university_course",
+   "volumeId": "VI",
+   "courseCode": "MIT 14.121",
+   "institution": "MIT OpenCourseWare",
+   "title": "Advanced Microeconomic Theory and Economic Optimization",
+   "slug": "uc20-advanced-microeconomic-theory-and-economic-optimization",
+   "status": "queued",
+   "description": "Preference theory, utility maximization, consumer theory, producer theory, duality.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 14.121",
+     "url": "https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/"
+    }
+   ]
+  },
+  {
+   "id": "UC21",
+   "type": "university_course",
+   "volumeId": "VII",
+   "courseCode": "Yale ECON 159",
+   "institution": "Yale Open Courses",
+   "title": "The Mathematics of Strategy",
+   "slug": "uc21-the-mathematics-of-strategy",
+   "status": "queued",
+   "description": "Strategic games, Nash equilibrium, dominant strategies, repeated games, bargaining.",
+   "sources": [
+    {
+     "label": "Yale Open Courses Yale ECON 159",
+     "url": "https://oyc.yale.edu/economics/econ-159"
+    }
+   ]
+  },
+  {
+   "id": "UC22",
+   "type": "university_course",
+   "volumeId": "VII",
+   "courseCode": "MIT 14.123",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Economics of Strategic Interaction",
+   "slug": "uc22-the-economics-of-strategic-interaction",
+   "status": "queued",
+   "description": "Advanced strategic interaction, game-theoretic models, equilibrium analysis.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 14.123",
+     "url": "https://ocw.mit.edu/courses/14-123-microeconomic-theory-iii-spring-2015/"
+    }
+   ]
+  },
+  {
+   "id": "UC23",
+   "type": "university_course",
+   "volumeId": "VII",
+   "courseCode": "MIT 14.13",
+   "institution": "MIT OpenCourseWare",
+   "title": "Why Humans Make Irrational Economic Decisions",
+   "slug": "uc23-why-humans-make-irrational-economic-decisions",
+   "status": "queued",
+   "description": "Behavioral economics, biases, time preferences, risk perception, bounded rationality.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 14.13",
+     "url": "https://ocw.mit.edu/courses/14-13-psychology-and-economics-spring-2020/"
+    }
+   ]
+  },
+  {
+   "id": "UC24",
+   "type": "university_course",
+   "volumeId": "VIII",
+   "courseCode": "MIT 18.065",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics of Data, Signals and Machine Learning",
+   "slug": "uc24-the-mathematics-of-data-signals-and-machine-learning",
+   "status": "queued",
+   "description": "Matrix decomposition, numerical linear algebra, dimensionality reduction, data approximation.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 18.065",
+     "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/"
+    }
+   ]
+  },
+  {
+   "id": "UC25",
+   "type": "university_course",
+   "volumeId": "VIII",
+   "courseCode": "Stanford CS229",
+   "institution": "Stanford University",
+   "title": "Machine Learning from Mathematical First Principles",
+   "slug": "uc25-machine-learning-from-mathematical-first-principles",
+   "status": "source_blocked",
+   "description": "Supervised learning, unsupervised learning, regression, classification, probabilistic models.",
+   "sources": [
+    {
+     "label": "Stanford University Stanford CS229",
+     "url": "https://see.stanford.edu/Course/CS229"
+    }
+   ]
+  },
+  {
+   "id": "UC26",
+   "type": "university_course",
+   "volumeId": "VIII",
+   "courseCode": "Stanford CS234",
+   "institution": "Stanford University",
+   "title": "The Mathematics of Learning Through Rewards",
+   "slug": "uc26-the-mathematics-of-learning-through-rewards",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "description": "Markov decision processes, value functions, Bellman equations, policy optimization.",
+   "sources": [
+    {
+     "label": "Stanford University Stanford CS234",
+     "url": "https://web.stanford.edu/class/cs234/"
+    }
+   ]
+  },
+  {
+   "id": "UC27",
+   "type": "university_course",
+   "volumeId": "VIII",
+   "courseCode": "MIT 6.006",
+   "institution": "MIT OpenCourseWare",
+   "title": "Algorithms: The Mathematics of Efficient Computation",
+   "slug": "uc27-algorithms-the-mathematics-of-efficient-computation",
+   "status": "queued",
+   "description": "Complexity, data structures, sorting, graphs, dynamic programming, algorithm design.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.006",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    }
+   ]
+  },
+  {
+   "id": "UC28",
+   "type": "university_course",
+   "volumeId": "IX",
+   "courseCode": "MIT 8.02",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Physics of Electricity and Magnetism",
+   "slug": "uc28-the-physics-of-electricity-and-magnetism",
+   "status": "queued",
+   "description": "Electric fields, magnetic fields, capacitance, induction, electromagnetic phenomena.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 8.02",
+     "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "UC29",
+   "type": "university_course",
+   "volumeId": "IX",
+   "courseCode": "MIT 6.002",
+   "institution": "MIT OpenCourseWare",
+   "title": "Electronic Circuits from First Principles",
+   "slug": "uc29-electronic-circuits-from-first-principles",
+   "status": "queued",
+   "description": "Ohm's law, Kirchhoff's laws, circuit analysis, RC/RLC circuits, amplifiers, transistors.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.002",
+     "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "UC30",
+   "type": "university_course",
+   "volumeId": "IX",
+   "courseCode": "MIT 6.012",
+   "institution": "MIT OpenCourseWare",
+   "title": "Inside the Transistor: Microelectronics and Semiconductor Devices",
+   "slug": "uc30-inside-the-transistor-microelectronics-and-semiconductor-devices",
+   "status": "queued",
+   "description": "Semiconductor physics, PN junctions, diodes, MOSFETs, BJTs, transistor models.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.012",
+     "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/"
+    }
+   ]
+  },
+  {
+   "id": "UC31",
+   "type": "university_course",
+   "volumeId": "IX",
+   "courseCode": "MIT 6.101",
+   "institution": "MIT OpenCourseWare",
+   "title": "Practical Analog Electronics Engineering",
+   "slug": "uc31-practical-analog-electronics-engineering",
+   "status": "queued",
+   "description": "Operational amplifiers, analog filters, oscillators, feedback circuits, laboratory measurements.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.101",
+     "url": "https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "UC32",
+   "type": "university_course",
+   "volumeId": "IX",
+   "courseCode": "MIT 6.013",
+   "institution": "MIT OpenCourseWare",
+   "title": "Electromagnetics: From Fields to Real Engineering Systems",
+   "slug": "uc32-electromagnetics-from-fields-to-real-engineering-systems",
+   "status": "queued",
+   "description": "Maxwell's equations, electromagnetic waves, transmission lines, antennas, electromagnetic applications.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.013",
+     "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/"
+    }
+   ]
+  },
+  {
+   "id": "UC33",
+   "type": "university_course",
+   "volumeId": "X",
+   "courseCode": "MIT 6.004",
+   "institution": "MIT OpenCourseWare",
+   "title": "How Computers Think: Digital Computation Structures",
+   "slug": "uc33-how-computers-think-digital-computation-structures",
+   "status": "queued",
+   "description": "Boolean logic, combinational circuits, sequential circuits, processor fundamentals.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.004",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    }
+   ]
+  },
+  {
+   "id": "UC34",
+   "type": "university_course",
+   "volumeId": "X",
+   "courseCode": "MIT 6.111",
+   "institution": "MIT OpenCourseWare",
+   "title": "Designing Digital Hardware Systems",
+   "slug": "uc34-designing-digital-hardware-systems",
+   "status": "queued",
+   "description": "Digital logic design, finite-state machines, FPGA, hardware description languages.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.111",
+     "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-fall-2006/"
+    }
+   ]
+  },
+  {
+   "id": "UC35",
+   "type": "university_course",
+   "volumeId": "X",
+   "courseCode": "MIT 6.823",
+   "institution": "MIT OpenCourseWare",
+   "title": "Inside the CPU: Computer System Architecture",
+   "slug": "uc35-inside-the-cpu-computer-system-architecture",
+   "status": "queued",
+   "description": "Processor architecture, pipelining, memory hierarchy, caching, parallel execution.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.823",
+     "url": "https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "UC36",
+   "type": "university_course",
+   "volumeId": "X",
+   "courseCode": "MIT 6.374",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Engineering of Digital Integrated Circuits",
+   "slug": "uc36-the-engineering-of-digital-integrated-circuits",
+   "status": "queued",
+   "description": "CMOS logic, propagation delay, power consumption, transistor-level design, circuit performance.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.374",
+     "url": "https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/"
+    }
+   ]
+  },
+  {
+   "id": "UC37",
+   "type": "university_course",
+   "volumeId": "X",
+   "courseCode": "Nand2Tetris",
+   "institution": "Nand2Tetris (nand2tetris.org)",
+   "title": "Building a Computer from Nothing: Hardware",
+   "slug": "uc37-building-a-computer-from-nothing-hardware",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "description": "NAND gates, logic circuits, arithmetic logic units, registers, memory, machine language, CPU construction.",
+   "sources": [
+    {
+     "label": "Nand2Tetris (nand2tetris.org) Nand2Tetris",
+     "url": "https://www.nand2tetris.org/"
+    }
+   ]
+  },
+  {
+   "id": "UC38",
+   "type": "university_course",
+   "volumeId": "X",
+   "courseCode": "Nand2Tetris",
+   "institution": "Nand2Tetris (nand2tetris.org)",
+   "title": "Building a Computer from Nothing: Software",
+   "slug": "uc38-building-a-computer-from-nothing-software",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "description": "Virtual machines, compilers, high-level languages, operating systems, hardware–software abstraction.",
+   "sources": [
+    {
+     "label": "Nand2Tetris (nand2tetris.org) Nand2Tetris",
+     "url": "https://www.nand2tetris.org/"
+    }
+   ]
+  },
+  {
+   "id": "UC39",
+   "type": "university_course",
+   "volumeId": "XI",
+   "courseCode": "UT Austin UT.6.10x",
+   "institution": "UT Austin (edX)",
+   "title": "Embedded Systems from First Principles",
+   "slug": "uc39-embedded-systems-from-first-principles",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "description": "Microcontrollers, GPIO, interrupts, timers, ADC, DAC, embedded C programming.",
+   "sources": [
+    {
+     "label": "UT Austin (edX) UT Austin UT.6.10x",
+     "url": "https://users.ece.utexas.edu/~valvano/edX/"
+    }
+   ]
+  },
+  {
+   "id": "UC40",
+   "type": "university_course",
+   "volumeId": "XI",
+   "courseCode": "UT Austin UT.6.20x",
+   "institution": "UT Austin (edX)",
+   "title": "Real-Time Firmware and Multi-Threaded Embedded Systems",
+   "slug": "uc40-real-time-firmware-and-multi-threaded-embedded-systems",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "description": "Threads, scheduling, semaphores, real-time constraints, synchronization, device interfacing.",
+   "sources": [
+    {
+     "label": "UT Austin (edX) UT Austin UT.6.20x",
+     "url": "https://users.ece.utexas.edu/~valvano/edX/"
+    }
+   ]
+  },
+  {
+   "id": "UC41",
+   "type": "university_course",
+   "volumeId": "XI",
+   "courseCode": "UT Austin UT.12.01x",
+   "institution": "UT Austin (edX)",
+   "title": "Wireless Embedded Systems and Real-Time Bluetooth Networks",
+   "slug": "uc41-wireless-embedded-systems-and-real-time-bluetooth-networks",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "description": "Bluetooth communication, wireless networking, embedded connectivity, real-time communication.",
+   "sources": [
+    {
+     "label": "UT Austin (edX) UT Austin UT.12.01x",
+     "url": "https://users.ece.utexas.edu/~valvano/"
+    }
+   ]
+  },
+  {
+   "id": "UC42",
+   "type": "university_course",
+   "volumeId": "XI",
+   "courseCode": "MIT 6.08",
+   "institution": "MIT OpenCourseWare",
+   "title": "Engineering Connected Devices and IoT Systems",
+   "slug": "uc42-engineering-connected-devices-and-iot-systems",
+   "status": "source_blocked",
+   "description": "Sensors, embedded computing, networking, connected devices, hardware–software integration.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.08",
+     "url": "https://608dev.net/"
+    }
+   ]
+  },
+  {
+   "id": "UC43",
+   "type": "university_course",
+   "volumeId": "XI",
+   "courseCode": "MIT 6.115",
+   "institution": "MIT OpenCourseWare",
+   "title": "Practical Microcomputer and Firmware Engineering",
+   "slug": "uc43-practical-microcomputer-and-firmware-engineering",
+   "status": "source_blocked",
+   "description": "Microcomputer architecture, peripheral interfaces, firmware development, hardware debugging, system integration.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.115",
+     "url": "https://ocw.mit.edu/courses/6-115-microcomputer-project-laboratory-spring-2006/"
+    }
+   ]
+  },
+  {
+   "id": "UC44",
+   "type": "university_course",
+   "volumeId": "XII",
+   "courseCode": "MIT 6.003",
+   "institution": "MIT OpenCourseWare",
+   "title": "Signals and Systems from Mathematical First Principles",
+   "slug": "uc44-signals-and-systems-from-mathematical-first-principles",
+   "status": "queued",
+   "description": "Continuous and discrete signals, linear time-invariant systems, convolution, Fourier transforms, frequency response.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.003",
+     "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
+    }
+   ]
+  },
+  {
+   "id": "UC45",
+   "type": "university_course",
+   "volumeId": "XII",
+   "courseCode": "MIT RES.6-007",
+   "institution": "MIT OpenCourseWare",
+   "title": "Understanding Signals Through Mathematical Transformations",
+   "slug": "uc45-understanding-signals-through-mathematical-transformations",
+   "status": "queued",
+   "description": "Signal representation, system properties, Fourier analysis, Laplace transforms, sampling.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT RES.6-007",
+     "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/"
+    }
+   ]
+  },
+  {
+   "id": "UC46",
+   "type": "university_course",
+   "volumeId": "XII",
+   "courseCode": "MIT 6.341",
+   "institution": "MIT OpenCourseWare",
+   "title": "Digital Signal Processing: The Mathematics Behind Modern Audio",
+   "slug": "uc46-digital-signal-processing-the-mathematics-behind-modern-audio",
+   "status": "queued",
+   "description": "Z-transform, discrete Fourier transform, FFT, FIR/IIR filters, digital filtering, multirate processing.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.341",
+     "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "UC47",
+   "type": "university_course",
+   "volumeId": "XII",
+   "courseCode": "MIT 6.450",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics of Digital Communication",
+   "slug": "uc47-the-mathematics-of-digital-communication",
+   "status": "queued",
+   "description": "Information transmission, modulation, noise, detection, coding, communication channels.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.450",
+     "url": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/"
+    }
+   ]
+  },
+  {
+   "id": "UC48",
+   "type": "university_course",
+   "volumeId": "XII",
+   "courseCode": "MIT 6.551J",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Physics and Mathematics of Sound, Speech and Hearing",
+   "slug": "uc48-the-physics-and-mathematics-of-sound-speech-and-hearing",
+   "status": "queued",
+   "description": "Acoustic waves, sound pressure, resonance, speech production, auditory systems, acoustic measurement.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.551J",
+     "url": "https://ocw.mit.edu/courses/6-551j-acoustics-of-speech-and-hearing-fall-2004/"
+    }
+   ]
+  },
+  {
+   "id": "UC49",
+   "type": "university_course",
+   "volumeId": "XIII",
+   "courseCode": "MIT 6.302",
+   "institution": "MIT OpenCourseWare",
+   "title": "Feedback Systems: The Mathematics of Stability",
+   "slug": "uc49-feedback-systems-the-mathematics-of-stability",
+   "status": "queued",
+   "description": "Feedback loops, transfer functions, stability, frequency response, control system design.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.302",
+     "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "UC50",
+   "type": "university_course",
+   "volumeId": "XIII",
+   "courseCode": "MIT 2.14",
+   "institution": "MIT OpenCourseWare",
+   "title": "Designing Mathematical Control Systems",
+   "slug": "uc50-designing-mathematical-control-systems",
+   "status": "queued",
+   "description": "Dynamic modeling, PID control, root locus, Bode plots, state-space control.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.14",
+     "url": "https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/"
+    }
+   ]
+  },
+  {
+   "id": "UC51",
+   "type": "university_course",
+   "volumeId": "XIII",
+   "courseCode": "MIT 2.12",
+   "institution": "MIT OpenCourseWare",
+   "title": "Robotics from Mechanical and Mathematical First Principles",
+   "slug": "uc51-robotics-from-mechanical-and-mathematical-first-principles",
+   "status": "queued",
+   "description": "Robot kinematics, dynamics, actuators, motion planning, robotic control.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.12",
+     "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "UC52",
+   "type": "university_course",
+   "volumeId": "XIII",
+   "courseCode": "MIT 6.832",
+   "institution": "MIT OpenCourseWare",
+   "title": "Advanced Robotics: Controlling Complex Nonlinear Systems",
+   "slug": "uc52-advanced-robotics-controlling-complex-nonlinear-systems",
+   "status": "queued",
+   "description": "Nonlinear dynamics, underactuated systems, trajectory optimization, optimal control, robotic locomotion.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.832",
+     "url": "https://underactuated.mit.edu/"
+    }
+   ]
+  },
+  {
+   "id": "UC53",
+   "type": "university_course",
+   "volumeId": "XIII",
+   "courseCode": "MIT 2.007",
+   "institution": "MIT OpenCourseWare",
+   "title": "Mechatronics and the Engineering of Physical Machines",
+   "slug": "uc53-mechatronics-and-the-engineering-of-physical-machines",
+   "status": "queued",
+   "description": "Mechanical design, mechanisms, motors, power transmission, prototyping, manufacturing.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.007",
+     "url": "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/"
+    }
+   ]
+  },
+  {
+   "id": "UC54",
+   "type": "university_course",
+   "volumeId": "XIV",
+   "courseCode": "MIT 6.334",
+   "institution": "MIT OpenCourseWare",
+   "title": "Power Electronics from First Principles",
+   "slug": "uc54-power-electronics-from-first-principles",
+   "status": "queued",
+   "description": "Switching converters, buck converters, boost converters, inverters, PWM, power losses, efficiency.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.334",
+     "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "UC55",
+   "type": "university_course",
+   "volumeId": "XIV",
+   "courseCode": "MIT 6.685",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Physics and Engineering of Electric Motors",
+   "slug": "uc55-the-physics-and-engineering-of-electric-motors",
+   "status": "queued",
+   "description": "Electromagnetic torque, DC motors, induction motors, synchronous machines, motor performance.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.685",
+     "url": "https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/"
+    }
+   ]
+  },
+  {
+   "id": "UC56",
+   "type": "university_course",
+   "volumeId": "XIV",
+   "courseCode": "MIT 6.061",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Engineering of Electrical Power Systems",
+   "slug": "uc56-the-engineering-of-electrical-power-systems",
+   "status": "queued",
+   "description": "AC power, three-phase systems, transformers, power transmission, electrical networks.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.061",
+     "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
+    }
+   ]
+  },
+  {
+   "id": "UC57",
+   "type": "university_course",
+   "volumeId": "XIV",
+   "courseCode": "MIT 2.627",
+   "institution": "MIT OpenCourseWare",
+   "title": "Solar Energy: From Semiconductor Physics to Photovoltaic Systems",
+   "slug": "uc57-solar-energy-from-semiconductor-physics-to-photovoltaic-systems",
+   "status": "queued",
+   "description": "Photovoltaic physics, solar cells, I–V characteristics, conversion efficiency, semiconductor materials.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.627",
+     "url": "https://ocw.mit.edu/courses/2-627-fundamentals-of-photovoltaics-fall-2013/"
+    }
+   ]
+  },
+  {
+   "id": "UC58",
+   "type": "university_course",
+   "volumeId": "XIV",
+   "courseCode": "MIT 2.60J",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Thermodynamics and Mathematics of Energy Conversion",
+   "slug": "uc58-the-thermodynamics-and-mathematics-of-energy-conversion",
+   "status": "queued",
+   "description": "Thermodynamics, energy conversion, efficiency limits, advanced energy technologies.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.60J",
+     "url": "https://ocw.mit.edu/courses/2-60j-fundamentals-of-advanced-energy-conversion-spring-2020/"
+    }
+   ]
+  },
+  {
+   "id": "UC59",
+   "type": "university_course",
+   "volumeId": "XV",
+   "courseCode": "MIT 2.008",
+   "institution": "MIT OpenCourseWare",
+   "title": "Engineering Products for Manufacturing",
+   "slug": "uc59-engineering-products-for-manufacturing",
+   "status": "source_blocked",
+   "description": "Manufacturing methods, design for manufacturing, process selection, production economics.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.008",
+     "url": "https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2004/"
+    }
+   ]
+  },
+  {
+   "id": "UC60",
+   "type": "university_course",
+   "volumeId": "XV",
+   "courseCode": "MIT 2.810",
+   "institution": "MIT OpenCourseWare",
+   "title": "The Mathematics of Manufacturing and Industrial Systems",
+   "slug": "uc60-the-mathematics-of-manufacturing-and-industrial-systems",
+   "status": "source_blocked",
+   "description": "Manufacturing processes, production systems, quality control, process capability, manufacturing efficiency.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.810",
+     "url": "https://ocw.mit.edu/courses/2-810-manufacturing-processes-and-systems-fall-2015/"
+    }
+   ]
+  },
+  {
+   "id": "UC61",
+   "type": "university_course",
+   "volumeId": "XV",
+   "courseCode": "MIT 6.152J",
+   "institution": "MIT OpenCourseWare",
+   "title": "How Semiconductors Are Manufactured",
+   "slug": "uc61-how-semiconductors-are-manufactured",
+   "status": "queued",
+   "description": "Semiconductor fabrication, lithography, deposition, etching, oxidation, microfabrication.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 6.152J",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "UC62",
+   "type": "university_course",
+   "volumeId": "XV",
+   "courseCode": "MIT 2.75",
+   "institution": "MIT OpenCourseWare",
+   "title": "Precision Engineering: Designing Machines That Actually Work",
+   "slug": "uc62-precision-engineering-designing-machines-that-actually-work",
+   "status": "queued",
+   "description": "Tolerances, stiffness, bearings, mechanical errors, precision motion, machine design.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.75",
+     "url": "https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/"
+    }
+   ]
+  },
+  {
+   "id": "UC63",
+   "type": "university_course",
+   "volumeId": "XV",
+   "courseCode": "MIT 2.744",
+   "institution": "MIT OpenCourseWare",
+   "title": "From Idea to Product: The Engineering of Innovation",
+   "slug": "uc63-from-idea-to-product-the-engineering-of-innovation",
+   "status": "queued",
+   "description": "Product development, customer requirements, concept generation, prototyping, design evaluation.",
+   "sources": [
+    {
+     "label": "MIT OpenCourseWare MIT 2.744",
+     "url": "https://ocw.mit.edu/courses/2-744-product-design-spring-2004/"
+    }
+   ]
+  },
+  {
+   "id": "LAB01",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "KiCad",
+   "institution": "Third-party / vendor resource",
+   "title": "PCB Design from Schematic to Manufacturing",
+   "slug": "lab01-pcb-design-from-schematic-to-manufacturing",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://www.kicad.org/"
+    }
+   ]
+  },
+  {
+   "id": "LAB02",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "LTspice",
+   "institution": "Third-party / vendor resource",
+   "title": "Electronic Circuit Simulation",
+   "slug": "lab02-electronic-circuit-simulation",
+   "status": "source_blocked",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+    }
+   ]
+  },
+  {
+   "id": "LAB03",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "Analog Devices SigmaStudio",
+   "institution": "Third-party / vendor resource",
+   "title": "Practical Audio DSP Engineering",
+   "slug": "lab03-practical-audio-dsp-engineering",
+   "status": "queued",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://www.analog.com/en/resources/evaluation-hardware-and-software/software/ss_sigst_02.html"
+    }
+   ]
+  },
+  {
+   "id": "LAB04",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "TI Precision Labs",
+   "institution": "Third-party / vendor resource",
+   "title": "Professional Analog Electronics Engineering",
+   "slug": "lab04-professional-analog-electronics-engineering",
+   "status": "source_insufficient",
+   "statusNote": "The acquired source contains only website overview pages, not course lessons; no textbook is written until real course materials are obtained.",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://www.ti.com/video/series/precision-labs.html"
+    }
+   ]
+  },
+  {
+   "id": "LAB05",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "Wokwi",
+   "institution": "Third-party / vendor resource",
+   "title": "Embedded Systems Virtual Laboratory",
+   "slug": "lab05-embedded-systems-virtual-laboratory",
+   "status": "queued",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://wokwi.com/"
+    }
+   ]
+  },
+  {
+   "id": "LAB06",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "Falstad",
+   "institution": "Third-party / vendor resource",
+   "title": "Interactive Electronic Circuit Laboratory",
+   "slug": "lab06-interactive-electronic-circuit-laboratory",
+   "status": "queued",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://www.falstad.com/circuit/"
+    }
+   ]
+  },
+  {
+   "id": "LAB07",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "FreeRTOS",
+   "institution": "Third-party / vendor resource",
+   "title": "Real-Time Operating Systems Engineering",
+   "slug": "lab07-real-time-operating-systems-engineering",
+   "status": "queued",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://www.freertos.org/"
+    }
+   ]
+  },
+  {
+   "id": "LAB08",
+   "type": "laboratory",
+   "volumeId": null,
+   "courseCode": "Phil's Lab",
+   "institution": "Third-party / vendor resource",
+   "title": "Professional PCB and Embedded Systems Design",
+   "slug": "lab08-professional-pcb-and-embedded-systems-design",
+   "status": "source_blocked",
+   "sources": [
+    {
+     "label": "Third-party / vendor resource",
+     "url": "https://www.youtube.com/@PhilsLab"
+    }
+   ]
+  }
+ ]
+}

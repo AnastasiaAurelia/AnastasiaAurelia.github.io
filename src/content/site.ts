@@ -70,6 +70,7 @@ export const SITE = {
   nav: [
     { label: 'Work', href: '/work' },
     { label: 'Methods', href: '/articles' },
+    { label: 'Library', href: '/library' },
     { label: 'About', href: '/about' },
   ],
   /** The production GitHub Pages URL — no trailing slash, since every

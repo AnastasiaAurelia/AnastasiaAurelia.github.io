@@ -1,0 +1,156 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import UC02Visual from '../uc02'
+import { VISUAL_IDS } from '../uc02-ids'
+
+afterEach(cleanup)
+const noBad = (c: HTMLElement) => expect(c.textContent).not.toMatch(/NaN|Infinity|undefined/)
+const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+const setField = (label: RegExp | string, value: string) => {
+  const input = screen.getByRole('textbox', { name: label })
+  fireEvent.change(input, { target: { value } })
+  fireEvent.blur(input)
+}
+
+const IDS = ['f4-1', 'f4-2', 'i4-1', 'f4-3', 'f4-4', 'i4-2', 'f4-5', 'f5-1', 'f5-2', 'f5-3', 'i5-1', 'i5-2', 'f5-4', 'f6-1', 'f6-2', 'i6-1', 'i6-2', 'f6-3', 'f6-4', 'i6-3']
+
+describe('UC02 ch4–6 — every id is registered and renders real numbers', () => {
+  it('ids are in VISUAL_IDS', () => {
+    for (const id of IDS) expect(VISUAL_IDS as readonly string[]).toContain(id)
+  })
+  for (const id of IDS) {
+    it(`${id} renders`, () => {
+      const { container } = render(<UC02Visual id={id} />)
+      expect(container.querySelector('figure')).not.toBeNull()
+      expect(container.querySelector('[role="img"]')).not.toBeNull()
+      noBad(container)
+    })
+  }
+})
+
+describe('UC02 ch4 — interactives', () => {
+  it('i4-1 defaults, overlay, np above 30, uniform a > b, reset', () => {
+    const { container } = render(<UC02Visual id="i4-1" />)
+    for (const t of ['2.0000', '1.6000', '1.2649', '0.3020']) expect(container.textContent).toContain(t)
+    click(/overlay Poisson/)
+    expect(container.textContent).toContain('0.2707')
+    expect(container.textContent).toContain('0.0313')
+    setField(/n \(trials/, '400')
+    expect(container.textContent).toContain('overlay needs np at most 30')
+    noBad(container)
+    fireEvent.change(screen.getByRole('combobox', { name: /Family/ }), { target: { value: 'uniform' } })
+    setField(/a \(lowest/, '9')
+    expect(container.textContent).toContain('need a at most b')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('1.6000')
+    expect(container.textContent).not.toContain('need a at most b')
+  })
+  it('i4-1 geometric with p = 0.99 and Poisson at the ends of the range', () => {
+    const { container } = render(<UC02Visual id="i4-1" />)
+    fireEvent.change(screen.getByRole('combobox', { name: /Family/ }), { target: { value: 'geometric' } })
+    expect(container.textContent).toContain('4.0000') // geometric default p = 0.25: mean 4
+    setField(/p \(success/, '0.99')
+    expect(container.textContent).toContain('PMF concentrated at k = 1')
+    noBad(container)
+    fireEvent.change(screen.getByRole('combobox', { name: /Family/ }), { target: { value: 'poisson' } })
+    setField(/λ \(rate/, '30')
+    noBad(container)
+    setField(/λ \(rate/, '0.1')
+    noBad(container)
+  })
+  it('i4-2 shows "press Run" first, then exact and simulated values; guards N·K', () => {
+    const { container } = render(<UC02Visual id="i4-2" />)
+    for (const t of ['14.70', '10.75', '14.21', 'press Run']) expect(container.textContent).toContain(t)
+    click(/^Run$/)
+    expect(container.textContent).not.toContain('press Run')
+    expect(container.textContent).toContain('standard error')
+    setField(/K \(number of coupons/, '2')
+    expect(container.textContent).toContain('3.00')
+    expect(container.textContent).toContain('press Run to update')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('press Run')
+  })
+})
+
+describe('UC02 ch5 — interactives', () => {
+  it('i5-1 exponential and uniform readouts, undefined conditioning', () => {
+    const { container } = render(<UC02Visual id="i5-1" />)
+    expect(container.textContent).toContain('0.2231')
+    expect(container.textContent).toContain('0.0000')
+    click(/^Uniform$/)
+    expect(container.textContent).toContain('0.7000')
+    expect(container.textContent).toContain('0.6250')
+    expect(container.textContent).toContain('0.0750')
+    setField(/Survived time s/, '12')
+    expect(container.textContent).toContain('conditioning on an impossible event is not defined')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('0.2231')
+  })
+  it('i5-2 defaults, swapped limits, single point, off-scale limits', () => {
+    const { container } = render(<UC02Visual id="i5-2" />)
+    for (const t of ['0.6827', '0.1587', '0.8413', '-1.00'.replace('-', '−'), '1.00']) expect(container.textContent).toContain(t)
+    setField(/Lower limit a/, '90')
+    expect(container.textContent).toContain('swapped')
+    setField(/Lower limit a/, '70')
+    setField(/Upper limit b/, '70')
+    expect(container.textContent).toContain('a single point has probability 0')
+    setField(/Lower limit a/, '-50')
+    setField(/Upper limit b/, '85')
+    expect(container.textContent).toContain('0.9332')
+    expect(container.textContent).toContain('off scale')
+    noBad(container)
+    setField(/Mean/, '-20')
+    setField(/Standard deviation/, '0.5')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('0.6827')
+  })
+})
+
+describe('UC02 ch6 — interactives', () => {
+  it('i6-1 defaults and y0 = 1, off-scale peak, below-minimum entry', () => {
+    const { container } = render(<UC02Visual id="i6-1" />)
+    for (const t of ['0.864', '0.400', '3.333', '1.000']) expect(container.textContent).toContain(t)
+    setField(/y0/, '1')
+    for (const t of ['4.000', '0.667', '2.000']) expect(container.textContent).toContain(t)
+    setField(/y0/, '0.1')
+    expect(container.textContent).toContain('peak 2/y0 = 20.000 (off scale)')
+    setField(/y0/, '0')
+    expect(container.textContent).toContain('conditional density not defined at y0 = 0')
+    expect(container.textContent).not.toMatch(/NaN|Infinity/)
+    click(/Reset/)
+    expect(container.textContent).toContain('0.864')
+  })
+  it('i6-2 defaults and the extreme-prior note', () => {
+    const { container } = render(<UC02Visual id="i6-2" />)
+    for (const t of ['0.1760', '0.0648', '0.7311', '0.1587']) expect(container.textContent).toContain(t)
+    setField(/p \(prior/, '0.99')
+    expect(container.textContent).toContain('prior nearly certain')
+    setField(/y \(observed/, '4')
+    setField(/σ \(noise/, '0.2')
+    noBad(container)
+    setField(/p \(prior/, '0.01')
+    setField(/y \(observed/, '-4')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('0.7311')
+  })
+  it('i6-3 defaults, exponential pairs, empty overlap', () => {
+    const { container } = render(<UC02Visual id="i6-3" />)
+    expect(container.textContent).toContain('0.500')
+    expect(container.textContent).toContain('[0.00, 1.00]')
+    fireEvent.change(screen.getByRole('combobox', { name: 'f_X' }), { target: { value: 'exp' } })
+    fireEvent.change(screen.getByRole('combobox', { name: 'f_Y' }), { target: { value: 'exp' } })
+    setField(/^w/, '1')
+    expect(container.textContent).toContain('0.368')
+    setField(/^w/, '-1')
+    expect(container.textContent).toContain('no overlap: this sum is impossible')
+    expect(container.textContent).toContain('empty')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('[0.00, 1.00]')
+  })
+})

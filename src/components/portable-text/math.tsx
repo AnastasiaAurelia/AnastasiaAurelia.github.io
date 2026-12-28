@@ -15,6 +15,20 @@ export function MathBlock({ value }: { value: { latex: string; display?: boolean
  * LaTeX is shown by KaTeX as its source in the error colour instead of throwing.
  */
 export function InlineMath({ latex }: { latex: string }) {
-  const html = katex.renderToString(latex, { displayMode: false, throwOnError: false, output: 'htmlAndMathml', trust: false })
-  return <span className="article-math-inline" dangerouslySetInnerHTML={{ __html: html }} />
+  // \tag is only legal in display mode; an author's `$ ... \tag{n}$` inside a callout is a numbered equation, so
+  // render it as one instead of showing a KaTeX parse error.
+  const tagged = /\\tag\*?\{/.test(latex)
+  const html = katex.renderToString(latex, { displayMode: tagged, throwOnError: false, output: 'htmlAndMathml', trust: false })
+  // A long comma-separated data list has no KaTeX line-break opportunity (no relation/binary operator), so on a
+  // narrow column it would widen the page; let it scroll inside its own box instead.
+  // The same holds for a matrix followed by \qquad-separated facts ("R = [...], \qquad row sums ..."): the matrix is atomic.
+  // Multi-line environments (aligned/cases/...) and tagged equations are likewise atomic blocks that can be wider than the column.
+  const unbreakableList =
+    (!/[=<>]/.test(latex) && (latex.match(/,/g) ?? []).length >= 5) ||
+    // a tuple enumeration "(a,b)=(-,-), (-,+), (+,-), (+,+), …": at least four parenthesised tuples in a row
+    (latex.match(/\)\s*,\s*\(/g) ?? []).length >= 3 ||
+    (/\\begin\{[bpvBV]?matrix\}/.test(latex) && /\\qquad/.test(latex)) ||
+    /\\begin\{(aligned|alignedat|align\*?|gathered|split|cases|array)\}/.test(latex) ||
+    tagged
+  return <span className={unbreakableList ? 'article-math-inline article-math-inline--list' : 'article-math-inline'} dangerouslySetInnerHTML={{ __html: html }} />
 }

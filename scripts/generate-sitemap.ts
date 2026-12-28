@@ -2,13 +2,24 @@
  * Build-time sitemap generator. Runs as a `postbuild` step against Node's
  * native TypeScript support (no bundler).
  */
-import { writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createClient } from '@sanity/client'
 import { SITE } from '../src/content/site.ts'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'l3uxv1lk'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 const localArticleSlugs = ['semiconductor-systems-guide', 'hidden-structure-of-work', 'from-capability-to-value', 'the-binding-link', 'the-control-plane-problem', 'business-research-from-first-principles', 'you-will-earn-millions', 'your-pay-is-a-price', 'the-invisible-forces-that-run-the-world', 'why-people-buy', 'borrowed-belief', 'companies-that-own-companies', 'your-own-bank', 'mathematics-of-getting-ahead', 'when-money-works-without-you', 'knowing-more-than-one-thing']
+
+// University Library: only finished textbooks (status "available") are listed.
+type LibraryEntry = { slug: string; status: string; chapters?: { slug: string }[] }
+const libraryFile = 'src/content/library/catalog.json'
+const library = (existsSync(libraryFile) ? JSON.parse(readFileSync(libraryFile, 'utf8')) : { resources: [] }) as { resources: LibraryEntry[] }
+const libraryRoutes = [
+  '/library',
+  ...library.resources
+    .filter((r) => r.status === 'available' && r.chapters?.length)
+    .flatMap((r) => [`/library/${r.slug}`, ...r.chapters!.map((c) => `/library/${r.slug}/${c.slug}`)]),
+]
 
 const client = createClient({
   projectId,
@@ -28,11 +39,11 @@ async function main() {
   const staticRoutes = ['/', '/work', '/articles', '/about']
   const projectRoutes = projectSlugs.map((slug) => `/work/${slug}`)
   const articleRoutes = articleSlugs.map((slug) => `/articles/${slug}`)
-  const routes = [...staticRoutes, ...projectRoutes, ...articleRoutes]
+  const routes = [...staticRoutes, ...projectRoutes, ...articleRoutes, ...libraryRoutes]
 
   const priorityFor = (route: string) => {
     if (route === '/') return '1.0'
-    if (route.startsWith('/work/') || route.startsWith('/articles/')) return '0.7'
+    if (route.startsWith('/work/') || route.startsWith('/articles/') || route.startsWith('/library/')) return '0.7'
     return '0.5'
   }
 
