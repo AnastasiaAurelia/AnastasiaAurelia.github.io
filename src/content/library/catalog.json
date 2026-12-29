@@ -904,15 +904,151 @@
    "courseCode": "Stanford EE364B",
    "institution": "Stanford University",
    "title": "Advanced Convex Optimization",
-   "slug": "uc08-advanced-convex-optimization",
-   "status": "queued",
-   "description": "Advanced optimization algorithms, decomposition, large-scale optimization, numerical methods.",
+   "slug": "advanced-convex-optimization",
+   "status": "available",
+   "description": "A textbook organised around Stanford EE364b / CME364b (Convex Optimization II, Prof. Mert Pilanci, originally developed by Stephen Boyd; Spring 2026 course site) covering subgradient and stochastic methods, localization methods, decomposition and distributed optimization, monotone operators and ADMM, self-concordance and large-scale Newton methods, convex relaxations, branch and bound, robust and stochastic optimization, MPC, and convex formulations of neural networks and diffusion models. Source coverage is partial: the corpus holds the lecture slides/notes and exercises, but not every item on the lecture index (e.g. the Subgradients notes, conjugate-gradient slides, ADMM and proximal-algorithm papers, PDHG/Condat-Vu, Dikin's method, SOS and convex-concave game notes are listed only by title or code directory), and the project/final-exam pages contain no problem content.",
+   "subtitle": "Subgradient, cutting-plane and ellipsoid methods, decomposition, operator splitting and ADMM, large-scale Newton-type methods, relaxations, robust optimization and modern convex machine learning.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "subgradient-method",
+     "title": "Subgradients and the Subgradient Method",
+     "summary": "Subgradients of nonsmooth convex functions, the subgradient method with its step-size rules, convergence proofs, stopping criteria and the complexity lower bound."
+    },
+    {
+     "n": 2,
+     "slug": "constrained-primal-dual-subgradient",
+     "title": "Constrained and Primal-Dual Subgradient Methods",
+     "summary": "Projected subgradient, subgradient methods on the dual, a unified method for inequality constraints, and the primal-dual subgradient method on the augmented Lagrangian."
+    },
+    {
+     "n": 3,
+     "slug": "mirror-descent-variable-metric",
+     "title": "Mirror Descent and Variable Metric Methods",
+     "summary": "Bregman divergences, mirror descent with its standard setups, variable-metric subgradient methods, and the adaptive AdaGrad / Adam family."
+    },
+    {
+     "n": 4,
+     "slug": "stochastic-subgradient",
+     "title": "Stochastic Subgradient Methods",
+     "summary": "Noisy unbiased subgradients, the stochastic subgradient method and its convergence, stochastic programming, and applications to learning and large datasets."
+    },
+    {
+     "n": 5,
+     "slug": "nonconvex-gradient-descent",
+     "title": "Gradient Descent on Nonconvex Functions",
+     "summary": "What smoothness buys without convexity: the descent lemma, stationarity guarantees, and generalized (Clarke) subgradients for nonconvex nonsmooth functions such as neural networks."
+    },
+    {
+     "n": 6,
+     "slug": "cutting-plane-methods",
+     "title": "Localization and Cutting-Plane Methods",
+     "summary": "Cutting-plane oracles, localization algorithms, and the center-of-gravity, MVE, Chebyshev-center and analytic-center methods with extensions and stopping criteria."
+    },
+    {
+     "n": 7,
+     "slug": "ellipsoid-method",
+     "title": "The Ellipsoid Method and Active Learning",
+     "summary": "Minimum-volume ellipsoid updates, the basic and deep-cut ellipsoid algorithms with convergence proof, constraints, and an application of cutting planes to active learning."
+    },
+    {
+     "n": 8,
+     "slug": "decomposition-methods",
+     "title": "Primal and Dual Decomposition",
+     "summary": "Separable problems with complicating variables or constraints, primal and dual decomposition with subgradient master problems, and network-flow and rate-control applications."
+    },
+    {
+     "n": 9,
+     "slug": "monotone-operators",
+     "title": "Monotone Operators and Fixed-Point Iterations",
+     "summary": "Relations, monotone and maximal monotone operators, resolvents and proximal mappings, nonexpansive operators, and the proximal point, proximal gradient and method-of-multipliers iterations."
+    },
+    {
+     "n": 10,
+     "slug": "operator-splitting-admm",
+     "title": "Operator Splitting and ADMM",
+     "summary": "Splitting 0 in A(x)+B(x), Douglas-Rachford, ADMM, consensus form, and ADMM applications to flow control, smart grids, radiation planning and quantile regression."
+    },
+    {
+     "n": 11,
+     "slug": "newton-self-concordance",
+     "title": "Newton's Method, Self-Concordance and Interior-Point Methods",
+     "summary": "Gradient descent and momentum recap, Newton's method with line search, affine invariance, self-concordant functions, barrier methods and their complexity."
+    },
+    {
+     "n": 12,
+     "slug": "conjugate-gradient-large-scale",
+     "title": "Conjugate Gradients, Truncated Newton, Sketching and Numerical Linear Algebra",
+     "summary": "Large-scale Newton-type methods: CG and preconditioning, truncated Newton and truncated Newton interior-point methods, randomized sketching, and the BLAS/LAPACK/sparse software stack."
+    },
+    {
+     "n": 13,
+     "slug": "l1-convex-cardinality",
+     "title": "l1 Methods for Convex-Cardinality Problems",
+     "summary": "The l1 heuristic and its convex-relaxation interpretation, iterated weighted l1 and total-variation heuristics, trace/log-det heuristics for rank, and a catalogue of applications."
+    },
+    {
+     "n": 14,
+     "slug": "sequential-convex-programming",
+     "title": "Sequential Convex Programming",
+     "summary": "Local methods for nonconvex problems: trust-region SCP, prox-linear algorithms, the convex-concave procedure and alternating convex optimization."
+    },
+    {
+     "n": 15,
+     "slug": "sdp-relaxations-nonconvex-qcqp",
+     "title": "Semidefinite Relaxations and Randomized Methods for Nonconvex QCQP",
+     "summary": "Lagrangian and SDP relaxations of nonconvex quadratic problems, randomized rounding with approximation guarantees, perfect duality and linearization/convex restriction."
+    },
+    {
+     "n": 16,
+     "slug": "branch-and-bound",
+     "title": "Branch and Bound for Global Optimization",
+     "summary": "Lower/upper bound functions, pruning and convergence for nonconvex minimization, and mixed Boolean-convex problems with a minimum-cardinality example."
+    },
+    {
+     "n": 17,
+     "slug": "robust-optimization",
+     "title": "Robust Optimization with Uncertain Data",
+     "summary": "Why classical optimization fails under data uncertainty, robust LPs/SOCPs/SDPs with interval, ellipsoidal and matrix uncertainty, and robust regression."
+    },
+    {
+     "n": 18,
+     "slug": "chance-constraints-distributional-robustness",
+     "title": "Chance Constraints and Distributionally Robust Optimization",
+     "summary": "Value at risk, safe convex approximations and CVaR for chance constraints, tail bounds, and distributionally robust optimization with moment and divergence uncertainty sets."
+    },
+    {
+     "n": 19,
+     "slug": "model-predictive-control",
+     "title": "Model Predictive Control and Stochastic MPC",
+     "summary": "Linear convex optimal control, dynamic-programming structure, MPC as receding-horizon optimization, fast/explicit MPC, and certainty-equivalent stochastic MPC."
+    },
+    {
+     "n": 20,
+     "slug": "convex-neural-networks",
+     "title": "Convex Optimization for Neural Networks",
+     "summary": "Convex reformulations of training two- and three-layer ReLU, convolutional and polynomial-activation networks, with duality, regularization paths and numerical comparisons against SGD."
+    },
+    {
+     "n": 21,
+     "slug": "langevin-diffusion-models",
+     "title": "Monte Carlo Sampling, Langevin Dynamics and Diffusion Models",
+     "summary": "From SGD to Langevin Monte Carlo, score functions, denoising score matching, annealed Langevin dynamics and denoising diffusion models."
+    }
+   ],
    "sources": [
     {
-     "label": "Stanford University Stanford EE364B",
-     "url": "https://web.stanford.edu/class/ee364b/"
+     "label": "Stanford EE364b - Convex Optimization II course site",
+     "url": "https://web.stanford.edu/class/ee364b/",
+     "note": "lecture slides/notes, exercises and code directories as published by the course; no explicit license stated on the pages - attribute to the instructors (Mert Pilanci; originally Stephen Boyd, John Duchi) and verify reuse terms before redistribution."
+    },
+    {
+     "label": "EE364b lecture slides and notes index",
+     "url": "https://web.stanford.edu/class/ee364b/lectures.html",
+     "note": "defines the lecture groups used for the chapter sequence."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-23"
   },
   {
    "id": "UC09",
@@ -921,15 +1057,68 @@
    "courseCode": "MIT 15.060",
    "institution": "MIT OpenCourseWare",
    "title": "Making Better Decisions Under Uncertainty",
-   "slug": "uc09-making-better-decisions-under-uncertainty",
-   "status": "queued",
-   "description": "Decision trees, probability models, simulation, risk analysis, decision-making.",
+   "slug": "making-better-decisions-under-uncertainty",
+   "status": "available",
+   "description": "A problem-driven textbook grounded in the seven homework sets of MIT OpenCourseWare 15.060 Data, Models, and Decisions (Fall 2014). Only the assignments are used - no lecture notes - so the book teaches each method from the problems the course set (probability and Bayes' rule, decision trees, Normal models and portfolio risk, regression, linear and discrete optimization) and does not claim to reproduce the lectures. Monte Carlo simulation is under-covered because the 'Simulation' homework contains only probability-distribution problems.",
+   "subtitle": "Probability models, decision trees, regression and optimization, learned through seven assignments.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "discrete-distributions-and-binomial-models",
+     "title": "Discrete Random Variables and the Binomial Model",
+     "summary": "Describing uncertain counts with a probability table, summarising them by mean, variance and standard deviation, and modelling repeated yes/no trials as binomial."
+    },
+    {
+     "n": 2,
+     "slug": "bayes-rule-and-decision-trees",
+     "title": "Conditional Probability, Bayes' Rule and Decision Trees",
+     "summary": "Updating beliefs from imperfect evidence (a friend's advice, a medical test) and choosing the best strategy by folding back a decision tree."
+    },
+    {
+     "n": 3,
+     "slug": "continuous-distributions-and-quantiles",
+     "title": "Continuous Distributions: Uniform, Normal and Quantiles",
+     "summary": "Computing probabilities, tail events and quantiles for uniform and Normal models of daily sales, revenue and production."
+    },
+    {
+     "n": 4,
+     "slug": "joint-distributions-and-portfolio-risk",
+     "title": "Joint Distributions, Covariance and Portfolio Risk",
+     "summary": "How two uncertain quantities move together, and how mean, standard deviation and correlation drive the risk of combined revenues and two-asset portfolios."
+    },
+    {
+     "n": 5,
+     "slug": "regression-models-for-prediction",
+     "title": "Regression Models for Prediction",
+     "summary": "Fitting and reading a multiple linear regression (equation, R-squared, standard error, prediction) on executive-pay and café-sales examples, and questioning model validity."
+    },
+    {
+     "n": 6,
+     "slug": "regression-inference-and-model-building",
+     "title": "Regression Inference and Model Building",
+     "summary": "Confidence intervals on regression coefficients and the use of regression in applied cases, practised on a 50-beer brewing dataset."
+    },
+    {
+     "n": 7,
+     "slug": "linear-optimization-formulation-and-sensitivity",
+     "title": "Linear Optimization: Formulation, Solution and Sensitivity",
+     "summary": "Turning production, blending and resource-allocation problems into linear programs, solving them on a spreadsheet, and reading the value of an extra unit of a resource."
+    },
+    {
+     "n": 8,
+     "slug": "discrete-optimization",
+     "title": "Discrete Optimization: Integer Decisions and Selection Models",
+     "summary": "Modelling yes/no and integer decisions (such as choosing a team under constraints) and discussing a capstone case without solving it."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 15.060",
-     "url": "https://ocw.mit.edu/courses/15-060-data-models-and-decisions-fall-2014/"
+     "label": "MIT OpenCourseWare 15.060 Data, Models, and Decisions, Fall 2014 (Freund, Rudin, Vielma)",
+     "url": "https://ocw.mit.edu/courses/15-060-data-models-and-decisions-fall-2014/",
+     "note": "Homework sets 1-7 only (problem statements and data tables, no solutions). Licensed CC BY-NC-SA."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-23"
   },
   {
    "id": "UC10",
