@@ -1874,15 +1874,92 @@
    "courseCode": "MIT 14.32",
    "institution": "MIT OpenCourseWare",
    "title": "Econometrics: Measuring Cause and Effect in the Real World",
-   "slug": "uc19-econometrics-measuring-cause-and-effect-in-the-real-world",
-   "status": "queued",
-   "description": "Regression, statistical identification, endogeneity, instrumental variables, empirical economics.",
+   "slug": "econometrics-measuring-cause-and-effect",
+   "status": "available",
+   "description": "A textbook following MIT OpenCourseWare 14.32 Econometrics (Spring 2007, Prof. Joshua Angrist): probability and inference review, regression, multivariate control and omitted variables, differences-in-differences, heteroskedasticity and serial correlation, instrumental variables and simultaneous equations. The OCW release withholds the lecture notes and exams, so the book is reconstructed from the problem sets, recitation notes, syllabus and reading list; measurement error and regression discontinuity (time-permitting topics) rest only on syllabus and reading-list entries, and worked solutions are original.",
+   "subtitle": "Regression, identification, endogeneity and instrumental variables, from statistics review to two-stage least squares.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "probability-and-expectation",
+     "title": "Probability, Conditional Distributions and Expectation",
+     "summary": "The probability toolkit econometrics rests on: joint, marginal and conditional distributions, Bayes' rule, waiting times, and expectation as a summary of a distribution."
+    },
+    {
+     "n": 2,
+     "slug": "sampling-inference-and-experiments",
+     "title": "Sampling Distributions, the Central Limit Theorem and Inference from Experiments",
+     "summary": "How sample means behave, why the CLT justifies normal-based confidence intervals and tests, and how these tools evaluate randomized social experiments."
+    },
+    {
+     "n": 3,
+     "slug": "conditional-expectation-and-regression",
+     "title": "The Conditional Expectation Function and Bivariate Regression",
+     "summary": "Regression as the best linear summary of the conditional expectation function: its sampling distribution, the Gauss-Markov theorem, and goodness of fit."
+    },
+    {
+     "n": 4,
+     "slug": "multivariate-regression-and-omitted-variables",
+     "title": "Multivariate Regression, Control and the Omitted Variables Formula",
+     "summary": "What it means to hold other things constant: the anatomy of a multivariate coefficient, short versus long regressions, and bias from omitted variables."
+    },
+    {
+     "n": 5,
+     "slug": "dummy-variables-interactions-and-f-tests",
+     "title": "Dummy Variables, Interactions and Testing Linear Restrictions",
+     "summary": "Letting effects differ across groups with dummies and interactions, and testing whether they do with F-tests, in the setting of wage regressions and a published replication."
+    },
+    {
+     "n": 6,
+     "slug": "natural-experiments-and-difference-in-differences",
+     "title": "Natural Experiments and Differences-in-Differences",
+     "summary": "Using policy changes and randomized rollouts as quasi-experiments: the 2x2 table, the interaction estimator and the common-trends assumption."
+    },
+    {
+     "n": 7,
+     "slug": "heteroskedasticity-and-weighted-least-squares",
+     "title": "Heteroskedasticity, Robust Standard Errors and Feasible GLS",
+     "summary": "What changes when error variance is not constant: tests, weighted least squares, FGLS, and heteroskedasticity-robust standard errors."
+    },
+    {
+     "n": 8,
+     "slug": "serial-correlation-in-time-series",
+     "title": "Serial Correlation, Quasi-Differencing and the Durbin-Watson Test",
+     "summary": "Dependence of errors over time: why OLS standard errors fail, how to model AR(1) errors with FGLS, and how to detect autocorrelation."
+    },
+    {
+     "n": 9,
+     "slug": "instrumental-variables-and-omitted-ability",
+     "title": "Instrumental Variables: Solving the Omitted Variables Problem",
+     "summary": "Why OLS fails for the returns to schooling, how an instrument recovers the causal effect as a ratio of covariances, and the evidence from draft lotteries, compulsory schooling and family size."
+    },
+    {
+     "n": 10,
+     "slug": "measurement-error-and-regression-discontinuity",
+     "title": "Measurement Error and Regression-Discontinuity Designs",
+     "summary": "Two further uses of instruments and quasi-experimental variation: correcting for noisy regressors and exploiting sharp assignment rules (time-permitting topics in the course)."
+    },
+    {
+     "n": 11,
+     "slug": "simultaneous-equations-and-identification",
+     "title": "Simultaneous Equations, Structure and the Identification Problem",
+     "summary": "Why supply and demand cannot be recovered from a regression of quantity on price, and what must be true for structural parameters to be identified."
+    },
+    {
+     "n": 12,
+     "slug": "two-stage-least-squares",
+     "title": "Two-Stage Least Squares: Derivation, Computation and Inference",
+     "summary": "2SLS as numerically equivalent to IV, why the first stage must contain every exogenous variable, how to compute it and its standard errors, and system estimation by 3SLS."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 14.32",
-     "url": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/"
+     "label": "MIT OpenCourseWare 14.32 Econometrics, Spring 2007 (Prof. Joshua Angrist)",
+     "url": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/",
+     "note": "problem sets, recitation notes, syllabus and readings list; lecture notes and exams not available. Licensed CC BY-NC-SA."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-30"
   },
   {
    "id": "UC20",
