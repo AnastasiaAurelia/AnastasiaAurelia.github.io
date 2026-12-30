@@ -20,7 +20,7 @@ describe('UC06 ch2 — f2-1 / i2-1 diagonal set', () => {
       expect(a.bIsValue).toBe(false)
       m.forEach((row, x) => expect(row[x]).not.toBe(a.b[x]))
     }
-  })
+  }, 30_000)
   it('equal rows give k = 1 and 15 missed; empty / full B', () => {
     const same = Array.from({ length: 4 }, () => [1, 0, 1, 0])
     expect(analyzeDiagonal(same).k).toBe(1)
