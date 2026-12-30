@@ -1,0 +1,133 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import UC11Visual from '../uc11'
+
+afterEach(cleanup)
+const clean = (c: HTMLElement) => expect((c.textContent ?? '').replace(/not defined at maturity/g, '')).not.toMatch(/NaN|Infinity|undefined/)
+const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+const type = (label: RegExp | string, value: string) => {
+  const input = (screen.getAllByLabelText(label) as HTMLInputElement[]).find((i) => i.type === 'text')!
+  fireEvent.change(input, { target: { value } })
+  fireEvent.blur(input)
+}
+
+const IDS = ['f16-1', 'i16-2', 'i16-1', 'f16-3', 'f16-4', 'f16-2', 'f17-5', 'f17-1', 'i17-1', 'f17-2', 'f17-3', 'f17-4', 'i17-2', 'f18-1', 'i18-1', 'f18-2', 'f18-3', 'i18-2', 'f18-4', 'f18-5']
+
+describe('UC11 ch16–18 render', () => {
+  it.each(IDS)('%s renders a figure with an accessible graphic and no NaN', (id) => {
+    const { container } = render(<UC11Visual id={id} />)
+    expect(container.querySelector('figure')).not.toBeNull()
+    expect(container.querySelector('svg[role="img"], [role="img"]')).not.toBeNull()
+    clean(container)
+  })
+})
+
+describe('UC11 ch16 interactives', () => {
+  it('i16-1 defaults, sell check, partial fill and size 0', () => {
+    const { container } = render(<UC11Visual id="i16-1" />)
+    for (const s of ['1,200,000', '$636,000', '0.5300', '0.0100', '0.0150']) expect(container.textContent).toContain(s)
+    click(/^Sell$/)
+    type(/^Order size/, '700000')
+    for (const s of ['$355,000', '0.5071']) expect(container.textContent).toContain(s)
+    type(/^Order size/, '2000000')
+    expect(container.textContent).toContain('Only 1,300,000 contracts available; partial fill')
+    clean(container)
+    type(/^Order size/, '0')
+    expect(container.textContent).toContain('No order')
+    clean(container)
+    click(/Reset to defaults/)
+    expect(container.textContent).toContain('$636,000')
+  })
+  it('i16-2 defaults, perfect hedge, over-hedged and no exposure', () => {
+    const { container } = render(<UC11Visual id="i16-2" />)
+    expect(container.textContent).toContain('Partial hedge: 3,000,000 contracts short of a perfect hedge')
+    expect(container.textContent).toContain('−$3,900,000')
+    type(/^Contracts N/, '5000000')
+    expect(container.textContent).toContain('Perfect hedge')
+    expect(container.textContent).toContain('−$2,250,000')
+    type(/^Contracts N/, '7000000')
+    expect(container.textContent).toContain('Over-hedged: you now gain if the event occurs')
+    type(/^Exposure L/, '0')
+    expect(container.textContent).toContain('No exposure to hedge')
+    clean(container)
+  })
+})
+
+describe('UC11 ch17 interactives', () => {
+  it('i17-1 defaults and views', () => {
+    const { container } = render(<UC11Visual id="i17-1" />)
+    for (const s of ['0.003968', '0.0011905', '0.025198', '[−0.4000, 2.8000]', '0.0455', '0.3578']) expect(container.textContent).toContain(s)
+    click(/^X = e\^W$/)
+    for (const s of ['3.3201', '4.5722', '0.3446']) expect(container.textContent).toContain(s)
+    click(/^R = W\/t$/)
+    for (const s of ['[−0.1000, 0.7000]', '0.0668', '256.0', 'R(0) = 0/0 has no value']) expect(container.textContent).toContain(s)
+    clean(container)
+    type(/^Paths P/, '1')
+    expect(container.textContent).toContain('one path: use more paths for a frequency')
+    click(/New paths/)
+    click(/Reset to defaults/)
+    expect(container.textContent).toContain('0.003968')
+  })
+  it('i17-1 refuses m × P above 2·10⁵ and keeps the last valid result', () => {
+    const { container } = render(<UC11Visual id="i17-1" />)
+    type(/^Horizon T/, '10')
+    type(/^Increments per year s/, '1000')
+    type(/^Paths P/, '200')
+    expect(container.textContent).toContain('Too many steps × paths; reduce s, T or P')
+    clean(container)
+  })
+  it('i17-2 defaults, Bernoulli edge cases and processes', () => {
+    const { container } = render(<UC11Visual id="i17-2" />)
+    for (const s of ['0.095238', '0.004257', '1.073', '21.714']) expect(container.textContent).toContain(s)
+    click(/^Compensated$/)
+    expect(container.textContent).toContain('histogram shown for the counting process only')
+    click(/^Compound$/)
+    expect(container.textContent).toContain('0.009600')
+    click(/^Counting$/)
+    click(/^Exponential gaps$/)
+    expect(container.textContent).toContain('10.50')
+    click(/^Bernoulli$/)
+    type(/^Grid steps m/, '10')
+    expect(container.textContent).toContain('Bernoulli method invalid')
+    clean(container)
+    type(/^Grid steps m/, '24')
+    expect(container.textContent).toContain('λΔt = 1: Bernoulli puts an event in every step; variance 0 instead of λT')
+    clean(container)
+    click(/Reset to defaults/)
+    expect(container.textContent).toContain('0.095238')
+  })
+})
+
+describe('UC11 ch18 interactives', () => {
+  it('i18-1 defaults, claim types and edge states', () => {
+    const { container } = render(<UC11Visual id="i18-1" />)
+    for (const s of ['1.012578', '0.450314', '0.6000', '−53.3292', '6.6708', '11.8509', '5.1801', 'borrow']) expect(container.textContent).toContain(s)
+    type(/^Real-world probability p/, '0.2')
+    expect(container.textContent).toContain('6.6708')
+    click(/^Put$/)
+    clean(container)
+    click(/^Digital$/)
+    clean(container)
+    type(/^Down price S₂/, '120')
+    type(/^Up price S₁/, '130')
+    expect(container.textContent).toContain('Arbitrage: borrow S₀, buy one share')
+    expect(container.textContent).toContain('not a probability')
+    clean(container)
+    click(/Reset to defaults/)
+    type(/^Up price S₁/, '85')
+    expect(container.textContent).toContain('Up price must exceed down price')
+    clean(container)
+  })
+  it('i18-2 defaults, maturity and out-of-range entries', () => {
+    const { container } = render(<UC11Visual id="i18-2" />)
+    for (const s of ['−0.0745', '−0.2513', '0.4703', '0.4008', '5.7799', '8.7008', '0.3929', '0.0225']) expect(container.textContent).toContain(s)
+    type(/^Time to maturity/, '0')
+    expect(container.textContent).toContain('At maturity')
+    expect(container.textContent).toContain('not defined at maturity')
+    clean(container)
+    type(/^Volatility σ/, '500')
+    expect(container.textContent).toContain('out of range')
+    click(/Reset to defaults/)
+    expect(container.textContent).toContain('5.7799')
+  })
+})

@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest'
+import { BAILOUT, CREDIT_DEFAULT, bailoutGame, bankTally, binomialPmf, credit, portfolio } from '../uc18/math-ch04'
+
+describe('UC18 ch4 — i4-1 credit line', () => {
+  it('baseline', () => {
+    const c = credit(CREDIT_DEFAULT)
+    expect(c.P).toBe(12)
+    expect(c.N).toBe(12)
+    expect(c.slack).toBe(0)
+    expect(c.fee).toBe(4)
+    expect(c.contribution).toBe(6)
+    expect(c.share).toBeCloseTo(2 / 3, 12)
+    expect(c.surplusWith).toBe(10)
+    expect(c.surplusWithout).toBe(5)
+    expect(c.investorReturn).toBe(6)
+    expect(c.status).toBe('financeable')
+  })
+  it('edge cases', () => {
+    expect(credit({ q: 0.5, X: 10, RE: 18 }).status).toBe('no-line-needed')
+    expect(credit({ q: 0.5, X: 10, RE: 18 }).fee).toBe(0)
+    expect(credit({ q: 0.5, X: 10, RE: 18 }).shareReason).toBe('not-needed')
+    const hi = credit({ q: 0.6, X: 20, RE: 18 })
+    expect(hi.status).toBe('not-financeable')
+    expect(hi.slack).toBeCloseTo(-2, 12)
+    expect(credit({ q: 1, X: 20, RE: 18 }).shareReason).toBe('q-one')
+    expect(credit({ q: 1, X: 20, RE: 18 }).share).toBeNull()
+    const zero = credit({ q: 0, X: 20, RE: 18 })
+    expect(zero.fee).toBe(0)
+    expect(zero.status).toBe('no-risk')
+    expect(credit({ q: 0.5, X: 20, RE: 30 }).status).toBe('no-pledgeable')
+    expect(credit({ q: 0.9, X: 40, RE: 18 }).share).toBeGreaterThan(1)
+  })
+})
+
+describe('UC18 ch4 — f4-3 tally and f4-4 game', () => {
+  it('one bank versus two banks', () => {
+    const t = bankTally()
+    expect(t.oneBank).toEqual({ pays: 10, portfolio: 10 })
+    expect(t.bank1.net).toBe(-4)
+    expect(t.bank1.assemble).toBe(16)
+    expect(t.bank1.short).toBe(4)
+    expect(t.bank2.net).toBe(4)
+    expect(t.aggregate).toBe(20)
+    expect(t.need).toBe(20)
+  })
+  it('backward induction', () => {
+    const g = bailoutGame()
+    expect(g.diversify).toEqual({ welfare: 9, bank: -1 })
+    expect(g.rescue).toEqual({ welfare: 8, bank: 0 })
+    expect(g.noRescue).toEqual({ welfare: 3.5, bank: -1.5 })
+    expect(g.governmentRescues).toBe(true)
+    expect(g.banksConcentrate).toBe(true)
+    expect(g.equilibriumWelfare).toBe(8)
+    expect(g.costOfNoCommitment).toBe(1)
+    expect(BAILOUT.k).toBe(1)
+    const cheap = bailoutGame({ ...BAILOUT, rescueCost: 40 })
+    expect(cheap.governmentRescues).toBe(false)
+    expect(cheap.banksConcentrate).toBe(false)
+    expect(cheap.equilibriumWelfare).toBe(9)
+  })
+})
+
+describe('UC18 ch4 — i4-2 portfolio', () => {
+  it('defaults: V = N = 100, K* = 5, probability 638/1024', () => {
+    const p = portfolio(10, 5, 0)
+    expect(p.V).toBe(100)
+    expect(p.N).toBe(100)
+    expect(p.diff).toBe(0)
+    expect(p.solvent).toBe(true)
+    expect(p.threshold).toBe(5)
+    expect(p.pSolvent).toBeCloseTo(638 / 1024, 12)
+  })
+  it('buffer raises the threshold and the probability', () => {
+    expect(portfolio(10, 6, 0).solvent).toBe(false)
+    expect(portfolio(10, 6, 20).solvent).toBe(true)
+    expect(portfolio(10, 5, 16).threshold).toBe(6)
+    expect(portfolio(10, 5, 16).pSolvent).toBeCloseTo(848 / 1024, 12)
+    // P(K ≤ 20) for Bin(40, 1/2) = 1/2 + C(40,20)/2^41
+    expect(portfolio(40, 20, 0).pSolvent).toBeCloseTo(0.5 + 137846528820 / 2 ** 41, 12)
+    expect(portfolio(1, 0, 0).pSolvent).toBeCloseTo(0.5, 12)
+    expect(portfolio(1, 1, 0).solvent).toBe(false)
+  })
+  it('threshold above n gives probability 1; pmf sums to 1', () => {
+    expect(portfolio(5, 0, 120).pSolvent).toBe(1)
+    expect(binomialPmf(40).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12)
+  })
+})

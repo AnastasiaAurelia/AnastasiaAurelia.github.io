@@ -1,0 +1,176 @@
+import { describe, expect, it } from 'vitest'
+import { BANK_BASE, DEBT_PATH_A, DEBT_PATH_B, DEBT_PATH_C, LOAN_SIGMA, MEZZ_TRANCHES, POLICY, RUN_BASE, bankSolve, collateralLoss, householdPanels, mortgageAAALoss, poolCurve, poolFloor, poolSD, runSummary, trancheKinks, trancheLoss } from '../uc18/math-ch16'
+
+describe('UC18 ch16 — f16-2 pooling', () => {
+  it('sigma and key points', () => {
+    expect(LOAN_SIGMA).toBeCloseTo(0.2179, 4)
+    expect(poolSD(1, 0.2)).toBeCloseTo(21.79, 2)
+    expect(poolSD(10, 0)).toBeCloseTo(6.89, 2)
+    expect(poolSD(100, 0)).toBeCloseTo(2.18, 2)
+    expect(poolSD(4000, 0)).toBeCloseTo(0.34, 2)
+    expect(poolSD(10, 0.2)).toBeCloseTo(11.53, 2)
+    expect(poolSD(100, 0.2)).toBeCloseTo(9.94, 2)
+    expect(poolSD(4000, 0.2)).toBeCloseTo(9.75, 2)
+  })
+  it('floors', () => {
+    expect(poolFloor(0.05)).toBeCloseTo(4.87, 2)
+    expect(poolFloor(0.2)).toBeCloseTo(9.75, 2)
+    expect(poolFloor(0.5)).toBeCloseTo(15.41, 2)
+    expect(poolFloor(0)).toBe(0)
+    const c = poolCurve(0.2)
+    expect(c[0][0]).toBe(0)
+    expect(c[c.length - 1][0]).toBeCloseTo(Math.log10(4000), 9)
+    for (let i = 1; i < c.length; i++) expect(c[i][1]).toBeLessThan(c[i - 1][1])
+    expect(c[c.length - 1][1]).toBeGreaterThan(poolFloor(0.2))
+  })
+})
+
+describe('UC18 ch16 — f16-3 tranching', () => {
+  const [senior, junior, aa] = MEZZ_TRANCHES
+  it('kinks in pool-loss terms', () => {
+    expect(trancheKinks(aa)[0]).toBeCloseTo(2.48, 9)
+    expect(trancheKinks(aa)[1]).toBeCloseTo(2.72, 9)
+    expect(trancheKinks(junior)[0]).toBeCloseTo(2.72, 9)
+    expect(trancheKinks(junior)[1]).toBeCloseTo(3.14, 9)
+    expect(trancheKinks(senior)[0]).toBeCloseTo(3.14, 9)
+    expect(trancheKinks(senior)[1]).toBeCloseTo(5, 9)
+  })
+  it('losses', () => {
+    expect(collateralLoss(1)).toBe(0)
+    expect(collateralLoss(6)).toBe(1)
+    expect(trancheLoss(3.14, senior)).toBeCloseTo(0, 9)
+    expect(trancheLoss(5, senior)).toBeCloseTo(100, 9)
+    expect(trancheLoss(4, senior)).toBeCloseTo((100 * (2 / 3 - 0.38)) / 0.62, 9)
+    expect(trancheLoss(2.6, aa)).toBeGreaterThan(0)
+    expect(trancheLoss(2.6, aa)).toBeLessThan(100)
+    expect(trancheLoss(2.72, aa)).toBeCloseTo(100, 9)
+    expect(trancheLoss(20, junior)).toBe(100)
+  })
+  it('mortgage-bond AAA', () => {
+    expect(mortgageAAALoss(19.99)).toBe(0)
+    expect(mortgageAAALoss(20)).toBe(0)
+    expect(mortgageAAALoss(25)).toBeCloseTo(6.25, 9)
+    expect(mortgageAAALoss(100)).toBe(100)
+  })
+})
+
+describe('UC18 ch16 — i16-1 run', () => {
+  it('defaults', () => {
+    const r = runSummary(RUN_BASE)
+    expect(r.E0).toBe(100)
+    expect(r.leverage).toBeCloseTo(10, 9)
+    expect(r.sale).toBeCloseTo(473.7, 1)
+    expect(r.E).toBeCloseTo(76.3, 1)
+    expect(r.phiStar).toBeCloseTo(2.11, 2)
+    expect(r.kind).toBe('ok')
+  })
+  it('reference q = 0.70', () => {
+    const r = runSummary({ ...RUN_BASE, q: 0.7 })
+    expect(r.E).toBeCloseTo(-92.9, 1)
+    expect(r.phiStar).toBeCloseTo(0.26, 2)
+  })
+  it('q = 0.90 sits exactly on the edge at phi = 1', () => {
+    const r = runSummary({ ...RUN_BASE, q: 0.9, phi: 1 })
+    expect(r.phiStar).toBeCloseTo(1, 9)
+    expect(r.onEdge).toBe(true)
+  })
+  it('A = 500, D = 450, q = 0.80', () => {
+    expect(runSummary({ A: 500, D: 450, q: 0.8, phi: 0.5 }).phiStar).toBeCloseTo(0.44, 2)
+  })
+  it('edge cases', () => {
+    const noDisc = runSummary({ ...RUN_BASE, q: 1 })
+    expect(noDisc.kind).toBe('no-discount')
+    expect(noDisc.phiStar).toBeNull()
+    const ins = runSummary({ ...RUN_BASE, D: 1000 })
+    expect(ins.kind).toBe('insolvent-before')
+    expect(ins.phiStar).toBeNull()
+    expect(ins.leverage).toBeNull()
+    expect(runSummary({ A: 200, D: 1900, q: 0.5, phi: 1 }).phiStar).toBeNull()
+    expect(runSummary({ A: 300, D: 250, q: 0.5, phi: 1 }).shortOfAssets).toBe(true)
+    expect(Number.isFinite(runSummary({ A: 200, D: 1900, q: 0.5, phi: 1 }).E)).toBe(true)
+  })
+})
+
+describe('UC18 ch16 — f16-4 households', () => {
+  it('three panels', () => {
+    const [a, b, c] = householdPanels()
+    expect(a.leverage).toBeCloseTo(10, 9)
+    expect([b.house, b.debt, b.equity]).toEqual([101, 90, 11])
+    expect(b.leverage).toBeCloseTo(9.18, 2)
+    expect([c.house, c.cash, c.debt, c.equity]).toEqual([101, 9, 99, 11])
+    expect(c.leverage).toBeCloseTo(10, 9)
+  })
+})
+
+describe('UC18 ch16 — i16-2 bank', () => {
+  it('defaults, order A', () => {
+    const r = bankSolve(BANK_BASE)
+    expect(r.assets0).toBe(100)
+    expect(r.loss).toBeCloseTo(5, 9)
+    expect(r.capAfter).toBeCloseTo(5, 9)
+    expect(r.levAfter).toBeCloseTo(19, 9)
+    expect(r.z).toBe(0)
+    expect(r.S).toBeCloseTo(45, 9)
+    expect(r.sPct).toBeCloseTo(47.4, 1)
+    expect(r.finalAssets).toBeCloseTo(50, 9)
+    expect(r.finalLev).toBeCloseTo(10, 9)
+    expect(r.loansA).toBeCloseTo(50, 9)
+    expect(r.cutA).toBeCloseTo(24.8, 1)
+    expect(r.loans).toBeCloseTo(50, 9)
+  })
+  it('order B', () => {
+    const r = bankSolve({ ...BANK_BASE, order: 'B' })
+    expect(r.loansB).toBeCloseTo(21.5, 9)
+    expect(r.cutB).toBeCloseTo(67.7, 1)
+    expect(r.exhausted).toBe(false)
+    expect(r.loans + r.secs + 0).toBeCloseTo(r.finalAssets, 9)
+  })
+  it('reference values', () => {
+    const a = bankSolve({ ...BANK_BASE, lambda: 12.5, K: 16, s: 3 })
+    expect(a.loss).toBeCloseTo(6, 9)
+    expect(a.levAfter).toBeCloseTo(19.4, 9)
+    expect(a.S).toBeCloseTo(69, 9)
+    expect(bankSolve({ ...BANK_BASE, lambda: 12.5, K: 16, s: 3, fz: 66.67 }).S).toBeCloseTo(23, 1)
+    const c = bankSolve({ ...BANK_BASE, fz: 50 })
+    expect(c.z).toBeCloseTo(2.5, 9)
+    expect(c.S).toBeCloseTo(22.5, 9)
+    expect(c.finalAssets).toBeCloseTo(75, 9)
+  })
+  it('edge cases', () => {
+    expect(bankSolve({ ...BANK_BASE, s: 10 }).wiped).toBe(true)
+    expect(bankSolve({ ...BANK_BASE, s: 20 }).S).toBe(0)
+    const none = bankSolve({ ...BANK_BASE, s: 0 })
+    expect(none.noLoss).toBe(true)
+    expect(none.S).toBe(0)
+    expect(bankSolve({ ...BANK_BASE, m: 100 }).oneClass).toBe(true)
+    expect(bankSolve({ ...BANK_BASE, m: 0 }).cutA).toBeNull()
+    const ex = bankSolve({ ...BANK_BASE, m: 20, order: 'B' })
+    expect(ex.exhaustedB).toBe(true)
+    expect(ex.cutB).toBeCloseTo(100, 9)
+    expect(ex.exhausted).toBe(true)
+    expect(ex.secs).toBeGreaterThanOrEqual(0)
+    expect(ex.loans + ex.secs).toBeCloseTo(ex.finalAssets - ex.z, 9)
+  })
+  it('order A keeps the balance sheet balanced', () => {
+    const r = bankSolve({ ...BANK_BASE, m: 20 })
+    expect(r.loans + r.secs + r.z).toBeCloseTo(r.finalAssets, 9)
+  })
+})
+
+describe('UC18 ch16 — f16-5, f16-6', () => {
+  it('policy arithmetic', () => {
+    expect(POLICY.outputChange(5)).toBe(-250)
+    expect(POLICY.outputChange(2)).toBe(-100)
+    expect(POLICY.outputChange(-2)).toBe(100)
+    expect(POLICY.outputChange(-3)).toBe(150)
+    expect(POLICY.multiplier * 50).toBe(100)
+  })
+  it('debt paths', () => {
+    const exp = [60, 71.06, 81.19, 82.99, 84.8, 86.63, 88.48, 90.35, 92.24, 94.14, 96.06, 98.01, 99.97]
+    DEBT_PATH_A.forEach((v, i) => expect(v).toBeCloseTo(exp[i], 2))
+    expect(DEBT_PATH_B[2]).toBeCloseTo(81.19, 2)
+    expect(DEBT_PATH_B[12]).toBeCloseTo(91.19, 2)
+    expect(DEBT_PATH_C[12]).toBeCloseTo(80.12, 2)
+    expect(DEBT_PATH_A[2] - DEBT_PATH_A[0]).toBeCloseTo(21.19, 2)
+  })
+})

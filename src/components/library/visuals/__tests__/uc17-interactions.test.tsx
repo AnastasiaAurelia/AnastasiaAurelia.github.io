@@ -1,0 +1,126 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import UC17Visual from '../uc17'
+import { VISUAL_IDS } from '../uc17-ids'
+
+afterEach(cleanup)
+const noBad = (c: HTMLElement) => expect(c.textContent).not.toMatch(/NaN|Infinity|[−-]0\.0+(?![0-9])/)
+const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+const setField = (label: RegExp | string, value: string) => {
+  const input = screen.getByRole('textbox', { name: label })
+  fireEvent.change(input, { target: { value } })
+  fireEvent.blur(input)
+}
+
+describe('UC17 ch1–3 — every id renders real numbers', () => {
+  for (const id of VISUAL_IDS) {
+    it(`${id} renders`, () => {
+      const { container } = render(<UC17Visual id={id} />)
+      expect(container.querySelector('figure')).not.toBeNull()
+      noBad(container)
+    })
+  }
+})
+
+describe('UC17 ch1 interactives', () => {
+  it('i1-1 defaults, classification, edge cases, reset', () => {
+    const { container } = render(<UC17Visual id="i1-1" />)
+    for (const t of ['R = $310', 'slope = 8', '+0', 'No change from reference']) expect(container.textContent).toContain(t)
+    setField(/Passengers n/, '30')
+    expect(container.textContent).toContain('Movement along the line')
+    setField(/Grant F/, '250')
+    expect(container.textContent).toContain('Shift')
+    setField(/Price p/, '12')
+    expect(container.textContent).toContain('Shift and rotation')
+    setField(/Price p/, '0')
+    expect(container.textContent).toContain('slope = 0: revenue does not depend on passengers')
+    setField(/Grant F/, '0')
+    expect(container.textContent).toContain('line passes through the origin')
+    setField(/Price p/, '20')
+    setField(/Passengers n/, '50')
+    setField(/Grant F/, '400')
+    expect(container.textContent).toContain('off the chart')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('No change from reference')
+  })
+  it('i1-2 defaults and the wrong order', () => {
+    const { container } = render(<UC17Visual id="i1-2" />)
+    expect(container.textContent).toContain('next board costs 1 kayaks')
+    click(/highest opportunity cost first/)
+    for (const t of ['80', '170', '90']) expect(container.textContent).toContain(t)
+    setField(/Boards b/, '210')
+    expect(container.textContent).toContain('frontier ends: no more boards possible')
+    setField(/Boards b/, '0')
+    noBad(container)
+  })
+})
+
+describe('UC17 ch2 interactives', () => {
+  it('i2-1 defaults and check values', () => {
+    const { container } = render(<UC17Visual id="i2-1" />)
+    for (const t of ['6.20', '57.0', 'No shift', 'No change in the equilibrium']) expect(container.textContent).toContain(t)
+    setField(/P_A/, '2')
+    for (const t of ['6.40', '54.0', '+0.20', '−3.0', 'Supply shifts left']) expect(container.textContent).toContain(t)
+    click(/Reset/)
+    setField(/P_T/, '3')
+    for (const t of ['5.40', '49.0', '−0.80', '−8.0', 'Demand shifts left']) expect(container.textContent).toContain(t)
+    noBad(container)
+  })
+  it('i2-2 ceiling default, non-binding, floor, tax', () => {
+    const { container } = render(<UC17Visual id="i2-2" />)
+    for (const t of ['75', '45', '30', '7.00', '12.00']) expect(container.textContent).toContain(t)
+    setField(/Control price K/, '6.2')
+    expect(container.textContent).toContain('The control does not bind; the market stays at P = 6.20, Q = 57.0')
+    click('Floor')
+    setField(/Control price K/, '7')
+    expect(container.textContent).toContain('12.00')
+    click('Tax')
+    setField(/Tax t/, '1')
+    for (const t of ['6.60', '5.60', '51.0', '51.00', '40 percent', '3.00']) expect(container.textContent).toContain(t)
+    click('Buyers')
+    for (const t of ['6.60', '5.60', '51.0']) expect(container.textContent).toContain(t)
+    setField(/Tax t/, '0')
+    expect(container.textContent).toContain('No tax')
+    setField(/Tax t/, '5')
+    expect(container.textContent).toContain('27.0')
+    noBad(container)
+  })
+})
+
+describe('UC17 ch3 interactives', () => {
+  it('i3-1 defaults, maximum, endpoints', () => {
+    const { container } = render(<UC17Visual id="i3-1" />)
+    for (const t of ['18.00', '−0.33', 'inelastic', '54.00', '12.00', 'raising the price raises revenue', '72.00']) expect(container.textContent).toContain(t)
+    click(/Go to maximum revenue/)
+    for (const t of ['−1.00', 'unit elastic', 'revenue is at its maximum']) expect(container.textContent).toContain(t)
+    click(/Go to choke price/)
+    expect(container.textContent).toContain('Q = 0: elasticity not defined (price is at the choke price)')
+    noBad(container)
+    setField(/Price P/, '0')
+    expect(container.textContent).toContain('price is zero: revenue is zero')
+    noBad(container)
+    click(/Reset/)
+    expect(container.textContent).toContain('18.00')
+  })
+  it('i3-2 defaults and edge cases', () => {
+    const { container } = render(<UC17Visual id="i3-2" />)
+    for (const t of ['40.7 percent', '59.3 percent', '+6.11 percent', '−8.89 percent', '−9.78 percent', '13.53 percent']) expect(container.textContent).toContain(t)
+    setField(/\|E_D\|/, '0')
+    setField(/Supply elasticity E_S/, '0')
+    expect(container.textContent).toContain('Both sides are perfectly inelastic')
+    noBad(container)
+    click(/Reset/)
+    fireEvent.click(screen.getByRole('checkbox', { name: /demand perfectly elastic/ }))
+    expect(container.textContent).toContain('0.0 percent')
+    fireEvent.click(screen.getByRole('checkbox', { name: /supply perfectly elastic/ }))
+    expect(container.textContent).toContain('Both curves are horizontal: no equilibrium after the tax')
+    noBad(container)
+    click(/Reset/)
+    setField(/\|E_D\|/, '10')
+    setField(/Supply elasticity E_S/, '10')
+    setField(/Tax as a percentage/, '30')
+    expect(container.textContent).toContain('−100 percent or more')
+    noBad(container)
+  })
+})

@@ -36,8 +36,11 @@ export function ChartPlot({
   label,
   height,
   padBottom = 0,
+  padRight = 14,
   children,
 }: {
+  /** Pixels reserved at the right of the plot box (default 14); use ~56 to draw a second y axis in the children. */
+  padRight?: number
   /** Extra pixels reserved under the tick labels (for brackets drawn below the axis); the axis title stays at the bottom. */
   padBottom?: number
   x: [number, number]
@@ -56,7 +59,7 @@ export function ChartPlot({
 }) {
   const [ref, width] = useContainerWidth(560)
   useDeclutter(ref)
-  const pad = { l: yLabel ? 62 : 46, r: 14, t: 12, b: (xLabel ? 48 : 28) + padBottom }
+  const pad = { l: yLabel ? 62 : 46, r: padRight, t: 12, b: (xLabel ? 48 : 28) + padBottom }
   const h = Math.round(height ? height(width) : Math.min(380, Math.max(240, width * 0.55)))
   const iw = Math.max(100, width - pad.l - pad.r)
   const ih = h - pad.t - pad.b

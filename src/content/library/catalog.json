@@ -1127,15 +1127,98 @@
    "courseCode": "MIT 15.871",
    "institution": "MIT OpenCourseWare",
    "title": "Thinking in Systems: Feedback, Growth and Collapse",
-   "slug": "uc10-thinking-in-systems-feedback-growth-and-collapse",
-   "status": "queued",
-   "description": "Feedback loops, stocks and flows, nonlinear dynamics, delays, system behavior.",
+   "slug": "thinking-in-systems-feedback-growth-and-collapse",
+   "status": "available",
+   "description": "A textbook built on MIT OpenCourseWare 15.871 Introduction to System Dynamics (Fall 2013, Sterman and Rahmandad, Sloan School). The sources are partial: they contain the course introduction transcript, the syllabus and readings pages, Assignments 0 to 5 with the SARS tutorial, recitation slides and student-posted examples and solutions, but no lecture notes and no text of the assigned Business Dynamics chapters, so the book is grounded in the assignments and fills definitions only where the assignments state them.",
+   "subtitle": "Stocks and flows, feedback loops, delays and nonlinear growth, from epidemics and product diffusion to the collapse of People Express.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "why-systems-thinking",
+     "title": "Why Systems Thinking? Mental Models, Feedback and Policy Resistance",
+     "summary": "Why well-meant decisions produce unintended side effects, and why structure, delays and mental models, not bad actors, generate problem behavior."
+    },
+    {
+     "n": 2,
+     "slug": "first-model-stocks-flows-feedback",
+     "title": "Building a First Model: Stocks, Flows, Equations and Units",
+     "summary": "Constructing the SARS contagion model step by step in VensimPLE: stocks, flows, auxiliaries, causal links, equations, integration, dimensional consistency and comparison with data."
+    },
+    {
+     "n": 3,
+     "slug": "epidemic-dynamics-si-sir",
+     "title": "Epidemic Dynamics: Reinforcing and Balancing Loops, from SI to SIR",
+     "summary": "Contagion and depletion loops, why contact frequency and infectivity shape the epidemic, and how adding recovery turns exponential-then-saturating growth into a rise and fall."
+    },
+    {
+     "n": 4,
+     "slug": "problem-definition-reference-modes",
+     "title": "Problem Definition, Reference Modes and Model Boundary",
+     "summary": "Stating a dynamic problem in words and graphs: time horizon, variable selection, reference modes, aggregation and the model boundary."
+    },
+    {
+     "n": 5,
+     "slug": "causal-loop-diagrams-growth-and-limits",
+     "title": "Causal Loop Diagrams: Growth, Limits and Speculative Bubbles",
+     "summary": "Drawing and reading causal loop diagrams with polarities, named reinforcing and balancing loops and delays, applied to Facebook's growth and the housing bubble."
+    },
+    {
+     "n": 6,
+     "slug": "mapping-stock-and-flow-structure",
+     "title": "Mapping Stock and Flow Structure",
+     "summary": "Distinguishing stocks from flows, assigning units, mapping physical and information networks, and challenging the clouds."
+    },
+    {
+     "n": 7,
+     "slug": "dynamics-of-accumulation",
+     "title": "The Dynamics of Accumulation: Integration and Graphical Reasoning",
+     "summary": "How flows accumulate into stocks, giving inertia, memory and delay, and how to integrate inflow and outflow graphs by hand."
+    },
+    {
+     "n": 8,
+     "slug": "goal-seeking-balancing-loops",
+     "title": "Goal-Seeking Behavior: First-Order Balancing Loops and Equilibrium",
+     "summary": "Modeling gap-closing processes such as defect elimination and Newtonian heating or cooling, with half-life, equilibrium analysis and time-step sensitivity."
+    },
+    {
+     "n": 9,
+     "slug": "delays-and-stock-management",
+     "title": "Delays and Stock Management",
+     "summary": "Material delays and their pulse response, the stock-management structure for orders and inventory, and why adjustment takes time."
+    },
+    {
+     "n": 10,
+     "slug": "diffusion-bass-s-curves",
+     "title": "Diffusion and S-Shaped Growth: The Bass Model",
+     "summary": "Adoption through advertising and word of mouth, the shift of loop dominance from reinforcing growth to balancing saturation, and the modified Bass model with a changing willing population."
+    },
+    {
+     "n": 11,
+     "slug": "learning-curves-nonlinearity-robustness",
+     "title": "Learning Curves, Nonlinear Formulations and Robustness under Extreme Conditions",
+     "summary": "The power-law learning curve and its exponent, bounded nonlinear functions, partial-model testing and extreme-condition tests."
+    },
+    {
+     "n": 12,
+     "slug": "calibration-sensitivity-model-critique",
+     "title": "Integrating, Calibrating and Critiquing a Product-Lifecycle Model",
+     "summary": "Closing the VCR model's feedback loops, calibrating parameters to history, running sensitivity analyses on diffusion and learning, and critiquing model limits."
+    },
+    {
+     "n": 13,
+     "slug": "strategy-people-express-rise-and-collapse",
+     "title": "Strategy and Collapse: The Rise and Fall of People Express",
+     "summary": "Flying a management flight simulator, then explaining the airline's growth and collapse through a one-page causal loop diagram and designing sustainable policies."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 15.871",
-     "url": "https://ocw.mit.edu/courses/15-871-introduction-to-system-dynamics-fall-2013/"
+     "label": "MIT OpenCourseWare 15.871 Introduction to System Dynamics, Fall 2013 (Profs. John Sterman, Hazhir Rahmandad)",
+     "url": "https://ocw.mit.edu/courses/15-871-introduction-to-system-dynamics-fall-2013/",
+     "note": "assignments 0-5, SARS tutorial, recitation notes, syllabus and readings pages, intro video transcript. Licensed CC BY-NC-SA (MIT OCW terms); recitation notes and examples are student-contributed."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-27"
   },
   {
    "id": "UC11",
@@ -1144,15 +1227,140 @@
    "courseCode": "MIT 18.642",
    "institution": "MIT OpenCourseWare",
    "title": "Financial Engineering from Mathematical First Principles",
-   "slug": "uc11-financial-engineering-from-mathematical-first-principles",
-   "status": "queued",
-   "description": "Mathematical finance, probability models, portfolio mathematics, financial instruments, risk.",
+   "slug": "financial-engineering-from-mathematical-first-principles",
+   "status": "available",
+   "description": "A textbook built on MIT OpenCourseWare 18.642, Topics in Mathematics with Applications in Finance (Fall 2024; Peter Kempthorne, Vasily Strela, Jake Xia and guest industry lecturers). It covers one-period models and arbitrage, probability and stochastic processes, regression and time series, PCA, counterparty risk, portfolio management, volatility, Black-Scholes and stochastic calculus. The sources are partial: Lectures 3 and 22 have no material, several application lectures exist only as transcripts or slides, and no exams are published.",
+   "subtitle": "Linear algebra, probability, regression, time series, Brownian motion and stochastic calculus applied to portfolios, rates, risk and option pricing.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "financial-terms-and-bond-math",
+     "title": "Financial Terms, Instruments and Bond Mathematics",
+     "summary": "The vocabulary of markets and the mathematics of bonds, with R as the working tool for financial time series."
+    },
+    {
+     "n": 2,
+     "slug": "linear-algebra-for-finance",
+     "title": "Linear Algebra for Finance",
+     "summary": "Vectors, matrices, eigenvalues and diagonalization as the language of portfolios and covariance, with the Fibonacci and Markov-matrix problems as worked cases."
+    },
+    {
+     "n": 3,
+     "slug": "one-period-financial-models",
+     "title": "One-Period Financial Models, Portfolios and Arbitrage",
+     "summary": "Assets, prices, returns, portfolios, contingent claims, replication, arbitrage-free markets and pricing measures in a single-period economy."
+    },
+    {
+     "n": 4,
+     "slug": "probability-theory-for-asset-pricing",
+     "title": "Probability Theory for Asset Pricing",
+     "summary": "Random variables, change of variables, normal and lognormal calculus, moment-generating functions, the law of large numbers and the central limit theorem."
+    },
+    {
+     "n": 5,
+     "slug": "stochastic-processes-i",
+     "title": "Stochastic Processes I: Random Walks and Markov Chains",
+     "summary": "Discrete-time processes: random walks with and without bias, Markov chains and transition matrices, and models of asset price dynamics."
+    },
+    {
+     "n": 6,
+     "slug": "regression-analysis",
+     "title": "Regression Analysis and Hypothesis Testing",
+     "summary": "Multiple linear regression from the least-squares setup through inference, with polynomial and Fourier fits, an ETF case study and tests of a CAPM model across periods."
+    },
+    {
+     "n": 7,
+     "slug": "linear-rates-products-and-models",
+     "title": "Linear Rates Products and Models",
+     "summary": "Interest-rate products whose payoffs are fixed or linear in rates, with the term structure and discounting, from an industry application lecture."
+    },
+    {
+     "n": 8,
+     "slug": "principal-component-analysis",
+     "title": "Principal Component Analysis in Finance",
+     "summary": "Eigen-decomposition of covariance matrices to extract the dominant factors of yield curves and portfolios, with worked R code and problems."
+    },
+    {
+     "n": 9,
+     "slug": "counterparty-risk-optimization",
+     "title": "Counterparty Risk and Margin Optimization",
+     "summary": "Value at Risk, Expected Shortfall, central clearing and bilateral margin, and the convex optimization of initial margin across a network of participants."
+    },
+    {
+     "n": 10,
+     "slug": "time-series-analysis",
+     "title": "Time Series Analysis: Stationarity and ARMA Models",
+     "summary": "Covariance stationarity, autocorrelation, autoregressive and moving-average models, Yule-Walker equations, and ARMA estimation and forecasting."
+    },
+    {
+     "n": 11,
+     "slug": "portfolio-management",
+     "title": "Portfolio Management and Portfolio Theory",
+     "summary": "Portfolio construction, the endowment model, modern portfolio theory and its limitations, an alternative to the Sharpe ratio, and crowd behavior and power laws."
+    },
+    {
+     "n": 12,
+     "slug": "brownian-motion-and-random-walk-limit",
+     "title": "Brownian Motion and the Limit of Random Walks",
+     "summary": "Brownian motion as the scaling limit of random walks, its normal density as a diffusion, drift, scaling and the two-dimensional case."
+    },
+    {
+     "n": 13,
+     "slug": "brownian-motion-functionals",
+     "title": "Brownian Motion Functionals: Reflection, Maxima, Hitting Times and Quadratic Variation",
+     "summary": "Reflected Brownian motion, the distribution of the running maximum, first hitting time densities, gambler's ruin with and without drift, and quadratic variation."
+    },
+    {
+     "n": 14,
+     "slug": "data-science-ai-biomedical-portfolios",
+     "title": "Data Science and AI for Managing Biomedical Portfolios",
+     "summary": "An application lecture on applying data science and artificial intelligence to the financing and risk management of biomedical portfolios."
+    },
+    {
+     "n": 15,
+     "slug": "volatility-modeling",
+     "title": "Volatility Modeling and Estimation",
+     "summary": "Definitions of volatility, close-to-close and range-based estimators, maximum-likelihood estimation for diffusions, and ARIMA forecasting of volatility."
+    },
+    {
+     "n": 16,
+     "slug": "prediction-markets-and-event-exchanges",
+     "title": "Event Contracts and Prediction Markets",
+     "summary": "How a federally regulated exchange dedicated to event trading is built, from an application lecture by its founder."
+    },
+    {
+     "n": 17,
+     "slug": "levy-processes-and-simulation",
+     "title": "Levy Processes, Jumps and Simulation of Paths",
+     "summary": "Levy processes as the generalization of Brownian motion, Poisson jump processes, and simulation of Brownian and Poisson paths."
+    },
+    {
+     "n": 18,
+     "slug": "risk-neutral-valuation-and-black-scholes",
+     "title": "Risk-Neutral Valuation and the Black-Scholes Equation",
+     "summary": "Yield curves and discounting, risk-neutral pricing, and the Black-Scholes equation and formula for options."
+    },
+    {
+     "n": 19,
+     "slug": "machine-learning-introduction",
+     "title": "Introduction to Machine Learning for Finance",
+     "summary": "Supervised learning by example, training and convergence, and the uses of machine learning in finance, from an application lecture."
+    },
+    {
+     "n": 20,
+     "slug": "stochastic-calculus-and-sdes",
+     "title": "Stochastic Calculus, Ito's Lemma and Stochastic Differential Equations",
+     "summary": "Ito integrals and Ito's lemma, geometric Brownian motion, stochastic differential equations with existence and uniqueness, and the Black-Scholes differential equation by hedging."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 18.642",
-     "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/"
+     "label": "MIT OpenCourseWare 18.642 Topics in Mathematics with Applications in Finance, Fall 2024",
+     "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/",
+     "note": "Lecture notes, lecture video transcripts, problem sets and readings. MIT OCW content is generally CC BY-NC-SA; third-party images are marked separately (verify per page)."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-27"
   },
   {
    "id": "UC12",
@@ -1161,15 +1369,86 @@
    "courseCode": "Yale ECON 251",
    "institution": "Yale Open Courses",
    "title": "The Mathematics of Asset Pricing and Financial Equilibrium",
-   "slug": "uc12-the-mathematics-of-asset-pricing-and-financial-equilibrium",
-   "status": "queued",
-   "description": "Financial equilibrium, intertemporal choice, asset pricing, arbitrage, risk allocation.",
+   "slug": "mathematics-of-asset-pricing-and-financial-equilibrium",
+   "status": "available",
+   "description": "A textbook following Yale ECON 251 Financial Theory (John Geanakoplos, Open Yale Courses, Fall 2009): financial equilibrium as an extension of general equilibrium, interest and present value, yield curves and arbitrage, overlapping generations, uncertainty, optional exercise and mortgages, dynamic hedging, the CAPM and the leverage cycle. The available sources are the course page and the 26 lecture pages (overviews and transcripts) only; the problem sets and exams are not in the source material, so exercises will be written as supplementary content.",
+   "subtitle": "From general equilibrium and intertemporal choice to present value, arbitrage, CAPM and the leverage cycle.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "why-finance-and-the-leverage-critique",
+     "title": "Why Finance? Financial Equilibrium as Economic Equilibrium",
+     "summary": "Frames financial theory as an extension of general equilibrium, states what standard theory (including the efficient markets hypothesis) explains well, and previews the collateral and leverage critique."
+    },
+    {
+     "n": 2,
+     "slug": "utility-endowments-and-computing-equilibrium",
+     "title": "Utilities, Endowments and the Computation of Equilibrium",
+     "summary": "Economic models as systems of simultaneous equations, supply-and-demand equilibrium, and hand or computer calculation of equilibrium prices and allocations in simple exchange economies."
+    },
+    {
+     "n": 3,
+     "slug": "efficiency-time-and-present-value-prices",
+     "title": "Efficiency, Assets and Time: Present Value Prices and the Real Rate of Interest",
+     "summary": "Edgeworth and Arrow-Debreu arguments that equilibrium is Pareto efficient, then the extension of general equilibrium to dated goods that yields present value prices and the real rate of interest."
+    },
+    {
+     "n": 4,
+     "slug": "fisher-impatience-theory-collateral-and-vocabulary",
+     "title": "Fisher's Theory of Interest, Collateral and the Vocabulary of Finance",
+     "summary": "Comparative statics of interest rates for impatience, anticipated windfalls and redistribution, plus collateral in Shakespeare and present-value definitions of basic financial instruments."
+    },
+    {
+     "n": 5,
+     "slug": "yield-forward-rates-arbitrage-dynamic-pv",
+     "title": "Yield, the Yield Curve, Arbitrage and Dynamic Present Value",
+     "summary": "Budgeting for a long-lived institution, yield, forward rates and yield-curve arbitrage, and dynamic present values computed by backward induction along the forward curve."
+    },
+    {
+     "n": 6,
+     "slug": "social-security-overlapping-generations-demography",
+     "title": "Social Security, Overlapping Generations and Demography",
+     "summary": "The overlapping generations model with land as an infinite-horizon equilibrium reduced to finitely many equations, applied to Social Security and to the link between demographics, interest rates and asset prices."
+    },
+    {
+     "n": 7,
+     "slug": "uncertainty-risk-and-rational-expectations",
+     "title": "Quantifying Uncertainty and Risk; Rational Expectations",
+     "summary": "Expectation, variance, covariance and diversification, then the rational expectations hypothesis applied to stock prices, default probabilities and hyperbolic discounting."
+    },
+    {
+     "n": 8,
+     "slug": "backward-induction-callable-bonds-mortgage-prepayment",
+     "title": "Backward Induction, Optimal Stopping and the Prepayment Option",
+     "summary": "Optimal stopping by backward induction, valuing callable bonds and the mortgage prepayment option, and modeling prepayments to value mortgages."
+    },
+    {
+     "n": 9,
+     "slug": "mortgage-securitization-and-dynamic-hedging",
+     "title": "Mortgage Securitization, Dynamic Hedging and Average Life",
+     "summary": "Securitization and tranching of mortgage pools as practiced on Wall Street, then dynamic hedging by marking to market and average-life measures of bond risk."
+    },
+    {
+     "n": 10,
+     "slug": "risk-aversion-capm-and-portfolio-theory",
+     "title": "Risk Aversion, the CAPM, the Mutual Fund Theorem and Risk Allocation",
+     "summary": "Expected utility and risk aversion, derivation of the CAPM and covariance pricing, the Mutual Fund Theorem and Sharpe ratio, and applications to testing, performance evaluation and Social Security."
+    },
+    {
+     "n": 11,
+     "slug": "leverage-cycle-and-financial-crises",
+     "title": "The Leverage Cycle, Collateral Equilibrium and the Subprime Crisis",
+     "summary": "A theory in which collateral and default are endogenous, used to explain leverage cycles, the 2007-09 subprime crisis and crashes."
+    }
+   ],
    "sources": [
     {
-     "label": "Yale Open Courses Yale ECON 251",
-     "url": "https://oyc.yale.edu/economics/econ-251"
+     "label": "Yale ECON 251: Financial Theory (Open Yale Courses)",
+     "url": "https://oyc.yale.edu/economics/econ-251",
+     "note": "Prof. John Geanakoplos, Fall 2009. Open Yale Courses content is generally licensed CC BY-NC-SA 3.0 (verify on the site before publication)."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-29"
   },
   {
    "id": "UC13",
@@ -1178,15 +1457,98 @@
    "courseCode": "MIT 15.402",
    "institution": "MIT OpenCourseWare",
    "title": "Corporate Finance and the Architecture of Capital",
-   "slug": "uc13-corporate-finance-and-the-architecture-of-capital",
-   "status": "queued",
-   "description": "Capital structure, corporate valuation, financing decisions, investment decisions.",
+   "slug": "corporate-finance-and-the-architecture-of-capital",
+   "status": "available",
+   "description": "A textbook that follows MIT 15.402 Finance Theory II (Sloan School, Spring 2003, Profs. Dirk Jenter and Katharina Lewellen) through its financing module (funding needs, capital structure, payout) and valuation module (free cash flows, WACC and APV, real options, company valuation). It is built from the OCW lecture slides, case handouts and exams; it does not cover the announced third module (corporate governance, risk management), which has no materials in the sources, and most full case texts and their solutions are absent.",
+   "subtitle": "Funding needs, capital structure, payout, project and company valuation, WACC and APV, and real options, built from first principles and cases.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "financing-needs-and-forecasting",
+     "title": "The Balance Sheet View of the Firm and Forecasting Funding Needs",
+     "summary": "Corporate finance as investment and financing policy, how industries' balance sheets differ, and how to forecast external funding needs with a plug and the sustainable growth rate."
+    },
+    {
+     "n": 2,
+     "slug": "modigliani-miller-and-leverage",
+     "title": "Capital Structure I: Modigliani-Miller, Leverage and the Cost of Capital",
+     "summary": "The benchmark irrelevance theorem proved three ways, with the effect of leverage on equity risk, beta and required returns, and the WACC fallacy."
+    },
+    {
+     "n": 3,
+     "slug": "taxes-distress-and-tradeoff-theory",
+     "title": "Capital Structure II: Taxes, Financial Distress and the Trade-Off Theory",
+     "summary": "How the interest tax shield, personal taxes and direct, indirect and overhang costs of distress combine into the static trade-off theory of optimal leverage."
+    },
+    {
+     "n": 4,
+     "slug": "debt-policy-cases-ust-massey-ferguson",
+     "title": "Applying the Trade-Off Theory: Debt Policy at UST and Massey-Ferguson",
+     "summary": "The target capital structure approach worked on two cases: a debt-averse, high-margin firm considering a recapitalization and an over-levered cyclical manufacturer."
+    },
+    {
+     "n": 5,
+     "slug": "information-agency-and-pecking-order",
+     "title": "Capital Structure III: Asymmetric Information, Agency Costs and the Pecking Order",
+     "summary": "Why managers with private information issue equity reluctantly, how agency problems and free cash flow shape financing, and what the pecking order predicts for leverage."
+    },
+    {
+     "n": 6,
+     "slug": "financing-wrap-up",
+     "title": "Integrating the Financing Decision",
+     "summary": "A review that fits forecasting, MM, trade-off, pecking-order and agency views into one framework and shows when each applies."
+    },
+    {
+     "n": 7,
+     "slug": "payout-policy-and-intel-case",
+     "title": "Dividend and Payout Policy",
+     "summary": "Dividends and repurchases, dividend irrelevance and its tax, signaling and free-cash-flow departures, tested on Intel's 1992 financing choices; closes Part I with the practice midterm."
+    },
+    {
+     "n": 8,
+     "slug": "free-cash-flows-and-project-valuation",
+     "title": "Valuing Projects: Incremental Free Cash Flows and Risk",
+     "summary": "NPV versus IRR and comparables, how to build incremental after-tax free cash flows without double counting financing, and the first look at risk-adjusted discount rates via Ameritrade."
+    },
+    {
+     "n": 9,
+     "slug": "wacc-and-apv",
+     "title": "The Cost of Capital: WACC, Asset Betas and Adjusted Present Value",
+     "summary": "Derivation of WACC from first principles, estimating discount rates by unlevering and relevering comparable betas, and valuation by components with APV."
+    },
+    {
+     "n": 10,
+     "slug": "wacc-apv-cases-dixon-diamond",
+     "title": "Applying WACC and APV: Dixon and Diamond Chemicals",
+     "summary": "Using FCF, WACC and APV on an acquisition (Dixon) and a plant modernization (Diamond), including when WACC and APV disagree and how to extend APV."
+    },
+    {
+     "n": 11,
+     "slug": "real-options",
+     "title": "Real Options: Valuing Managerial Flexibility",
+     "summary": "Option-pricing review, identifying expansion, abandonment and timing options in projects, and valuing them with decision trees and Black-Scholes, applied to MW Petroleum."
+    },
+    {
+     "n": 12,
+     "slug": "valuing-companies",
+     "title": "Valuing a Company: Terminal Values, Multiples and Acquisitions",
+     "summary": "Terminal values, comparables and multiples, and whole-company valuation in acquisitions and leveraged transactions, applied to Cooper Industries and Southland."
+    },
+    {
+     "n": 13,
+     "slug": "valuation-wrap-up-and-final-exam",
+     "title": "Wrap-Up of Valuation and the Final Examination",
+     "summary": "Consolidates FCF, WACC/APV, real options and multiples into one valuation toolkit, and tests the whole course with the Asteroid Pictures final."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 15.402",
-     "url": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/"
+     "label": "MIT OpenCourseWare 15.402 Finance Theory II, Spring 2003",
+     "url": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/",
+     "note": "MIT OCW content, Creative Commons license per the OCW site (BY-NC-SA unless the page states otherwise); some exams and solutions are marked 'used with permission' from other professors."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-29"
   },
   {
    "id": "UC14",
@@ -1247,15 +1609,139 @@
    "courseCode": "MIT 14.01SC",
    "institution": "MIT OpenCourseWare",
    "title": "The Economics of Individual Decisions",
-   "slug": "uc17-the-economics-of-individual-decisions",
-   "status": "queued",
-   "description": "Supply and demand, elasticity, consumer choice, production, market structures, welfare.",
+   "slug": "the-economics-of-individual-decisions",
+   "status": "available",
+   "description": "A full-length textbook following MIT OpenCourseWare 14.01SC Principles of Microeconomics (Fall 2011, taught by Prof. Jonathan Gruber): supply and demand and elasticity, consumer theory, production and costs, perfect competition, monopoly and oligopoly, welfare economics, and the course's later topics (factor and capital markets, trade, uncertainty, equity and social insurance). Built from the OCW lecture transcripts, recitations, problem sets with solutions, exams, and the Rittenberg-Tregarthen open textbook; the Perloff textbook used at MIT is not available, and the lecture slides/some problem texts are partial or removed for copyright.",
+   "subtitle": "Supply and demand, consumer choice, production, market structures and welfare — a first course in microeconomics.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "economics-as-the-study-of-choice",
+     "title": "Economics as the Study of Choice: Scarcity, Models and Trade-offs",
+     "summary": "What microeconomics studies, why scarcity forces choice, and how models, graphs and the positive/normative distinction frame the rest of the book."
+    },
+    {
+     "n": 2,
+     "slug": "supply-and-demand-and-market-equilibrium",
+     "title": "Supply, Demand and Market Equilibrium",
+     "summary": "Demand and supply curves, equilibrium price and quantity, shifts from shocks, and the efficiency cost of price controls and taxes."
+    },
+    {
+     "n": 3,
+     "slug": "elasticity",
+     "title": "Elasticity: Measuring Responsiveness of Demand and Supply",
+     "summary": "Price, income and cross-price elasticities, their determinants, their link to revenue and tax burden, and how they are estimated."
+    },
+    {
+     "n": 4,
+     "slug": "preferences-and-utility",
+     "title": "Consumer Preferences and Utility",
+     "summary": "Axioms of rational preference, indifference curves, utility functions, marginal utility and the marginal rate of substitution."
+    },
+    {
+     "n": 5,
+     "slug": "budget-constraints-and-utility-maximization",
+     "title": "Budget Constraints and Utility Maximization",
+     "summary": "The budget line, the tangency condition MRS = price ratio, corner solutions, and demand functions derived from constrained optimization."
+    },
+    {
+     "n": 6,
+     "slug": "deriving-demand-curves-income-and-substitution",
+     "title": "Deriving Demand Curves: Income and Substitution Effects",
+     "summary": "From changes in income and price to Engel curves and demand curves, and the decomposition of price effects into income and substitution effects."
+    },
+    {
+     "n": 7,
+     "slug": "applying-consumer-theory-labor-supply",
+     "title": "Applying Consumer Theory: Labor Supply and Child Labor",
+     "summary": "The labor-leisure choice, income and substitution effects on hours worked, backward-bending labor supply, and a child-labor application."
+    },
+    {
+     "n": 8,
+     "slug": "production-and-cost-minimization",
+     "title": "Production Functions, Costs and Cost Minimization",
+     "summary": "Production functions, isoquants, returns to scale, short- and long-run cost curves, and the cost-minimizing input mix via isoquant-isocost tangency."
+    },
+    {
+     "n": 9,
+     "slug": "perfect-competition",
+     "title": "Perfect Competition: Short-Run and Long-Run Firm and Industry Behaviour",
+     "summary": "Profit maximization where marginal revenue equals marginal cost, the shutdown rule, short-run supply, entry and exit, and the long-run zero-profit industry supply curve."
+    },
+    {
+     "n": 10,
+     "slug": "do-firms-maximize-profits",
+     "title": "Do Firms Maximize Profits? Principals, Agents and Corporate Behaviour",
+     "summary": "The profit-maximization assumption examined against real firm behaviour: ownership, managers, executive compensation and other departures."
+    },
+    {
+     "n": 11,
+     "slug": "welfare-economics-surplus-and-efficiency",
+     "title": "Welfare Economics: Consumer and Producer Surplus, Efficiency and Deadweight Loss",
+     "summary": "Measuring well-being with consumer and producer surplus, efficiency of competitive equilibrium, and the deadweight loss of price controls, taxes and subsidies."
+    },
+    {
+     "n": 12,
+     "slug": "monopoly-and-price-discrimination",
+     "title": "Monopoly and Price Discrimination",
+     "summary": "Monopolist pricing with marginal revenue, the deadweight loss of market power, natural monopoly regulation and price discrimination."
+    },
+    {
+     "n": 13,
+     "slug": "oligopoly-and-game-theory",
+     "title": "Oligopoly and Strategic Interaction: Game Theory, Cournot and Bertrand",
+     "summary": "Strategic behaviour among few firms: prisoner dilemma, Nash equilibrium, Cournot quantity competition, collusion and cartels, price competition."
+    },
+    {
+     "n": 14,
+     "slug": "factor-markets-labor-and-monopsony",
+     "title": "Factor Markets: Labor Demand, Monopsony and the Minimum Wage",
+     "summary": "Firms as demanders of labor, equilibrium wages in competitive factor markets, monopsony power, and the minimum wage."
+    },
+    {
+     "n": 15,
+     "slug": "capital-markets-interest-and-intertemporal-choice",
+     "title": "Capital Markets, Interest Rates and Intertemporal Choice",
+     "summary": "Where capital comes from: savings, interest rates, present value, investment decisions and the market for loanable funds."
+    },
+    {
+     "n": 16,
+     "slug": "international-trade",
+     "title": "International Trade: Comparative Advantage, Gains from Trade and Trade Policy",
+     "summary": "Why countries trade, comparative advantage and the production possibilities frontier, welfare effects of trade, and tariffs and quotas."
+    },
+    {
+     "n": 17,
+     "slug": "decision-making-under-uncertainty",
+     "title": "Decision-Making Under Uncertainty: Expected Utility, Risk Aversion and Insurance",
+     "summary": "Lotteries, expected value and expected utility, attitudes toward risk, risk premia, insurance and diversification."
+    },
+    {
+     "n": 18,
+     "slug": "equity-efficiency-and-redistribution",
+     "title": "Equity, Efficiency and Government Redistribution",
+     "summary": "Social welfare functions, the equity-efficiency trade-off, the leaky bucket, and how taxes and transfer programs redistribute income."
+    },
+    {
+     "n": 19,
+     "slug": "social-insurance-and-healthcare-economics",
+     "title": "Social Insurance and the Economics of Health Care",
+     "summary": "Why government provides insurance, adverse selection and moral hazard, US social insurance programs, and health insurance markets."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 14.01SC",
-     "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/"
+     "label": "MIT OpenCourseWare 14.01SC Principles of Microeconomics, Fall 2011",
+     "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/",
+     "note": "Creative Commons BY-NC-SA 4.0 (MIT OpenCourseWare terms)"
+    },
+    {
+     "label": "Rittenberg & Tregarthen, Principles of Microeconomics (open textbook)",
+     "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/",
+     "note": "Creative Commons licensed open textbook supplied in the OCW course via the Saylor Foundation (CC BY-NC-SA)"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-29"
   },
   {
    "id": "UC18",
@@ -1264,15 +1750,122 @@
    "courseCode": "MIT 14.02",
    "institution": "MIT OpenCourseWare",
    "title": "The Mathematics Behind the Global Economy",
-   "slug": "uc18-the-mathematics-behind-the-global-economy",
-   "status": "queued",
-   "description": "GDP, inflation, unemployment, monetary policy, fiscal policy, economic growth.",
+   "slug": "mathematics-behind-the-global-economy",
+   "status": "available",
+   "description": "A textbook following MIT OpenCourseWare 14.02 Principles of Macroeconomics (Spring 2014, Prof. Francesco Giavazzi): seven lectures on financial-crisis models (leverage, Holmstrom-Tirole, Diamond-Dybvig, Kiyotaki-Moore), then national accounts, IS-LM, the medium run, the open economy, fiscal and monetary policy. The OCW release has no lecture videos or transcripts and no textbook text, so coverage of lectures 8-24 rests on slide notes, problem sets with solutions and exams; economic growth appears only as a Solow-model exam question, and CPI measurement only through exam definitions.",
+   "subtitle": "Banks and leverage, GDP, the IS-LM and AS-AD models, inflation and unemployment, open-economy, fiscal and monetary policy, and growth - from first principles.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "balance-sheets-and-leverage",
+     "title": "Balance Sheets, Leverage and the Fragility of Banks",
+     "summary": "How balance sheets, leverage, default probability, value at risk and fire-sale leverage cycles turn small asset losses into bank failure."
+    },
+    {
+     "n": 2,
+     "slug": "moral-hazard-and-bank-monitoring",
+     "title": "Why Banks Exist: Moral Hazard and the Holmstrom-Tirole Model",
+     "summary": "A financial system channels savings to projects, and banks that monitor entrepreneurs relax the pledgeable-income constraint that otherwise blocks investment."
+    },
+    {
+     "n": 3,
+     "slug": "maturity-transformation-and-bank-runs",
+     "title": "Maturity Transformation, Liquidity and Bank Runs: The Diamond-Dybvig Model",
+     "summary": "Banks turn liquid deposits into illiquid long-term investment; the same transformation creates self-fulfilling runs that deposit insurance or suspension can prevent."
+    },
+    {
+     "n": 4,
+     "slug": "liquidity-shocks-and-supervision",
+     "title": "Liquidity Shocks, Inside versus Outside Liquidity and Banking Supervision",
+     "summary": "Why diversified banks matter, why private liquidity can fall short, and how time inconsistency of bailouts motivates regulation and supervision."
+    },
+    {
+     "n": 5,
+     "slug": "collateral-leverage-and-amplification",
+     "title": "Collateral Constraints and the Amplification of Shocks: The Kiyotaki-Moore Model",
+     "summary": "Borrowing against collateral makes net worth the binding constraint, so a small shock to entrepreneurs' wealth is amplified and made persistent through land prices."
+    },
+    {
+     "n": 6,
+     "slug": "measuring-output-gdp",
+     "title": "Measuring Output: GDP, Value Added, Real GDP and Chain Indexes",
+     "summary": "GDP defined three ways (final goods, value added, incomes), the nominal-real distinction and why chain weighting is used."
+    },
+    {
+     "n": 7,
+     "slug": "goods-market-and-multiplier",
+     "title": "The Goods Market, the Keynesian Multiplier and the Paradox of Saving",
+     "summary": "Output determined by demand with fixed prices: consumption function, equilibrium output, multipliers for G and T, the balanced-budget multiplier, and the stimulus application."
+    },
+    {
+     "n": 8,
+     "slug": "is-lm-model",
+     "title": "Financial Markets and the IS-LM Model",
+     "summary": "Adding money demand and an investment-interest link to the goods market yields the IS and LM curves, policy multipliers and the liquidity trap."
+    },
+    {
+     "n": 9,
+     "slug": "labor-market-and-natural-rate",
+     "title": "The Labor Market, Wage and Price Setting and the Natural Rate of Unemployment",
+     "summary": "Labor-force measurement and worker flows, then wage setting and price setting jointly determine the natural rate of unemployment and the real wage."
+    },
+    {
+     "n": 10,
+     "slug": "aggregate-supply-and-demand",
+     "title": "Aggregate Supply and Aggregate Demand: From the Short Run to the Medium Run",
+     "summary": "Combining the wage-price AS relation with IS-LM aggregate demand to trace shocks and policies through the short run to the medium-run equilibrium."
+    },
+    {
+     "n": 11,
+     "slug": "inflation-and-phillips-curve",
+     "title": "Inflation, Expectations and the Phillips Curve",
+     "summary": "The AS relation rewritten as an expectations-augmented Phillips curve, the role of expected inflation and anchoring, and disinflation experiments."
+    },
+    {
+     "n": 12,
+     "slug": "external-accounts-and-interest-parity",
+     "title": "The Open Economy I: External Accounts, Exchange Rates and Interest Parity",
+     "summary": "Trade balance, current account and net foreign assets, real and nominal exchange rates, and uncovered interest parity."
+    },
+    {
+     "n": 13,
+     "slug": "exchange-rate-regimes-and-mundell-fleming",
+     "title": "The Open Economy II: The Mundell-Fleming Model, Fixed and Flexible Exchange Rates and the Trilemma",
+     "summary": "Goods-market equilibrium with net exports, IS-LM-UIP under floating and fixed rates, devaluation, currency unions and the policy trilemma."
+    },
+    {
+     "n": 14,
+     "slug": "fiscal-policy-and-public-debt",
+     "title": "Fiscal Policy: Intertemporal Budgets, Ricardian Equivalence and Debt Dynamics",
+     "summary": "Present values and intertemporal budget constraints, Ricardian equivalence and its limits, liquidity constraints, expansionary contractions, the debt-to-GDP law of motion and tax smoothing."
+    },
+    {
+     "n": 15,
+     "slug": "monetary-policy-and-time-inconsistency",
+     "title": "Monetary Policy: Time Inconsistency, the Inflation Bias, the Taylor Rule and Unconventional Policy",
+     "summary": "A central bank loss function yields the discretionary, rational-expectations and commitment solutions; the Taylor rule, the zero lower bound and quantitative easing complete the toolkit."
+    },
+    {
+     "n": 16,
+     "slug": "the-crisis-through-the-models",
+     "title": "The 2007-13 Crisis through the Models: Origins, Deleveraging and Policy Response",
+     "summary": "The financial-market models of Part 1 and the macro models of Part 2 are combined to explain the origin of the crisis, the deleveraging that followed and the legacy of debt."
+    },
+    {
+     "n": 17,
+     "slug": "economic-growth-solow-model",
+     "title": "Economic Growth: The Solow Model with Population Growth",
+     "summary": "Capital accumulation, the steady state, convergence, the golden-rule saving rate and the effect of population growth, as tested in the course exams."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 14.02",
-     "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2014/"
+     "label": "MIT OpenCourseWare 14.02 Principles of Macroeconomics, Spring 2014 (Prof. Francesco Giavazzi)",
+     "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2014/",
+     "note": "lecture notes and slides, problem sets and solutions, quizzes and solutions. Licensed CC BY-NC-SA; third-party figures inside the PDFs are excluded from the license."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-29"
   },
   {
    "id": "UC19",

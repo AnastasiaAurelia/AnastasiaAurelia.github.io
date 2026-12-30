@@ -582,14 +582,15 @@ export function StrictSliderField({
   const [nonce, setNonce] = useState(0)
   const { min, max, onChange } = props
   const judge = (raw: string): boolean => {
-    const v = Number(raw.replace(/[,$\s]/g, '').replace('−', '-'))
+    // Typed text is in field units (percent when inputScale = 100); min/max are stored units.
+    const v = Number(raw.replace(/[,$\s%]/g, '').replace('−', '-')) / (props.inputScale ?? 1)
     if (invalidMessage && (raw.trim() === '' || !Number.isFinite(v))) {
       setError(invalidMessage)
       setNonce((n) => n + 1)
       return true
     }
     if (raw.trim() !== '' && Number.isFinite(v) && (v < min - 1e-9 || v > max + 1e-9)) {
-      setError(message ?? `${name} must be between ${fmtTrim(min)} and ${fmtTrim(max)}`)
+      setError(message ?? `${name} must be between ${fmtTrim(min * (props.inputScale ?? 1))} and ${fmtTrim(max * (props.inputScale ?? 1))}`)
       setNonce((n) => n + 1)
       return true
     }

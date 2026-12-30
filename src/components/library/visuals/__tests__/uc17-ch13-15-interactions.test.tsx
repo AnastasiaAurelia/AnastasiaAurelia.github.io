@@ -1,0 +1,156 @@
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import UC17Visual from '../uc17'
+import { VISUAL_IDS } from '../uc17-ids'
+
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
+const noBad = (c: HTMLElement) => expect((c.textContent ?? '').replace(/elasticity undefined/g, '')).not.toMatch(/NaN|Infinity|undefined|[−-]0\.0+(?![0-9])/)
+const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+const setField = (label: RegExp | string, value: string) => {
+  const input = screen.getByRole('textbox', { name: label })
+  fireEvent.change(input, { target: { value } })
+  fireEvent.blur(input)
+}
+const has = (c: HTMLElement, ...t: string[]) => t.forEach((s) => expect(c.textContent).toContain(s))
+
+describe('UC17 ch13–15: every id renders', () => {
+  const ids = VISUAL_IDS.filter((i) => /^[fi]1[345]-/.test(i))
+  it('has 20 ids', () => expect(ids.length).toBe(20))
+  for (const id of ids) {
+    it(`${id} renders without NaN`, () => {
+      const { container } = render(<UC17Visual id={id} />)
+      expect(container.querySelector('svg')?.getAttribute('role')).toBe('img')
+      noBad(container)
+    })
+  }
+})
+
+describe('UC17 ch13 interactives', () => {
+  it('i13-1 defaults, cost change, overlays, edge cases, reset', () => {
+    const { container } = render(<UC17Visual id="i13-1" />)
+    has(container, '35.00', '45.00', '1225.00', '40.00', '1600.00', '66.7% of competitive output 120.00')
+    fireEvent.click(within(screen.getByRole('group', { name: 'Cartel overlay' })).getByRole('button', { name: 'On' }))
+    fireEvent.click(within(screen.getByRole('group', { name: 'Stackelberg overlay' })).getByRole('button', { name: 'On' }))
+    has(container, 'Cartel Q_m', '3600.00', '1800.00 each if split equally', 'Stackelberg q_A (Alpha leads)', '900.00')
+    setField(/Beta's marginal cost c_B/, '25')
+    has(container, '45.00', '30.00', '55.00', '2025.00', '900.00', 'joint profit is maximized with all output from the lower-cost firm')
+    noBad(container)
+    setField(/Beta's marginal cost c_B/, '70')
+    has(container, "Beta's cost is at or above Alpha's monopoly price")
+    setField(/Beta's output guess g/, '125')
+    has(container, "Alpha's best response is to produce nothing")
+    click(/Reset/)
+    has(container, '1225.00')
+  })
+  it('i13-1 step and run', () => {
+    vi.useFakeTimers()
+    const { container } = render(<UC17Visual id="i13-1" />)
+    click(/^Step$/)
+    has(container, 'Step 1:')
+    click(/^Step$/)
+    has(container, 'Step 2:', 'distance to equilibrium')
+    click(/^Run$/)
+    for (let k = 0; k < 10; k++)
+      act(() => {
+        vi.advanceTimersByTime(500)
+      })
+    has(container, 'Step 12:')
+    noBad(container)
+  })
+  it('i13-1 drag handle moves with arrow keys', () => {
+    const { container } = render(<UC17Visual id="i13-1" />)
+    const handle = screen.getByRole('slider', { name: /Beta's output \(guess\)/ })
+    fireEvent.keyDown(handle, { key: 'ArrowUp' })
+    expect(handle.getAttribute('aria-valuenow')).toBe('50.5')
+    has(container, '34.75')
+    fireEvent.keyDown(handle, { key: 'ArrowDown', shiftKey: true })
+    expect(handle.getAttribute('aria-valuenow')).toBe('40.5')
+  })
+  it('i13-1 no production', () => {
+    const { container } = render(<UC17Visual id="i13-1" />)
+    setField(/Alpha's marginal cost c_A/, '100')
+    setField(/Beta's marginal cost c_B/, '100')
+    setField(/Demand intercept a/, '60')
+    has(container, 'No production: marginal cost is at or above the highest price any buyer will pay.')
+    noBad(container)
+  })
+  it('i13-2 defaults, n = 5, c ≥ a, reset', () => {
+    const { container } = render(<UC17Visual id="i13-2" />)
+    has(container, '40.00', '80.00', '50.00', '1600.00', '3200.00', '800.00', '11.11% of maximum surplus 7200.00', '0.8000', '−0.6250', '✓')
+    setField(/Number of firms n/, '5')
+    has(container, '30.00', '0.6667', '−0.3000', 'Inelastic market demand is possible')
+    setField(/Marginal cost c/, '100')
+    setField(/Demand intercept a/, '60')
+    has(container, 'No trade: marginal cost is at or above the highest price any buyer will pay.')
+    noBad(container)
+    click(/Reset/)
+    has(container, '11.11%')
+  })
+})
+
+describe('UC17 ch14 interactives', () => {
+  it('i14-1 defaults, floors, edge cases, reset', () => {
+    const { container } = render(<UC17Visual id="i14-1" />)
+    has(container, '48.00', '36.00', '18.00', '100.0%', '484.00', '374.00', 'demand-limited', '+8.00')
+    setField(/Minimum wage/, '10.5')
+    has(container, 'supply-limited', '630.00', '220.50', '13.50', 'The floor does not bind in the competitive market.')
+    setField(/Minimum wage/, '20')
+    has(container, 'This floor is above the harmless range')
+    setField(/Minimum wage/, '40')
+    has(container, 'No one is hired')
+    noBad(container)
+    setField(/Minimum wage/, '5')
+    has(container, 'The floor does not bind in the monopsony.')
+    click(/Reset/)
+    has(container, '484.00')
+  })
+  it('i14-1 lowering a keeps c below a', () => {
+    const { container } = render(<UC17Visual id="i14-1" />)
+    setField(/Lowest supply wage c/, '20')
+    setField(/MRP intercept a/, '20')
+    noBad(container)
+    expect((screen.getByRole('textbox', { name: /Lowest supply wage c/ }) as HTMLInputElement).value).toBe('19')
+  })
+})
+
+describe('UC17 ch15 interactives', () => {
+  it('i15-1 defaults, rates, edge cases, reset', () => {
+    const { container } = render(<UC17Visual id="i15-1" />)
+    has(container, '20,000.00', '60,000.00', '210,348.65', '188,921.57', '21,427.08', '6.28%')
+    setField(/Interest rate/, '0')
+    has(container, '20,000.00', '60,000.00')
+    noBad(container)
+    setField(/Early years E/, '25')
+    has(container, 'Break-even rate: none (early saver wins at every positive rate)')
+    setField(/Horizon H/, '20')
+    has(container, 'Early years reduced to keep the late saver in the race.')
+    click(/Reset/)
+    has(container, '6.28%')
+  })
+  it('i15-2 defaults, presets, edge cases', () => {
+    const { container } = render(<UC17Visual id="i15-2" />)
+    has(container, '30,000.00', '33,000.00', '36,300.00', '28,603.88', '−1,396.12', '+1,396.12', 'effects cancel: saving unchanged', 'saver')
+    click(/substitution dominates/)
+    has(container, '25,798.00', '−2,773.43', '+1,351.32', 'substitution effect dominates: saving rises')
+    click(/income dominates/)
+    has(container, '30,017.03', '−697.66', '+1,411.55', 'income effect dominates: saving falls')
+    setField(/New rate i1/, '10')
+    has(container, 'Rates equal: no change.')
+    setField(/Income now y1/, '0')
+    setField(/Income next period y2/, '0')
+    has(container, 'No income: nothing to allocate.')
+    noBad(container)
+    click(/Reset/)
+    has(container, '28,603.88')
+  })
+  it('i15-2 borrower label', () => {
+    const { container } = render(<UC17Visual id="i15-2" />)
+    setField(/Income now y1/, '0')
+    setField(/Income next period y2/, '60000')
+    has(container, 'borrower: both effects reduce c1')
+    noBad(container)
+  })
+})
