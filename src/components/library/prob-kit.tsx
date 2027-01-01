@@ -61,7 +61,8 @@ export function ChartPlot({
   useDeclutter(ref)
   const pad = { l: yLabel ? 62 : 46, r: padRight, t: 12, b: (xLabel ? 48 : 28) + padBottom }
   const h = Math.round(height ? height(width) : Math.min(380, Math.max(240, width * 0.55)))
-  const iw = Math.max(100, width - pad.l - pad.r)
+  // Floor of 60 px (not larger): a bigger floor pushes the right padding, where annotations live, outside the svg.
+  const iw = Math.max(60, width - pad.l - pad.r)
   const ih = h - pad.t - pad.b
   const sx = (v: number) => pad.l + ((v - x[0]) / (x[1] - x[0])) * iw
   const sy = (v: number) => pad.t + (1 - (v - y[0]) / (y[1] - y[0])) * ih

@@ -7,10 +7,10 @@ const chapters = import.meta.glob('/src/content/library/*/*.md', { query: '?raw'
 const visualIds = import.meta.glob('/src/components/library/visuals/*-ids.ts', { import: 'VISUAL_IDS', eager: true }) as Record<string, readonly string[]>
 
 describe('University Library catalog', () => {
-  it('lists all 71 registered resources across 15 volumes', () => {
-    expect(LIBRARY.resources).toHaveLength(71)
+  it('lists all 72 registered resources (71 curriculum + UC64) across 15 volumes', () => {
+    expect(LIBRARY.resources).toHaveLength(72)
     expect(LIBRARY.volumes).toHaveLength(15)
-    expect(new Set(LIBRARY.resources.map((r) => r.slug)).size).toBe(71)
+    expect(new Set(LIBRARY.resources.map((r) => r.slug)).size).toBe(72)
   })
 
   it('links only resources whose chapters all exist', () => {

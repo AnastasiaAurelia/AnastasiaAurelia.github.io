@@ -2122,15 +2122,104 @@
    "courseCode": "MIT 6.002",
    "institution": "MIT OpenCourseWare",
    "title": "Electronic Circuits from First Principles",
-   "slug": "uc29-electronic-circuits-from-first-principles",
-   "status": "queued",
-   "description": "Ohm's law, Kirchhoff's laws, circuit analysis, RC/RLC circuits, amplifiers, transistors.",
+   "slug": "electronic-circuits-from-first-principles",
+   "status": "available",
+   "description": "A complete first course in circuits and electronics following MIT 6.002 Circuits and Electronics (Prof. Anant Agarwal, Spring 2007): lumped abstraction, circuit analysis, the digital abstraction and MOS gates, nonlinear and small-signal analysis, amplifiers, first- and second-order circuits, sinusoidal steady state, filters, op-amps, and energy and power. Built from the OCW lecture transcripts and notes, homework, labs and past exams; the course textbook (Agarwal and Lang) and all assignment/exam solutions are not part of the sources, so worked solutions are derived independently. Lecture 24 exists only as slides and demos, and recitations are not available.",
+   "subtitle": "From Ohm's law and Kirchhoff's laws to MOSFET amplifiers, RC/RLC circuits, op-amps and power in CMOS.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "lumped-abstraction-ohm-kirchhoff",
+     "title": "The Lumped Circuit Abstraction, Ohm's Law and Kirchhoff's Laws",
+     "summary": "How Maxwell's equations are tamed into lumped elements, and how Ohm's law, KVL and KCL then govern every resistive network."
+    },
+    {
+     "n": 2,
+     "slug": "node-method-superposition-thevenin-norton",
+     "title": "Circuit Analysis: KVL/KCL Method, Nodal Analysis, Superposition, Thevenin and Norton",
+     "summary": "Systematic solution of linear resistive networks by KVL/KCL and the node method, then simplification by linearity, superposition and Thevenin/Norton equivalents."
+    },
+    {
+     "n": 3,
+     "slug": "digital-abstraction-and-mos-switch",
+     "title": "The Digital Abstraction and the MOS Switch Gate",
+     "summary": "Why discretizing voltages gives the static discipline and noise margins, and how MOSFET switch (S) and switch-resistor (SR) models build logic gates."
+    },
+    {
+     "n": 4,
+     "slug": "nonlinear-circuits-and-incremental-analysis",
+     "title": "Nonlinear Circuits and Incremental (Small-Signal) Analysis",
+     "summary": "Graphical and analytical solution of networks containing nonlinear resistors, and linearization around an operating point to get small-signal behaviour."
+    },
+    {
+     "n": 5,
+     "slug": "dependent-sources-and-mosfet-amplifiers",
+     "title": "Dependent Sources, Analog Amplification and the MOSFET Amplifier",
+     "summary": "Dependent sources as the model of gain, the MOSFET SCS (saturation) model, and the large-signal behaviour of the MOSFET inverting amplifier."
+    },
+    {
+     "n": 6,
+     "slug": "amplifier-bias-and-small-signal-models",
+     "title": "Amplifier Biasing, Small-Signal Analysis and Small-Signal Circuit Models",
+     "summary": "Choosing an operating point, deriving the small-signal gain by incremental analysis, and replacing devices by small-signal circuit models."
+    },
+    {
+     "n": 7,
+     "slug": "capacitors-first-order-circuits-and-delay",
+     "title": "Capacitors, First-Order Circuits and Digital Circuit Speed",
+     "summary": "Capacitor physics and the RC step response, intuitive first-order analysis, and gate delay as an RC phenomenon."
+    },
+    {
+     "n": 8,
+     "slug": "state-memory-inductors-and-lc-circuits",
+     "title": "State, Digital Memory, Inductors and Undamped LC Circuits",
+     "summary": "Memory as stored state in capacitors, inductors and their energy, and the oscillation of an ideal LC network."
+    },
+    {
+     "n": 9,
+     "slug": "second-order-rlc-circuits",
+     "title": "Second-Order RLC Circuits: Damping, Transients and Resonance",
+     "summary": "Natural response of series and parallel RLC networks: underdamped, critically damped and overdamped solutions, damping ratio and Q."
+    },
+    {
+     "n": 10,
+     "slug": "sinusoidal-steady-state-impedance-and-filters",
+     "title": "Sinusoidal Steady State, the Impedance Model and Filters",
+     "summary": "Complex exponential analysis, impedance and transfer functions, frequency response, filters, Q and the tuned radio."
+    },
+    {
+     "n": 11,
+     "slug": "operational-amplifiers",
+     "title": "The Operational Amplifier: Abstraction and Circuits",
+     "summary": "The ideal op-amp as a new abstraction, negative feedback, inverting and non-inverting amplifiers, summers, integrators and differentiators."
+    },
+    {
+     "n": 12,
+     "slug": "positive-feedback-and-mixed-signal-systems",
+     "title": "Positive Feedback, Comparators, Oscillators and Mixed-Signal Systems",
+     "summary": "Op-amps with positive feedback (Schmitt trigger, relaxation oscillator) and the analog/digital interface of a complete audio playback system."
+    },
+    {
+     "n": 13,
+     "slug": "energy-power-and-cmos",
+     "title": "Energy and Power in Circuits and CMOS Logic",
+     "summary": "Power and energy in resistive and capacitive networks, the energy cost of switching, and static versus dynamic power in CMOS."
+    },
+    {
+     "n": 14,
+     "slug": "power-conversion-and-breaking-the-abstraction",
+     "title": "Diodes, Power Conversion and Breaking the Lumped Abstraction",
+     "summary": "Diode rectifiers and DC-DC converters, then the limits of the lumped abstraction: crosstalk, lead inductance, delay and impedance matching."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 6.002",
-     "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
+     "label": "MIT OpenCourseWare 6.002 Circuits and Electronics, Spring 2007 (Prof. Anant Agarwal)",
+     "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+     "note": "lecture videos/transcripts, lecture notes, problem sets, labs and exams; no solutions in extracted corpus. Licensed CC BY-NC-SA."
     }
-   ]
+   ],
+   "updatedAt": "2026-12-31"
   },
   {
    "id": "UC30",
@@ -2844,6 +2933,166 @@
      "url": "https://www.youtube.com/@PhilsLab"
     }
    ]
+  },
+  {
+   "id": "UC64",
+   "type": "university_course",
+   "volumeId": "VIII",
+   "courseCode": "Stanford CS329Z",
+   "institution": "Stanford University",
+   "title": "Engineering AI Agents from First Principles",
+   "slug": "engineering-ai-agents-from-first-principles",
+   "status": "available",
+   "description": "A textbook built on Stanford CS329Z (Engineering AI Agents, Fall 2026; instructors Diyi Yang, Michael Ryan, John Yang). It follows the course sequence from the agent loop through RAG, tool use, frameworks, design patterns, memory, multi-agent systems, optimization, data, evaluation, safety, coding and proactive agents, with the two homework assignments and project woven in. Sources are lecture slides, the course website and assignment handouts; two guest lectures (SWE-bench, Andrew Ng) have no transcript or slides in the corpus, so those parts are partial.",
+   "subtitle": "Agent loops, retrieval, tools, memory, multi-agent systems, optimization, data, evaluation, safety, coding and proactive agents.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "agentic-systems-and-the-agent-loop",
+     "title": "What Are Agentic Systems? Anatomy of an Agent and the Agent Loop",
+     "summary": "From monolithic models to compound AI systems, the anatomy of an agent (LLM core, reasoning, memory, tools, environment) and the basic observe-think-act loop."
+    },
+    {
+     "n": 2,
+     "slug": "llms-for-builders",
+     "title": "Language Models for Agent Builders: Architecture, Training, Inference and Context",
+     "summary": "The language-model internals an agent engineer must know: attention, decoding, pretraining to post-training, test-time scaling, constrained decoding and context engineering."
+    },
+    {
+     "n": 3,
+     "slug": "retrieval-augmented-generation",
+     "title": "Retrieval-Augmented Generation: Indexing, Retrieval, Reranking and Agentic RAG",
+     "summary": "Why retrieval helps and the RAG pipeline end to end - chunking, BM25, dense and hybrid retrieval, reranking, ColBERT, agentic RAG and failure modes - plus the BM25/email-QA homework problems."
+    },
+    {
+     "n": 4,
+     "slug": "tool-use-and-function-calling",
+     "title": "Tool Use and Function Calling: From Toolformer to MCP",
+     "summary": "Why LLMs need tools, how they learn to call them, how thousands of tools scale, standard interfaces (REST, function calling, MCP) and how tool use is evaluated, with the tool-registry homework problems."
+    },
+    {
+     "n": 5,
+     "slug": "frameworks-and-orchestration",
+     "title": "Agent Frameworks, Harnesses and Orchestration",
+     "summary": "The data, system and evals pillars of agent engineering, with DSPy and LangGraph, open-source agent harnesses, durable orchestration, observability and best practices."
+    },
+    {
+     "n": 6,
+     "slug": "agent-design-patterns",
+     "title": "Agent Design Patterns and Scaffolds",
+     "summary": "Workflow patterns, reasoning-and-acting patterns (ReAct, Reflexion, CodeAct, ReWOO) and context-management patterns (event logs, compaction, observation masking, isolation), with the Pi case study and the compaction homework."
+    },
+    {
+     "n": 7,
+     "slug": "agent-memory",
+     "title": "Agent Memory Architectures",
+     "summary": "Why agents need memory, the four memory types and four architecture patterns (skill libraries, MemGPT-style tiers, reflective consolidation, maintenance), memory evaluation and open problems."
+    },
+    {
+     "n": 8,
+     "slug": "multi-agent-systems",
+     "title": "Multi-Agent Systems",
+     "summary": "When to choose single versus multi-agent designs, orchestration patterns, communication, coordination infrastructure, and why multi-agent systems fail."
+    },
+    {
+     "n": 9,
+     "slug": "optimization-of-agentic-systems",
+     "title": "Optimization: Context, Weights and Agents as Optimizers",
+     "summary": "When optimization pays off, context optimization (bootstrapped few-shot, MIPROv2, OPRO, TextGrad, GEPA), weight optimization (SFT, PPO, GRPO, on-policy distillation), agents as optimizers, and choosing a strategy."
+    },
+    {
+     "n": 10,
+     "slug": "terminal-bench-and-agent-benchmarks",
+     "title": "Benchmarking Agents in the Wild: Terminal-Bench",
+     "summary": "How realistic terminal-environment benchmarks are built and run, from the Terminal-Bench guest lecture, plus running real agents on SWE-bench Verified and Terminal-Bench with Harbor."
+    },
+    {
+     "n": 11,
+     "slug": "data-for-agentic-systems",
+     "title": "What Data Do Agents Need?",
+     "summary": "Traces, environments, demonstrations and feedback; data for optimization versus evaluation; data flywheels; synthetic data; collecting data from human-agent interaction."
+    },
+    {
+     "n": 12,
+     "slug": "data-selection-and-quality",
+     "title": "Data Selection and Quality",
+     "summary": "Choosing maximally informative tasks and trajectories, filtering, tiny-but-targeted benchmarks, annotation practice, quality assessment and datasets built from agent traces."
+    },
+    {
+     "n": 13,
+     "slug": "evaluation-fundamentals-and-benchmark-design",
+     "title": "Evaluation Fundamentals and Benchmark Design",
+     "summary": "Why agent evals are hard, the 4-tuple framework (request, environment, stopping criteria, scorer), properties of good benchmarks and reliability, applied in building an evaluation task."
+    },
+    {
+     "n": 14,
+     "slug": "llm-as-judge-and-evaluation-infrastructure",
+     "title": "LLM-as-Judge and Evaluation Infrastructure",
+     "summary": "The three grader types, designing and validating judge prompts, known biases, pairwise versus pointwise judging, non-determinism metrics (pass@k vs pass^k) and harness design, with HW2 peer review."
+    },
+    {
+     "n": 15,
+     "slug": "agent-safety-and-guardrails",
+     "title": "Agent Safety and Guardrails",
+     "summary": "Threat-modelling agents: accidents, prompt injection and tool security, privacy, misuse, misalignment and collusion, and defense by design with sandboxing, permissions, guardrails and human-in-the-loop."
+    },
+    {
+     "n": 16,
+     "slug": "coding-and-software-agents",
+     "title": "Coding and Software Agents",
+     "summary": "How coding agents work end to end: SWE-agent, Claude Code and OpenHands architectures, agent-computer interfaces, scaffolds as design decisions, SWE-bench with the 4-tuple, and the SWE-bench creators' guest lecture."
+    },
+    {
+     "n": 17,
+     "slug": "proactive-agents",
+     "title": "Proactive Agents: From Reactive to Mixed-Initiative Assistants",
+     "summary": "The perceive-model-predict-act loop of proactive personal agents: General User Models, next-action prediction, deciding when to help, privacy and trust."
+    },
+    {
+     "n": 18,
+     "slug": "project-capstone",
+     "title": "Capstone: Project, Harness Design Memo and Paper Videos",
+     "summary": "How the course integrates the material: the course project and its milestones, the harness design memo, student paper videos, peer review and final demos."
+    }
+   ],
+   "sources": [
+    {
+     "label": "CS329Z course site",
+     "url": "https://cs329z.stanford.edu/",
+     "note": "Stanford CS 329Z, Fall 2026; license not stated on site - treat as all rights reserved by the course staff"
+    },
+    {
+     "label": "CS329Z logistics",
+     "url": "https://cs329z.stanford.edu/logistics.html",
+     "note": "License not stated"
+    },
+    {
+     "label": "CS329Z project handout",
+     "url": "https://cs329z.stanford.edu/project.html",
+     "note": "License not stated"
+    },
+    {
+     "label": "CS329Z paper videos",
+     "url": "https://cs329z.stanford.edu/paper-videos.html",
+     "note": "License not stated"
+    },
+    {
+     "label": "assignment1-harness",
+     "url": "https://github.com/cs329z/assignment1-harness",
+     "note": "Repository license not verified"
+    },
+    {
+     "label": "assignment2-evals",
+     "url": "https://github.com/cs329z/assignment2-evals",
+     "note": "Repository license not verified"
+    },
+    {
+     "label": "lecture5-frameworks",
+     "url": "https://github.com/cs329z/lecture5-frameworks",
+     "note": "Repository license not verified"
+    }
+   ],
+   "updatedAt": "2026-12-30"
   }
  ]
 }

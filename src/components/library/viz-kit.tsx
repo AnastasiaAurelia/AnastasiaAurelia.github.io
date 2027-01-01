@@ -54,6 +54,7 @@ export function Plane({
   axisLabels,
   tickStep,
   bare = false,
+  clip = true,
   children,
 }: {
   x: [number, number]
@@ -68,6 +69,8 @@ export function Plane({
   tickStep?: number | [number, number]
   /** Hide grid, axes, ticks and axis labels: a plain drawing surface for schematics (matrices, bar charts). */
   bare?: boolean
+  /** Clip children to the plot rectangle (default). Pass false when a figure draws its own tick labels in the margins (use with `bare`). */
+  clip?: boolean
   children: ReactNode
 }) {
   const [ref, width] = useContainerWidth(560)
@@ -148,7 +151,7 @@ export function Plane({
           </g>
         ) : null}
         <Ctx.Provider value={ctx}>
-          <g clipPath={`url(#${markerId}-clip)`}>{children}</g>
+          <g clipPath={clip ? `url(#${markerId}-clip)` : undefined}>{children}</g>
         </Ctx.Provider>
       </svg>
     </div>

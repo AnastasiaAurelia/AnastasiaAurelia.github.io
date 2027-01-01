@@ -1,0 +1,231 @@
+import { describe, expect, it } from 'vitest'
+import * as m4 from '../uc29/math-ch04'
+import * as m5 from '../uc29/math-ch05'
+import * as m6 from '../uc29/math-ch06'
+
+describe('UC29 ch4 math (parity with the chapter Python)', () => {
+  it('f4-1 device curves', () => {
+    expect(m4.expoDweeb(0)).toBeCloseTo(0.25, 12)
+    expect(m4.diodeMa(0)).toBe(0)
+    expect(m4.diodeMa(0.691)).toBeGreaterThan(9)
+    expect(m4.mosDiodeMa(0.5)).toBe(0)
+    expect(m4.mosDiodeMa(2)).toBeCloseTo(1, 12)
+    expect(m4.zenerPwl(-6)).toBeCloseTo(-1, 12)
+    expect(m4.zenerPwl(0)).toBe(0)
+    expect(m4.zenerPwl(1.5)).toBeCloseTo(0.9, 12)
+  })
+  it('f4-2 / i4-1 Expo Dweeb defaults', () => {
+    const o = m4.solveLoad(m4.EXPO_DEFAULT)
+    expect(o.v).toBeCloseTo(0.56162, 5)
+    expect(o.i).toBeCloseTo(0.43838, 5)
+    expect(o.rd).toBeCloseTo(2.281, 3)
+    expect(o.rs).toBeCloseTo(1.281, 3)
+    expect(o.delivering).toBe(false)
+  })
+  it('i4-1 square-law defaults, cut-off and negative-V Expo', () => {
+    const o = m4.solveLoad(m4.SQUARE_DEFAULT)
+    expect(o.v).toBeCloseTo(2.5616, 4)
+    expect(o.i).toBeCloseTo(2.4384, 4)
+    expect(o.rd).toBeCloseTo(0.3202, 4)
+    expect(o.rs).toBeCloseTo(1.05, 3)
+    const off = m4.solveLoad({ ...m4.SQUARE_DEFAULT, V: 0.5 })
+    expect(off).toMatchObject({ v: 0.5, i: 0, off: true, rd: null, rs: null })
+    const neg = m4.solveLoad({ ...m4.EXPO_DEFAULT, V: -1 })
+    expect(neg.v).toBeLessThan(0)
+    expect(neg.i).toBeGreaterThan(0)
+    expect(neg.delivering).toBe(true)
+  })
+  it('i4-1 bisection satisfies KCL across the control ranges', () => {
+    for (const V of [-2, 0, 3, 10]) for (const R of [0.1, 1, 10]) for (const b of [0.2, 1, 5]) {
+      const p = { ...m4.EXPO_DEFAULT, V, R, b }
+      const o = m4.solveLoad(p)
+      expect(Math.abs((V - o.v) / R - o.i)).toBeLessThan(1e-9 * Math.max(1, Math.abs(o.i)))
+    }
+  })
+  it('i4-1 auto range contains both intercepts and the point', () => {
+    const p = m4.EXPO_DEFAULT
+    const r = m4.autoRange(p, m4.solveLoad(p))
+    expect(r.x[0]).toBeLessThan(0)
+    expect(r.x[1]).toBeGreaterThan(1)
+    expect(r.y[1]).toBeGreaterThan(1)
+  })
+  it('f4-3 projection example', () => {
+    const e = m4.projectionExample()
+    expect(e.outputs[1]).toBeCloseTo(0.6796, 4)
+    expect(e.outputs[3]).toBeCloseTo(0.092, 3)
+    expect(e.above).toBeCloseTo(0.43, 3)
+    expect(e.below).toBeCloseTo(0.158, 3)
+    expect(e.halfSwing).toBeCloseTo(0.294, 3)
+  })
+  it('i4-2 lecture and diode-like defaults', () => {
+    const l = m4.bump({ device: 'lecture', VD: 0, A: 1 })
+    expect(l.ID).toBeCloseTo(0.25, 12)
+    expect(l.pos).toBeCloseTo(0.4296, 4)
+    expect(l.neg).toBeCloseTo(0.158, 3)
+    expect(l.asym).toBeCloseTo(2.718, 3)
+    expect(l.errPct).toBeCloseTo(71.8, 1)
+    expect(l.hd2).toBeCloseTo(25, 9)
+    const d = m4.bump({ device: 'diode', VD: 0.7, A: 0.01 })
+    expect(d.ID).toBeCloseTo(1, 9)
+    expect(d.pos).toBeCloseTo(0.4918, 4)
+    expect(d.neg).toBeCloseTo(0.3297, 4)
+    expect(d.asym).toBeCloseTo(1.492, 3)
+    expect(d.errPct).toBeCloseTo(23.0, 1)
+    expect(d.hd2).toBeCloseTo(10, 9)
+    expect(m4.bump({ device: 'lecture', VD: 0, A: 1 }).far).toBe(false)
+    expect(m4.bump({ device: 'diode', VD: 0.7, A: 0.2 }).far).toBe(true)
+  })
+  it('f4-4 tangent versus curve', () => {
+    expect(m4.tangentCurve(10)).toBeCloseTo(1.4918, 4)
+    expect(m4.tangentLine(10)).toBeCloseTo(1.4, 12)
+    expect(m4.tangentCurve(1)).toBeCloseTo(1.0408, 4)
+    expect(m4.tangentCurve(10) - m4.tangentLine(10)).toBeCloseTo(0.0918, 4)
+  })
+  it('f4-5 small-signal example', () => {
+    const e = m4.smallSignalExample()
+    expect(e.VD).toBeCloseTo(2.5616, 4)
+    expect(e.ID).toBeCloseTo(2.4384, 4)
+    expect(e.rd * 1000).toBeCloseTo(320.2, 1)
+    expect(e.ratio).toBeCloseTo(0.2425, 4)
+  })
+})
+
+describe('UC29 ch5 math', () => {
+  it('i5-1 defaults', () => {
+    const e = m5.edge(m5.AMP_DEFAULT)
+    expect(e.vO).toBeCloseTo(1.2947, 4)
+    expect(e.vI).toBeCloseTo(2.2947, 4)
+    expect(e.iDS).toBeCloseTo(1.6763, 4)
+    expect(e.gain).toBeCloseTo(-10.358, 3)
+    const p = m5.ampPoint(m5.AMP_DEFAULT, 1.7)
+    expect(p.region).toBe('saturation')
+    expect(p.vO).toBeCloseTo(6.04, 3)
+    expect(p.iDS).toBeCloseTo(0.49, 3)
+    expect(p.gain).toBeCloseTo(-5.6, 3)
+  })
+  it('i5-1 cut-off, triode and low-gain note', () => {
+    expect(m5.ampPoint(m5.AMP_DEFAULT, 0.5)).toEqual({ region: 'cutoff', vO: 8, iDS: 0, gain: 0 })
+    expect(m5.ampPoint(m5.AMP_DEFAULT, 3)).toEqual({ region: 'triode', vO: null, iDS: null, gain: null })
+    expect(m5.edge({ ...m5.AMP_DEFAULT, VS: 2, RL: 0.5, K: 0.5 }).lowGain).toBe(true)
+    expect(m5.edge(m5.AMP_DEFAULT).lowGain).toBe(false)
+    // the edge point sits on the 45-degree line v_O = v_I − V_T
+    const e = m5.edge(m5.AMP_DEFAULT)
+    expect(m5.transfer(m5.AMP_DEFAULT, e.vI)).toBeCloseTo(e.vI - 1, 9)
+  })
+  it('f5-2 worked example 5.2', () => {
+    const t = (v: number) => m5.transfer(m5.EX52, v)
+    for (const [vi, vo] of [[1, 12], [1.5, 11.25], [2, 9], [2.5, 5.25], [3, 0], [3.5, -6.75]]) expect(t(vi)).toBeCloseTo(vo, 9)
+    expect(t(3.7)).toBeCloseTo(-9.87, 2)
+    expect(t(2.1)).toBeCloseTo(8.37, 9)
+    expect((t(2.1) - t(2)) / 0.1).toBeCloseTo(-6.3, 9)
+  })
+  it('f5-3 power balance and noise', () => {
+    const b = m5.powerBalance()
+    expect(b).toMatchObject({ i: 1, vO: 4, supply: 8, load: 4, device: 4 })
+    const n = m5.noise(50, 10)
+    expect(n).toEqual(m5.noise(50, 10))
+    expect(Math.max(...n.map(Math.abs))).toBeLessThanOrEqual(10)
+  })
+  it('f5-4 characteristics and knees', () => {
+    for (const [g, sat, knee] of [[1.5, 0.25, 0.5], [2, 1, 1], [2.5, 2.25, 1.5], [3, 4, 2]]) {
+      expect(m5.iDS(g, 5)).toBeCloseTo(sat, 12)
+      expect(m5.knee(g)).toBeCloseTo(knee, 12)
+      expect(m5.iDS(g, knee)).toBeCloseTo(sat, 12)
+      expect(sat).toBeCloseTo(knee * knee, 12)
+    }
+    expect(m5.iDS(0.8, 3)).toBe(0)
+  })
+  it('i5-2 defaults', () => {
+    const b = m5.bias(1.65, 0.3)
+    expect(b.status).toBe('saturation')
+    expect(b.vOMax).toBeCloseTo(7.51, 2)
+    expect(b.vOMin).toBeCloseTo(4.39, 2)
+    expect(b.pp).toBeCloseTo(3.12, 2)
+    expect(b.ratio).toBeCloseTo(-5.2, 2)
+    expect(b.vOCentre).toBeCloseTo(6.31, 2)
+    expect(b.above).toBeCloseTo(1.2, 2)
+    expect(b.below).toBeCloseTo(1.92, 2)
+    expect(b.tooBig).toBe(false)
+  })
+  it('i5-2 regions and edge cases', () => {
+    expect(m5.bias(0.2, 0.3).status).toBe('off')
+    expect(m5.bias(0.2, 0.3).ratio).toBeNull()
+    expect(m5.bias(3.5, 0.3).status).toBe('triode-all')
+    expect(m5.bias(1, 0.3).status).toBe('cutoff-part')
+    expect(m5.bias(2.2, 0.3).status).toBe('triode-part')
+    expect(m5.bias(1.65, 1).status).toBe('both')
+    expect(m5.bias(1.65, 0.65).tooBig).toBe(true)
+    expect(m5.fullTransfer(3)).toBeCloseTo(8 * 0.5 / 4.5, 12)
+    expect(m5.fullTransfer(3)).toBeCloseTo(0.889, 3)
+  })
+})
+
+describe('UC29 ch6 math', () => {
+  it('i6-1 defaults', () => {
+    const p = m6.CS_DEFAULT
+    expect(m6.uMax(p)).toBeCloseTo(2, 12)
+    const b = m6.bias(p, 2, 0.1)
+    expect(b.VO).toBeCloseTo(8, 12)
+    expect(b.IDS).toBeCloseTo(0.5, 12)
+    expect(b.gm).toBeCloseTo(1, 12)
+    expect(b.A).toBeCloseTo(-4, 12)
+    expect(b.swing).toBeCloseTo(1, 12)
+    expect(b.linearity).toBeCloseTo(5, 9)
+    expect(b.hd2).toBeCloseTo(2.5, 9)
+    expect(b.below).toBeCloseTo(-0.42, 9)
+    expect(b.above).toBeCloseTo(0.38, 9)
+    expect(b.clipLow || b.clipHigh).toBe(false)
+  })
+  it('i6-1 clipping flags and zones', () => {
+    const p = m6.CS_DEFAULT
+    expect(m6.bias(p, 1.05, 0.2).clipLow).toBe(true)
+    expect(m6.bias(p, 2.9, 0.2).clipHigh).toBe(true)
+    expect(m6.zone(p, 0.5)).toBe('cutoff')
+    expect(m6.zone(p, 3.5)).toBe('triode')
+    expect(m6.bias(p, 0.5, 0.1).gm).toBe(0)
+  })
+  it('i6-1 triode branch is continuous at u_max and solves the triode KCL', () => {
+    const p = m6.CS_DEFAULT
+    expect(m6.transfer(p, 3 - 1e-9)).toBeCloseTo(m6.transfer(p, 3 + 1e-9)!, 6)
+    const vO = m6.transfer(p, 3.5)!
+    // i = K (u vO − vO²/2) = (V_S − vO)/R_L
+    expect(1 * (2.5 * vO - (vO * vO) / 2)).toBeCloseTo((10 - vO) / 4, 9)
+    expect(m6.transfer(p, 0.2)).toBe(10)
+  })
+  it('i6-2 defaults and clamps', () => {
+    const p = m6.CS_DEFAULT
+    const s = m6.sweep(p, 2, 0.1)
+    expect(s.op[0]).toBeCloseTo(8, 12)
+    expect(s.op[1]).toBeCloseTo(0.5, 12)
+    expect(s.vOLow).toBeCloseTo(7.58, 9)
+    expect(s.vOHigh).toBeCloseTo(8.38, 9)
+    expect(s.length).toBeCloseTo(0.8, 9)
+    expect(s.estimate).toBeCloseTo(0.8, 9)
+    expect(s.gain).toBeCloseTo(-4, 12)
+    expect(s.corner[0]).toBeCloseTo(2, 12)
+    expect(s.corner[1]).toBeCloseTo(2, 12)
+    expect(s.clamped).toBe(false)
+    const c = m6.sweep(p, 1.05, 0.3)
+    expect(c.clamped).toBe(true)
+    expect(c.a).toEqual([10, 0])
+    for (const [g, i] of [[1.5, 0.125], [2, 0.5], [2.5, 1.125], [3, 2]]) expect(m6.iSat(p, g)).toBeCloseTo(i, 12)
+  })
+  it('f6-1…f6-4 numbers', () => {
+    expect(m6.f62Out(0.25)).toBeCloseTo(7.58, 12)
+    expect(m6.f62Out(0.75)).toBeCloseTo(8.38, 12)
+    expect(m6.f62In(0.25)).toBeCloseTo(2.1, 12)
+    expect(m6.exactPert(0.1)).toBeCloseTo(-0.42, 12)
+    expect(m6.exactPert(-0.5)).toBeCloseTo(1.5, 12)
+    expect(m6.linePert(-0.5)).toBeCloseTo(2, 12)
+    expect(m6.exactPert(0.5) - m6.linePert(0.5)).toBeCloseTo(-0.5, 12)
+    expect(m6.gainMag(2.5)).toBeCloseTo(6, 12)
+    expect(m6.satSwing(2.5)).toBeCloseTo(0.5, 12)
+    expect(m6.linAmp(2.5)).toBeCloseTo(0.15, 12)
+  })
+  it('f6-6 gains', () => {
+    expect(m6.gainCs(1, 4, 4)).toBeCloseTo(-2, 12)
+    expect(m6.gainDegen(1, 4, 1)).toBeCloseTo(-2, 12)
+    expect(m6.gainFollower(1, 4)).toBeCloseTo(0.8, 12)
+    expect(m6.rOutFollower(1, 4)).toBeCloseTo(0.8, 12)
+  })
+})

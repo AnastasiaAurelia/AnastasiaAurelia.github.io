@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest'
+import { BRIDGE2, loadPoint, networkI, pMax, powerF26, solveBridge2, superposition, thevenin } from '../uc29/math-ch02'
+
+describe('UC29 ch2 math', () => {
+  it('f2-1 solved values', () => {
+    const s = solveBridge2(BRIDGE2)
+    expect(s.e1).toBeCloseTo(7, 9)
+    expect(s.e2).toBeCloseTo(6, 9)
+    expect(s.v.map((x) => +x.toFixed(6))).toEqual([12, 5, 7, 1, 6, 6])
+    expect(s.i[0]).toBeCloseTo(-8 / 3, 9)
+    expect(s.i[1]).toBeCloseTo(5 / 3, 9)
+    expect(s.i[2]).toBeCloseTo(7 / 6, 9)
+    expect(s.i[3]).toBeCloseTo(0.5, 9)
+    expect(s.i[4]).toBeCloseTo(1, 9)
+    expect(s.i[5]).toBeCloseTo(1.5, 9)
+  })
+  it('f2-2 with I1 = 2 mA', () => {
+    const s = solveBridge2({ ...BRIDGE2, I1: 2 })
+    expect(s.e1).toBeCloseTo(8.5, 9)
+    expect(s.e2).toBeCloseTo(9, 9)
+    expect(s.matrix[0][0]).toBeCloseTo(1, 9)
+    expect(s.matrix[0][1]).toBeCloseTo(-0.5, 9)
+    expect(s.matrix[1][1]).toBeCloseTo(11 / 12, 9)
+    expect(s.rhs[0]).toBeCloseTo(4, 9)
+    expect(s.rhs[1]).toBeCloseTo(4, 9)
+  })
+  it('Thévenin / Norton / load line', () => {
+    const t = thevenin(9, 1, 2, 3)!
+    expect(t.rTh).toBeCloseTo(2 / 3, 9)
+    expect(t.vTh).toBeCloseTo(8, 9)
+    expect(t.iN).toBeCloseTo(12, 9)
+    expect(networkI(0, t.vTh, t.rTh)).toBeCloseTo(-12, 9)
+    const l = loadPoint(t.vTh, t.rTh, 4)
+    expect(l.v).toBeCloseTo(48 / 7, 9)
+    expect(l.i).toBeCloseTo(12 / 7, 9)
+    expect(l.p).toBeCloseTo(11.7551, 3)
+    expect(l.eff).toBeCloseTo(0.857143, 5)
+    expect(pMax(t.vTh, t.rTh)).toBeCloseTo(24, 9)
+    expect(thevenin(1, 0, 0, 0)).toBeNull()
+  })
+  it('f2-6 power curve', () => {
+    expect(powerF26(0)).toBe(0)
+    expect(powerF26(2 / 3)).toBeCloseTo(24, 9)
+    expect(powerF26(4)).toBeCloseTo(11.7551, 3)
+    expect(powerF26(1 / 3)).toBeCloseTo(21.3333, 3)
+    expect(powerF26(4 / 3)).toBeCloseTo(21.3333, 3)
+  })
+  it('i2-2 superposition', () => {
+    const s = superposition(9, 3, 1, 2)
+    expect([s.eV, s.eI, s.e, s.P, s.S, s.X].map((x) => +x.toFixed(6))).toEqual([6, 2, 8, 32, 20, 12])
+    expect(s.P).toBeCloseTo(s.S + s.X, 9)
+    expect(superposition(9, 0, 1, 2).X).toBe(0)
+    expect(superposition(9, -6, 1, 2).X).toBeLessThan(0)
+  })
+})
