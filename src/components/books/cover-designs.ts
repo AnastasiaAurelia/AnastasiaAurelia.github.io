@@ -281,6 +281,22 @@ const agentGraph = (): CoverArt => {
   }
 }
 
+// Analog electronics: an op-amp with its feedback resistor, a small sine going in and a large one coming out.
+const opAmp = (): CoverArt => {
+  const wave = (x: number, amp: number, y: number) => curve((t) => [x + 22 * t, y - amp * Math.sin(4 * Math.PI * t)])
+  return {
+    line: [
+      'M34 22L66 40L34 58Z',
+      'M22 31H34M22 49H34M66 40H80',
+      'M27 31V10H40l2 -5l4 10l4 -10l4 10l4 -10l2 5H74V40',
+      wave(2, 3.5, 70),
+      wave(74, 14, 64),
+    ],
+    faint: ['M2 70H24M74 64H96', 'M13 60V78M85 46V78', 'M22 49V62'],
+    solid: [circle(27, 31, 2.2), circle(74, 40, 2.2), head([22, 49], [32, 49], 5), 'M38 30h5v1.6h-5zM38 49h5v1.6h-5zM39.7 47.3h1.6v5h-1.6z'],
+  }
+}
+
 export const COVER_DESIGNS: Record<string, CoverDesign> = {
   UC01: { cloth: '#1f3a5f', art: linearAlgebra() },
   UC02: { cloth: '#5a2a3c', art: galton() },
@@ -299,6 +315,7 @@ export const COVER_DESIGNS: Record<string, CoverDesign> = {
   UC18: { cloth: '#123f6b', art: globe() },
   UC19: { cloth: '#3f2222', art: regression() },
   UC29: { cloth: '#0f4536', art: circuit() },
+  UC31: { cloth: '#39431b', art: opAmp() },
   UC64: { cloth: '#262a33', art: agentGraph() },
 }
 

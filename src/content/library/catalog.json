@@ -2245,15 +2245,98 @@
    "courseCode": "MIT 6.101",
    "institution": "MIT OpenCourseWare",
    "title": "Practical Analog Electronics Engineering",
-   "slug": "uc31-practical-analog-electronics-engineering",
-   "status": "queued",
-   "description": "Operational amplifiers, analog filters, oscillators, feedback circuits, laboratory measurements.",
+   "slug": "practical-analog-electronics-engineering",
+   "status": "available",
+   "description": "A laboratory-centred course in analog circuit design following MIT 6.101 Introductory Analog Electronics Laboratory (Spring 2007, Dr. Ron Roscoe): components and measurement, filters and resonance, diodes, bipolar and JFET transistors, operational amplifiers and feedback, oscillators and practical layout. The source set consists of lab handouts, five problem sets with solutions, two quizzes and reference sheets; it contains no lecture notes or quiz solutions, so explanations beyond those materials are supplementary.",
+   "subtitle": "Diodes, transistors, op-amps, filters, oscillators and feedback, learned through laboratory measurement.",
+   "chapters": [
+    {
+     "n": 1,
+     "slug": "laboratory-practice-and-measurement",
+     "title": "Laboratory Practice, Components and Measurement",
+     "summary": "How an analog laboratory works: standard component values, symbols, decibels, impedance notation, source resistance, maximum power transfer and disciplined measurement and reporting."
+    },
+    {
+     "n": 2,
+     "slug": "frequency-response-filters-and-tuned-circuits",
+     "title": "Frequency Response, Passive Filters and Tuned Circuits",
+     "summary": "Bode plots, first-order RC low-pass and high-pass filters, high-frequency cutoff, transformers, parallel resonance, Q and bandwidth, and AM diode detection and reception."
+    },
+    {
+     "n": 3,
+     "slug": "diodes-models-and-rectifier-circuits",
+     "title": "Diodes: Models, Rectifiers, Zener Regulators and Clamps",
+     "summary": "The diode equation, load-line analysis, ideal, piecewise-linear and small-signal models, diode types, rectifier power supplies with ripple, Zener regulation and diode applications."
+    },
+    {
+     "n": 4,
+     "slug": "bipolar-transistors-and-biasing",
+     "title": "Bipolar Junction Transistors: Characteristics and DC Biasing",
+     "summary": "BJT definitions, V-I characteristics and breakdown, measuring beta on a curve tracer, large-signal model, load lines, and bias schemes and their stability against beta variation."
+    },
+    {
+     "n": 5,
+     "slug": "small-signal-bjt-amplifiers",
+     "title": "Small-Signal BJT Amplifiers: Hybrid-Pi and Frequency Limits",
+     "summary": "Hybrid-pi and h-parameter models, common-emitter, common-collector and emitter-degenerated amplifiers, AC load lines, and high-frequency behaviour."
+    },
+    {
+     "n": 6,
+     "slug": "jfets-and-fet-circuits",
+     "title": "Junction Field-Effect Transistors",
+     "summary": "JFET operation and characteristics, measurement on the curve tracer, low-frequency incremental model, self-bias design and amplifier configurations, and FET switch, chopper and MUX applications."
+    },
+    {
+     "n": 7,
+     "slug": "differential-pairs-and-power-amplifiers",
+     "title": "Differential Pairs, Current Mirrors and Power Amplifier Stages",
+     "summary": "Emitter-coupled pair, common-mode rejection, current sources and mirrors, complementary emitter-follower output stages (Class B and AB), amplifier classes and a small audio power amplifier."
+    },
+    {
+     "n": 8,
+     "slug": "feedback-and-the-ideal-op-amp",
+     "title": "Negative Feedback and the Ideal Operational Amplifier",
+     "summary": "Golden rules of op-amps, virtual ground, inverting and non-inverting gain derivations, adders and followers, input and output impedance, and the benefits of negative feedback."
+    },
+    {
+     "n": 9,
+     "slug": "linear-op-amp-circuits-and-active-filters",
+     "title": "Linear Op-Amp Circuits: Integrators, Differentiators and Active Filters",
+     "summary": "Op-amp integrators and differentiators, lossy (practical) versions, active low-pass and high-pass filters, I-V and V-I conversion, and voltage-controlled current sources."
+    },
+    {
+     "n": 10,
+     "slug": "op-amp-limitations",
+     "title": "Real Operational Amplifiers: Limitations and Selection",
+     "summary": "Finite open-loop gain, gain-bandwidth product, slew rate, input bias and offset currents, offset voltage and drift, common-mode limits, output limits, compensation and choosing an op-amp."
+    },
+    {
+     "n": 11,
+     "slug": "nonlinear-circuits-comparators-and-oscillators",
+     "title": "Nonlinear Op-Amp Circuits, Comparators and Oscillators",
+     "summary": "Precision rectifiers, log and antilog amplifiers, comparators, Schmitt trigger, relaxation (astable) oscillator and the 555 timer as astable, sawtooth and voltage-controlled oscillator."
+    },
+    {
+     "n": 12,
+     "slug": "power-supplies-regulators-and-current-sources",
+     "title": "Regulated Power Supplies and Current Sources",
+     "summary": "Transistor and op-amp series-pass regulators, Zener references, emitter-follower regulator analysis, current limiting, a low-battery indicator and voltage-controlled current sources."
+    },
+    {
+     "n": 13,
+     "slug": "practical-design-layout-and-projects",
+     "title": "Practical Design: Layout, Grounding, Interference and Projects",
+     "summary": "Physical layout and intercircuit coupling, supply bypassing, grounding, shielding, audio front ends and mixers, and the design-project process with further reading."
+    }
+   ],
    "sources": [
     {
-     "label": "MIT OpenCourseWare MIT 6.101",
-     "url": "https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/"
+     "label": "MIT OpenCourseWare 6.101 Introductory Analog Electronics Laboratory, Spring 2007",
+     "url": "https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/",
+     "note": "Creative Commons BY-NC-SA 4.0 (MIT OCW default license; verify on the course page)"
     }
-   ]
+   ],
+   "updatedAt": "2027-01-01"
   },
   {
    "id": "UC32",
